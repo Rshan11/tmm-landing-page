@@ -55,6 +55,11 @@ A three-minute screen recording of the 88th Avenue pump station being traced and
 - [A Masonry Shop Drawing Example, Read Line by Line](https://themasonrymodeler.com/blog/masonry-shop-drawing-example/): One real CMU rake-wall elevation — courses C1–C30 over a curb, lift lines every six courses, vertical and bond beam steel with laps, solid grout hatch, banded block colors, rake cuts — and what each mark means
 - [The Special-Order Island](https://themasonrymodeler.com/blog/the-special-order-island/): Why guessing architectural special orders burns you both ways — short means a 6-week plant wait, setup fee, and mismatched color batch; long means dead non-returnable pallets in the yard — and how modeling every course in 3-D plus handing the crew The Lead protects the order
 
+### Support & Policies
+- [Support](https://themasonrymodeler.com/support/): Direct support, screen shares, training, and quick fixes
+- [Terms of Service](https://themasonrymodeler.com/terms/): Subscription terms, billing, floating seats, and cancellation
+- [Privacy Policy](https://themasonrymodeler.com/privacy/): Data isolation, retention, and service providers (including Anthropic Claude, Google Gemini, and OpenAI for optional AI features)
+
 ## About the founder
 
 Ryan Shanley is the founder of Powder River Masonry and the builder of The Masonry Modeler. He does masonry takeoffs by hand in spreadsheets because the available estimating tools do not model masonry. TMM is the tool he wanted and could not find.

@@ -1,0 +1,69 @@
+---
+import Layout from '../components/Layout.astro';
+import MasonXMonogram from '../components/MasonXMonogram.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = 'Privacy Policy | The Masonry Modeler';
+const description = 'What The Masonry Modeler collects, how it is used and protected, who processes it, and how to get your data out or deleted.';
+const canonical = 'https://themasonrymodeler.com/privacy/';
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <MasonXMonogram />
+  <TitleBlock sheet="L1.2 — Privacy" />
+
+  <section class="page-section pain-sec">
+    <div class="page-section-inner">
+      <h1 class="pain-h2">Privacy Policy</h1>
+      <p><em>Last updated December 11, 2026</em></p>
+      <p>This policy covers themasonrymodeler.com and The Masonry Modeler software ("TMM"), operated by PM4Subs LLC, doing business as The Masonry Modeler, 11489 SE Highway 212, Clackamas, Oregon 97015.</p>
+
+      <h2 class="pain-h2">What we collect</h2>
+      <ul>
+        <li><strong>Account information:</strong> names, email addresses and phone numbers of the people at your company who use TMM, and their logins.</li>
+        <li><strong>Your project data:</strong> the prints you upload, the walls and models you build, your prices, crews, rates and company settings.</li>
+        <li><strong>Billing information:</strong> your company name, billing contact and address. Card and bank details are handled by Stripe; we never see or store full card numbers.</li>
+        <li><strong>Website forms:</strong> what you send us through a demo request or contact form, such as your name, company, email and phone.</li>
+        <li><strong>Usage and technical data:</strong> basic server logs and error reports needed to run the service and fix problems.</li>
+      </ul>
+
+      <h2 class="pain-h2">How we use it</h2>
+      <ul>
+        <li>To run your instance of TMM, back it up and support you.</li>
+        <li>To bill your subscription and tell you about payments, changes and updates.</li>
+        <li>To find and fix problems. We may open your project when you have asked for help or when a problem affects your work.</li>
+        <li>To improve the software using anonymized usage data.</li>
+      </ul>
+      <p>We do not use one company's job to price or inform another company's bid. We do not sell your information, and we do not share your bids, pricing or prints with anyone.</p>
+
+      <h2 class="pain-h2">Who processes it for us</h2>
+      <p>We use a small number of service providers to run TMM. They process data only to provide their service to us:</p>
+      <ul>
+        <li><strong>Fly.io:</strong> hosting for each customer's TMM instance.</li>
+        <li><strong>Cloudflare:</strong> our website, and encrypted backup storage.</li>
+        <li><strong>Stripe:</strong> payments and invoices.</li>
+        <li><strong>Anthropic (Claude), Google (Gemini) and OpenAI:</strong> only when you use optional AI features (building a model from prints, or the in-app help assistant). The prints or questions you send for that job are processed to produce the result.</li>
+        <li><strong>Formspree:</strong> website form submissions.</li>
+        <li><strong>Email providers:</strong> to send and receive our email with you.</li>
+      </ul>
+
+      <h2 class="pain-h2">How it is protected</h2>
+      <p>Each customer company runs on its own isolated instance with its own database and address, not a shared system. Connections are encrypted, access requires a login, and data is backed up continuously. No system is perfectly secure; if we learn of a breach that affects your data we will tell you promptly.</p>
+
+      <h2 class="pain-h2">How long we keep it</h2>
+      <p>We keep your data while you are a customer. If you cancel, we will export your projects and sheets to you on request within 30 days; after 30 days your instance and its database are deleted. Billing records are kept as long as tax and accounting rules require.</p>
+
+      <h2 class="pain-h2">Your choices</h2>
+      <p>You can ask us at any time to export your data, correct it or delete it, and to stop marketing email. Email us and we will take care of it.</p>
+
+      <h2 class="pain-h2">Changes</h2>
+      <p>If we change this policy in a material way we will tell customers by email before it takes effect.</p>
+
+      <h2 class="pain-h2">Contact</h2>
+      <p>Ryan Shanley, The Masonry Modeler: <a href="mailto:ryan@themasonrymodeler.com">ryan@themasonrymodeler.com</a>, (503) 490-2136.</p>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>

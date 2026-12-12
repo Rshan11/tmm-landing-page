@@ -1,0 +1,66 @@
+---
+import Layout from '../components/Layout.astro';
+import MasonXMonogram from '../components/MasonXMonogram.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = 'Terms of Service | The Masonry Modeler';
+const description = 'The terms for using The Masonry Modeler: subscriptions, billing, cancelling, your data, and the limits of the software.';
+const canonical = 'https://themasonrymodeler.com/terms/';
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <MasonXMonogram />
+  <TitleBlock sheet="L1.1 — Terms" />
+
+  <section class="page-section pain-sec">
+    <div class="page-section-inner">
+      <h1 class="pain-h2">Terms of Service</h1>
+      <p><em>Last updated November 13, 2026</em></p>
+      <p>The Masonry Modeler ("TMM", "we", "us") is operated by PM4Subs LLC, doing business as The Masonry Modeler, 11489 SE Highway 212, Clackamas, Oregon 97015. By subscribing to or using TMM you agree to these terms. If you have a signed subscription terms sheet with us, that sheet and these terms work together; where they differ, the terms sheet you signed wins.</p>
+
+      <h2 class="pain-h2">The service</h2>
+      <p>TMM is masonry takeoff, layout and drafting software. You trace walls from your prints and TMM lays the units, cuts, bond beams and reinforcing, then produces the takeoff, shop drawing sets and The Lead (the 3-D field view for your crew) from the same model. Each customer company runs on its own isolated instance with its own database.</p>
+
+      <h2 class="pain-h2">Subscriptions and billing</h2>
+      <ul>
+        <li>Editing seats are billed per seat, monthly or yearly, at the price on your sign-up page or terms sheet. Viewer seats are free.</li>
+        <li>Monthly plans renew each month and can be cancelled any time; cancelling stops the next charge.</li>
+        <li>Yearly plans are paid up front for 12 months and renew yearly. They are refundable within the first 30 days and non-refundable after that.</li>
+        <li>Payments are processed by Stripe. If a payment fails we will let you know and give you a link to update your card or pay the invoice. Accounts are not shut off over a single failed payment without contacting you first.</li>
+        <li>We give at least 30 days' notice before any price change takes effect.</li>
+        <li>Prices are in US dollars. Taxes, if any apply, are your responsibility unless we charge them on the invoice.</li>
+        <li>AI-built jobs are optional. They are billed at the actual AI cost of the job plus 20%, with an estimate before anything runs, and nothing is charged unless you approve it.</li>
+      </ul>
+
+      <h2 class="pain-h2">Accounts</h2>
+      <p>One login per person. An editing seat floats: anyone in your company with a login can take it, one person edits at a time. You are responsible for the people you give logins to and for keeping passwords private.</p>
+
+      <h2 class="pain-h2">Not an engineering tool</h2>
+      <p>TMM is a takeoff, layout and drafting aid for masonry contractors. It does not perform structural analysis, and its output is not a substitute for drawings, calculations or approval by a licensed engineer or architect. Anything that needs a stamp still needs the engineer.</p>
+
+      <h2 class="pain-h2">You check the numbers</h2>
+      <p>Every count, quantity and sheet TMM produces, including AI-built models, must be checked by a qualified estimator or detailer before it is used to bid, order material or lay a wall. TMM does not read every note, spec or code requirement on a set of prints.</p>
+
+      <h2 class="pain-h2">Your data</h2>
+      <p>Your projects, prints and data belong to you. You give us the right to store, back up and process them to run the service, and to review anonymized usage data to improve the software. We may open your project when you have asked for help or when we are tracking down a problem that affects your work. We do not use one company's job to price or inform another company's bid, and we do not share your bids, pricing or prints with anyone. See our <a href="/privacy/">Privacy Policy</a>.</p>
+
+      <h2 class="pain-h2">If you cancel</h2>
+      <p>Your sheets print to PDF from any seat, and you can export your project data any time. Ask before, or within 30 days after, cancelling and we will export your projects and sheets to you. After 30 days your instance and its database are deleted.</p>
+
+      <h2 class="pain-h2">As-is, and limit of liability</h2>
+      <p>The software is provided as-is. It is improving continuously and may contain errors. PM4Subs LLC is not liable for bid errors, material overages or shortages, schedule delays, rework, lost profit, or any indirect or consequential damages arising from use of the software or its output. Our total liability for any claim is limited to the subscription fees you paid in the twelve months before the claim.</p>
+
+      <h2 class="pain-h2">Acceptable use</h2>
+      <p>Don't use TMM to break the law, to try to get into another company's instance or data, or to resell access to the software without our written agreement.</p>
+
+      <h2 class="pain-h2">Changes to these terms</h2>
+      <p>We may update these terms. If a change is material we will tell you by email at least 30 days before it takes effect. These terms are governed by the laws of the State of Oregon.</p>
+
+      <h2 class="pain-h2">Contact</h2>
+      <p>Ryan Shanley, The Masonry Modeler: <a href="mailto:ryan@themasonrymodeler.com">ryan@themasonrymodeler.com</a>, (503) 490-2136.</p>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>

@@ -1,0 +1,55 @@
+---
+import Layout from '../components/Layout.astro';
+import MasonXMonogram from '../components/MasonXMonogram.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = 'Support | The Masonry Modeler';
+const description = 'Get help with The Masonry Modeler: talk to the person who built it, book a screen share, quick fixes, and billing questions.';
+const canonical = 'https://themasonrymodeler.com/support/';
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <MasonXMonogram />
+  <TitleBlock sheet="L1.3 — Support" />
+
+  <section class="page-section pain-sec">
+    <div class="page-section-inner">
+      <h1 class="pain-h2">Support</h1>
+      <p>Support is Ryan Shanley: 30 years in commercial masonry, owner of Powder River Masonry, and the person who built TMM. You get an answer from someone who's laid the wall, not a ticket queue.</p>
+
+      <h2 class="pain-h2">Reach us</h2>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:ryan@themasonrymodeler.com">ryan@themasonrymodeler.com</a></li>
+        <li><strong>Phone / text:</strong> <a href="tel:+15034902136">(503) 490-2136</a></li>
+        <li><strong>Screen share:</strong> <a href="https://calendar.superhuman.com/book/11WOb2Z5Z9dp1jek8i/jOV2e" target="_blank" rel="noopener">book a time</a>. Bring a job and we'll work it together.</li>
+      </ul>
+
+      <h2 class="pain-h2">When something looks wrong</h2>
+      <p>Send these and we can usually fix it the same day:</p>
+      <ul>
+        <li>The project name, and the wall line (and segment) it's on.</li>
+        <li>A screenshot of what you're seeing.</li>
+        <li>What you expected instead. If it's how a mason would lay it, tell us how you'd lay it.</li>
+      </ul>
+      <p>When TMM handles a wall condition wrong, or doesn't handle it yet, it goes on the build list.</p>
+
+      <h2 class="pain-h2">Quick fixes</h2>
+      <ul>
+        <li><strong>Something looks off after an update:</strong> do a hard refresh. Ctrl+F5 on Windows, or Ctrl+Shift+R in Chrome.</li>
+        <li><strong>"Someone else is editing":</strong> an editing seat floats, one person edits at a time. Ask them to switch to View or close the project, and the seat frees up.</li>
+        <li><strong>Your crew can't open The Lead:</strong> send them the Lead link again from the project. It opens on a phone or iPad, no install.</li>
+        <li><strong>Forgot your password:</strong> your company admin can reset it, or email us.</li>
+      </ul>
+
+      <h2 class="pain-h2">Billing</h2>
+      <p>Payments run through Stripe. If a card is declined you'll get an email with a link to update it or pay the invoice. Nobody gets shut off over a single failed payment without hearing from us first. For seats, switching to yearly, receipts or anything else on billing, email or call.</p>
+
+      <h2 class="pain-h2">Training</h2>
+      <p>Every new customer gets at least one hour of live training on one of your own jobs, plus a follow-up once you've run a real bid through it. Want more? Book a time.</p>
+      <p>See also our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>
