@@ -1,18 +1,22 @@
 ---
-// Homepage — one pain (the estimator on an island), one live demo, four tiles
-// to the one-pain pages, one line about what's next. Everything that used to
-// live here (worked estimate, screenshots, pillars, shop drawing, comparison,
-// pricing, FAQ) moved to /how-it-works/ unchanged.
+// Homepage — anchored on the special-order vice ("You're on an island"):
+// short = six-week wait, setup fee, mismatched color batch;
+// long = dead non-returnable pallets eating profit.
+// Pairs the estimator pain directly with the interactive 3-D / Shop Sheet A-04
+// Special-Order Wall Inspector, how the same model protects the order through
+// shop drawings and The Lead, the live Georgeville 3-D demo, and straight $375/mo pricing.
 import Layout from '../components/Layout.astro';
 import MasonXMonogram from '../components/MasonXMonogram.astro';
 import TitleBlock from '../components/TitleBlock.astro';
+import SpecialOrderInspector from '../components/SpecialOrderInspector.astro';
 import TryItSection from '../components/TryItSection.astro';
+import PricingSection from '../components/PricingSection.astro';
 import PageTiles from '../components/PageTiles.astro';
 import SendPrints from '../components/SendPrints.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const title = 'Masonry Estimating Software Built by a Mason | The Masonry Modeler';
-const description = 'Masonry estimating software that counts every wall, piece and special shape by wall and lift before you sign. Then your crew builds from the same count.';
+const description = 'Masonry estimating software built by a mason: count every special shape, corner and bullnose before you order, print shop drawings in-house, $375/mo.';
 const canonical = 'https://themasonrymodeler.com/';
 ---
 
@@ -22,29 +26,89 @@ const canonical = 'https://themasonrymodeler.com/';
 
   <section class="pain-hero">
     <div class="pain-inner">
-      <p class="pain-kicker">Masonry estimating software · built by a mason contractor</p>
-      <ul class="pain-questions">
-        <li>Leaving money on the table?</li>
-        <li>Missed a wall?</li>
-        <li>Short the pieces with the crew standing there?</li>
-        <li>Ever blown a special order?</li>
-      </ul>
+      <p class="pain-kicker">Masonry estimating &amp; shop drawing software &middot; built by a mason contractor</p>
+
+      <div class="island-vice">
+        <div class="island-vice-card is-short">
+          <span class="pain-mono">If your special order is short</span>
+          <p>Six weeks waiting on the plant, an extra setup charge, a crew standing around &mdash; <strong>and the new batch comes out a different shade on the wall.</strong></p>
+        </div>
+        <div class="island-vice-card is-long">
+          <span class="pain-mono">If you pad it and you're long</span>
+          <p>Four dead pallets of non-returnable custom bullnose and ground-face sitting in your yard for years &mdash; <strong>pure profit out of the job.</strong></p>
+        </div>
+      </div>
+
       <div class="pain-split">
         <h1 class="pain-h1">You're on <span class="accent">an island.</span></h1>
-        <p class="pain-body">Nobody else can figure out the count. Everybody has something to say when it's off. <span class="hi">But none of them could do it better.</span> The special order is six weeks out and the GC wants the wall up Monday. <span class="hi">We know — we're a mason contractor. So we built the thing we needed.</span></p>
+        <p class="pain-body">Nobody helps you count the specials. Everybody second-guesses your order the day it's short or the day extra pallets sit in the mud. <span class="hi">We know that feeling &mdash; we bid and order our own masonry every week. So we built the tool that shows every piece on the wall before you sign the order.</span></p>
       </div>
+
+      <SpecialOrderInspector />
+
       <div class="pain-band">
-        <p><strong>Every wall. Every piece. Every special shape — counted by wall and lift before you sign.</strong> Then your crew builds from the same count.</p>
+        <p><strong>One batch. One color run. Zero guessing.</strong> And when someone questions a number, point right to the sheet.</p>
         <div class="pain-actions">
           <a class="pain-btn" href="#send">Send us your next bid</a>
           <a class="pain-btn-alt" href="#try-it">Try a real job</a>
         </div>
       </div>
-      <p class="pain-mono">Built at Powder River Masonry · we bid our own work with it every week</p>
+      <p class="pain-mono">Built at Powder River Masonry &middot; $375/mo per seat &middot; view-only &amp; foreman logins free</p>
     </div>
   </section>
 
-  <TryItSection />
+  <section class="page-section pain-sec" id="protect-order">
+    <div class="page-section-inner section-wide">
+      <div class="section-num" data-num="01">From print to yard to scaffold</div>
+      <h2 class="pain-h2">Ordering the specials right is half the fight. <span class="accent">Laying them where you counted them is the rest.</span></h2>
+      <div class="order-flow-grid">
+        <div class="order-flow-card">
+          <h3>1. Shape stepped &amp; raked walls in 3-D</h3>
+          <p>Pull the green top nodes in 3-D to step a parapet or pitch a gable. Slide a door tight to a jamb. Full vs. half bullnose, 12&Prime; corner spacers, soldiers, rowlocks, lintels, and cuts update as you move it &mdash; <a href="/estimating/">no stacking fake walls</a>.</p>
+        </div>
+        <div class="order-flow-card">
+          <h3>2. Copy clean supplier RFQs &amp; price your crews</h3>
+          <p>Check the boxes on your special shapes, rebar (in pounds with laps), and grout (by actual filled cell) and copy straight into your supplier email. Your <a href="/cmu-block-count/">crews, wages, burden, and scaffold</a> roll straight into the bid.</p>
+        </div>
+        <div class="order-flow-card is-accent">
+          <h3>3. Print your shop drawings &amp; bar list in-house</h3>
+          <p>Don't pay an outside detailer thousands to redraw a wall you already counted. Print color-coded <a href="/masonry-shop-drawings/">coursed elevations, rebar &amp; dowel layouts, and the steel bar list</a> straight from your bid model.</p>
+        </div>
+        <div class="order-flow-card is-accent">
+          <h3>4. Keep the crew from burning specials in the wrong wall</h3>
+          <p>Half the time you ordered it right and the crew cut your halves or bullnose into the wrong spot on Lift 1. Text your foreman <a href="/field/">The Lead</a> &mdash; he opens the 3-D wall on his phone by lift and sees where every special piece and bar goes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TryItSection sectionNum="02" />
+
+  <section class="page-section customer-proof" aria-labelledby="customer-proof-h">
+    <div class="page-section-inner section-wide">
+      <h2 id="customer-proof-h" class="customer-proof-strip-label">From masons using it</h2>
+      <div class="customer-proof-quotes">
+        <figure class="customer-quote">
+          <blockquote><p>The story mode is insanely cool.</p></blockquote>
+          <figcaption><strong>Brandon Johnson</strong><span>Project Manager, Cascade Masonry</span></figcaption>
+        </figure>
+        <figure class="customer-quote">
+          <blockquote><p>I really like where it's going and how the program works. The material counts per wall, and total, are a nice tool to have.</p></blockquote>
+          <figcaption><strong>Brandon Johnson</strong><span>Project Manager, Cascade Masonry</span></figcaption>
+        </figure>
+        <figure class="customer-quote">
+          <blockquote><p>It seems like a solid tool that will only improve. It will already save me a ton of time and work.</p></blockquote>
+          <figcaption><strong>Gunnar Elofson</strong><span>Owner, Great Northern Masonry, Spokane WA</span></figcaption>
+        </figure>
+        <figure class="customer-quote">
+          <blockquote><p>Every update keeps making the software better, and I really appreciate how quickly you address the issues I run into.</p></blockquote>
+          <figcaption><strong>Edgar Sarkisyan</strong><span>Sun Valley Masonry</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection sectionNum="03" />
 
   <PageTiles showNext />
 
@@ -52,3 +116,112 @@ const canonical = 'https://themasonrymodeler.com/';
 
   <SiteFooter />
 </Layout>
+
+<style>
+  .island-vice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .island-vice-card {
+    padding: 16px 18px;
+    background: #20262b;
+    border-left: 3px solid #c3cbd0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .island-vice-card.is-short {
+    background: #231b1a;
+    border-left-color: #e0594b;
+  }
+  .island-vice-card.is-short .pain-mono {
+    color: #ed8178;
+    font-weight: 700;
+  }
+  .island-vice-card p {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: #f2f3f4;
+  }
+  .order-flow-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .order-flow-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    padding: 22px;
+  }
+  .order-flow-card.is-accent {
+    border-top-color: var(--signal);
+  }
+  .order-flow-card h3 {
+    font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .order-flow-card.is-accent h3 {
+    color: var(--signal-ink);
+  }
+  .order-flow-card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .order-flow-card a {
+    color: var(--signal-ink);
+    font-weight: 600;
+    text-underline-offset: 2px;
+  }
+  .customer-proof-strip-label {
+    font: 500 13px/1.4 'IBM Plex Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+  .customer-proof-quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .customer-quote {
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px solid #8e9ca6;
+    border-left: 4px solid var(--signal);
+    background: var(--chalk);
+  }
+  .customer-quote blockquote {
+    margin: 0;
+  }
+  .customer-quote blockquote p {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .customer-quote figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .customer-quote figcaption span {
+    color: var(--text-muted);
+  }
+  @media (max-width: 900px) {
+    .island-vice,
+    .order-flow-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

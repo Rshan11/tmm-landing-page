@@ -1,6 +1,6 @@
 # The Masonry Modeler
 
-> Masonry estimating software that counts fulls, halves, and corners from the first click as you draw your walls. The model renders the pieces and carries their counts into the material list, estimate, and shop drawings. Built by a mason because existing tools count masonry walls like carpet (length × height × factor) instead of modeling them as bonded units. Demos are available by request. Founder pricing is $300 per seat per month for the first 10 companies; contact Ryan for current availability.
+> Masonry estimating software that counts fulls, halves, corners, bullnose, and bond beams from the first click as you draw your walls. The model renders every piece in its course and carries the exact SKU counts into the material order, crew estimate, shop drawings, and foreman's Lead link. Built by a mason because existing tools count masonry walls like carpet (length × height × factor) instead of modeling them as bonded units. Demos are available by request. Subscription pricing is $375 per seat per month (floating company seat, with unlimited free view-only and foreman logins on The Lead).
 
 ## Background
 
@@ -25,12 +25,12 @@ A three-minute screen recording of the 88th Avenue pump station being traced and
 ## Pages
 
 ### The job (one page per headache)
-- [Home](https://themasonrymodeler.com/): The estimator on an island: every wall, every piece, every special shape counted by wall and lift before you sign; live 3-D demo of a real pump station job; send us your next bid
+- [Home](https://themasonrymodeler.com/): The estimator on the special-order island (short = 6-week wait, setup fee, different color shade; long = dead non-returnable pallets): interactive 3-D and Shop Sheet A-04 special-shape proof, live 3-D pump station demo, straight $375/mo pricing ($0 view-only & foreman logins), send us your next bid
 - [Estimating](https://themasonrymodeler.com/estimating/): Draw the wall once; TMM lays every block, cut, corner and bar up the gable and around the openings. On our own gabled brick job, within 0.2% of our Bluebeam count
 - [Field](https://themasonrymodeler.com/field/): The Lead, a speed lead for the building: tap a wall, pick a lift, check off block, rebar and grout, drag for a partial lift, View in AR on iPhone/iPad
 - [Changes](https://themasonrymodeler.com/changes/): One model, not four documents: takeoff, bar list, shop drawings and the crew's link all come from the one model; IFC exports carry a revision stamp
 - [Schedule](https://themasonrymodeler.com/schedule/): Day-by-day plan from the block count: lay the lift, sit overnight, grout, go up. Crew-from-deadline and plan-vs-actual are coming
-- [How It Works & Pricing](https://themasonrymodeler.com/how-it-works/): Worked estimate, screenshots, how the count is built, shop drawing, comparison, founder pricing, FAQ
+- [How It Works & Pricing](https://themasonrymodeler.com/how-it-works/): Worked estimate, screenshots, how the count is built, shop drawing, comparison, $375/mo subscription pricing, FAQ
 
 ### Architectural (product / topic pages)
 - [CMU Block Count](https://themasonrymodeler.com/cmu-block-count/): CMU quantity review and a worked estimate with explicit sample material, labor, equipment, overhead, and profit inputs
@@ -53,6 +53,7 @@ A three-minute screen recording of the 88th Avenue pump station being traced and
 - [What Skipping the Shop Drawing Costs You](https://themasonrymodeler.com/blog/what-skipping-the-shop-drawing-costs/): On one recent job the sheets totalled 12,624 units and the order was 11,485 — the 1,139-unit gap was corners counted twice, caught by one line of reconciliation
 - [Stop Paying for Masonry Shop Drawings](https://themasonrymodeler.com/blog/stop-paying-for-masonry-shop-drawings/): The takeoff already paid for the shop drawings; TMM prints the coursed set from the same model that priced the job — no per-sheet fees, no re-draft on revisions
 - [A Masonry Shop Drawing Example, Read Line by Line](https://themasonrymodeler.com/blog/masonry-shop-drawing-example/): One real CMU rake-wall elevation — courses C1–C30 over a curb, lift lines every six courses, vertical and bond beam steel with laps, solid grout hatch, banded block colors, rake cuts — and what each mark means
+- [The Special-Order Island](https://themasonrymodeler.com/blog/the-special-order-island/): Why guessing architectural special orders burns you both ways — short means a 6-week plant wait, setup fee, and mismatched color batch; long means dead non-returnable pallets in the yard — and how modeling every course in 3-D plus handing the crew The Lead protects the order
 
 ## About the founder
 

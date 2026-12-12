@@ -1,9 +1,8 @@
 ---
-// "Send us your next bid" — the one primary action on every pain page.
-// Posts to the same Formspree "Sign Up" form as the old hero demo form
-// (formspree.io/f/mkodkqyy) with request_type=send-prints so leads can be told
-// apart. On the homepage it carries id="demo" (+ #waitlist) so the header's
-// "Book a demo" link and every old /#demo link still land on a form.
+// "Send us your next bid" — the primary conversion form across pages.
+// Posts to Formspree (formspree.io/f/mkodkqyy) with request_type=send-prints.
+// On the homepage it carries id="demo" (+ #waitlist + #send) so every existing
+// header and SEO link lands cleanly on the form.
 interface Props {
   id?: string;
   headline?: string;
@@ -13,9 +12,9 @@ interface Props {
 }
 const {
   id = 'send',
-  headline = 'Send us your next bid.',
-  body = "Leave your email and a line about the job. Ryan will write back with where to send the prints, then walk you through it on a real job. Want a demo first? Say so in the note.",
-  button = 'Send us your next bid',
+  headline = 'Got a job with special shapes on your desk right now?',
+  body = "Leave your email and a note (or paste a Dropbox / Drive plan link). Ryan will run through it on a real job with you — or say 'demo' in the note for a 15-minute screen share.",
+  button = 'Send prints / Talk to Ryan',
   source = 'site',
 } = Astro.props;
 const isHome = id === 'demo';
@@ -34,8 +33,10 @@ const isHome = id === 'demo';
       <input type="text" name="_gotcha" class="fs-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label for={`${id}-email`}>Your email</label>
       <input type="email" id={`${id}-email`} name="email" placeholder="your@email.com" required autocomplete="email" />
-      <label for={`${id}-job`}>The job (optional)</label>
-      <textarea id={`${id}-job`} name="job" placeholder="CMU and brick, two-story, bid due Friday"></textarea>
+      <label for={`${id}-link`}>Plan link — Dropbox / Drive / BuildingConnected (optional)</label>
+      <input type="text" id={`${id}-link`} name="plan_link" placeholder="https://..." autocomplete="off" />
+      <label for={`${id}-job`}>The job or walkthrough note (optional)</label>
+      <textarea id={`${id}-job`} name="job" placeholder="3-color CMU + brick veneer school, bid due Friday — or let's do a 15-min walkthrough"></textarea>
       <button type="submit" class="pain-btn">{button} <span aria-hidden="true">→</span></button>
     </form>
     <p class="send-status" role="status" tabindex="-1" hidden>Thanks. Your note was sent and Ryan will email you back.</p>
@@ -43,6 +44,17 @@ const isHome = id === 'demo';
     <p class="send-direct">Prefer email? Send the prints to <a href="mailto:ryan@themasonrymodeler.com?subject=TMM%20-%20my%20next%20bid">ryan@themasonrymodeler.com</a>.</p>
   </div>
 </section>
+
+<style>
+  .send-form input[type="text"]:not(.fs-gotcha) {
+    width: 100%;
+    padding: 14px;
+    font: 16px/1.4 'Barlow', sans-serif;
+    color: var(--ink);
+    background: var(--chalk);
+    border: 1px solid #8e9ca6;
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLFormElement>('form[data-send-form]').forEach((form) => {

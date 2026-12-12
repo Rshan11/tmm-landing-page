@@ -1,0 +1,166 @@
+---
+import Layout from '../../components/Layout.astro';
+import MasonXMonogram from '../../components/MasonXMonogram.astro';
+import TitleBlock from '../../components/TitleBlock.astro';
+
+const title = "The Special-Order Island in Masonry Estimating | TMM Blog";
+const description = "Short on a special block order means six weeks, a setup fee, and a different shade on the wall. Long means dead pallets in the yard. Here is the fix.";
+const canonical = "https://themasonrymodeler.com/blog/the-special-order-island/";
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Special-Order Island: Short Is a Different Shade, Long Is Dead Pallets",
+  "description": description,
+  "image": "https://themasonrymodeler.com/assets/og-image.png",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@type": "Person",
+    "name": "Ryan Shanley",
+    "jobTitle": "Founder",
+    "worksFor": { "@type": "Organization", "name": "Powder River Masonry" },
+    "url": "https://themasonrymodeler.com/blog/why-i-built-this/",
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Masonry Modeler",
+    "url": "https://themasonrymodeler.com/",
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonical },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://themasonrymodeler.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://themasonrymodeler.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "The Special-Order Island", "item": canonical },
+  ],
+};
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <MasonXMonogram />
+  <TitleBlock sheet="B1.14 — The Special-Order Island" ctaLabel="Send Your Next Bid →" ctaHref="/#demo" />
+
+  <div class="section-divider">
+    <span>Field Notes · B1.14</span>
+    <span class="scale-marks"></span>
+    <span>The Special Order</span>
+  </div>
+
+  <section class="blog-post-hero">
+    <div class="blog-post-hero-inner">
+      <div class="post-kicker">Field Notes</div>
+      <h1>
+        The Special-Order <span class="accent">Island</span>
+      </h1>
+      <div class="post-meta">
+        <span><strong>Ryan Shanley</strong></span>
+        <span>December 2026</span>
+        <span>5 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <article class="blog-post-body">
+
+    <p>
+      Standard gray 8-inch stretcher block is forgiving. If you come up forty pieces short on a Tuesday morning, a flat-bed brings another cube from the local yard before lunch and nobody outside your crew ever hears about it.
+    </p>
+
+    <p>
+      Special-order masonry is a different world. Ground-face, burnished, split-face, glazed brick, custom integral colors — with single bullnose jambs, half bullnose, knockout bond beams, lintel units, and 12-inch corner assemblies mixed across three color bands on the same elevation.
+    </p>
+
+    <p>
+      The afternoon it's time to sign your name to that purchase order, the office gets very quiet. Nobody helps you count it. Nobody else wants their initials on the sheet. That's the island every masonry estimator knows — and most masonry estimating software leaves you standing on it alone.
+    </p>
+
+    <h2>Everyone second-guesses the order once it's wrong</h2>
+
+    <p>
+      The brutal part about a special order is that you lose in both directions, and everybody suddenly becomes an expert after the pallets hit the ground.
+    </p>
+
+    <p>
+      <strong>If you're short,</strong> you aren't driving down to the yard. The block plant isn't batching that integral color mix again for four to six weeks. Now you're paying a short-run setup charge and hot-shot freight while a crew of masons works around an open wall and the GC asks every morning where the jamb units are.
+    </p>
+
+    <p>
+      And even when that makeup pallet finally lands on site, you still aren't out of the woods. A second production run — different humidity, different aggregate moisture, different cure day — comes out a half-shade off against the wall you already laid. You get to stare at that color shift every time you drive past the building for the next twenty years.
+    </p>
+
+    <p>
+      <strong>If you pad it and you're long,</strong> you bleed the other way. Custom architectural shapes don't go back. The supplier didn't pull them off a stock pile; they molded and ground them for your job. Four extra pallets of seven-dollar ground-face bullnose and colored bond-beam halves end up sitting behind your shop in the weeds for five years.
+    </p>
+
+    <blockquote>
+      <p>
+        Short costs you six weeks, a setup charge, and a mismatched shade on the wall. Long leaves dead pallets of your profit sitting in the yard where everyone walks past them.
+      </p>
+    </blockquote>
+
+    <h2>Why padding a percentage never solves it</h2>
+
+    <p>
+      Adding ten percent across an area takeoff feels safe at 9 p.m. on bid night, right up until the plant asks for exact piece counts by SKU.
+    </p>
+
+    <p>
+      Walk one door jamb in half-lap running bond. Course 1 takes a 16-inch full bullnose. Course 2 takes an <a href="/blog/stop-guessing-half-block-order/">8-inch half bullnose</a>. Course 3 is back to a 16-inch full. When the wall switches from an Onyx split-face wainscot at Course 4 to a Sandstone ground-face field at Course 5, and then hits a scheduled bond beam at Course 6, that single jamb has already generated five separate special-order line items.
+    </p>
+
+    <p>
+      An area factor doesn't know which course the color band changes on. It doesn't know whether your control joint fell on an even module or forced a column of purchased halves up a stepped parapet. Padding ten percent makes you long on the stretchers you didn't need and still leaves you short twenty half-bullnose jambs in the base color.
+    </p>
+
+    <h2>Half the time you ordered it right — and Lift 1 still burned you</h2>
+
+    <p>
+      There is one more way a special order goes sideways that nobody talks about. Sometimes the estimator actually counted every special shape to the unit — and the job still runs short on Lift 3.
+    </p>
+
+    <p>
+      Why? Because on Monday morning the crew cracked open a pallet of colored halves or bullnose jambs and burned thirty of them at the saw for closures, or laid finished units into an interior corner where regular stock belonged. Without a clear map at the wall, the field spends whatever is sitting closest to the scaffold.
+    </p>
+
+    <h2>Point to the wall instead of defending a spreadsheet</h2>
+
+    <p>
+      This is the exact problem that pushed me to build The Masonry Modeler. I didn't want a faster way to multiply length times height times 1.125. I wanted to get off the island before signing a six-week special order.
+    </p>
+
+    <p>
+      When you model the wall in TMM — stepped tops, rakes, color bands, openings, control joints, and rebar schedule — the engine lays the actual running bond course by course:
+    </p>
+
+    <ul>
+      <li><strong>Every special SKU separates automatically</strong> — 16-inch full bullnose vs. 8-inch half bullnose, inside and outside corners, 12-inch corner-plus-spacer pairs, colored knockout bond beams, lintel blocks, and half-highs, split by finish and color band.</li>
+      <li><strong>Anyone can verify it on the wall</strong> — when an owner, PM, or supplier questions a line item, you don't defend a formula in Excel. You open the 3-D wall or the color-coded <a href="/masonry-shop-drawings/">coursed shop drawing</a> where every single unit is sitting in its course.</li>
+      <li><strong>The crew sees where the specials go</strong> — send your foreman <a href="/field/">The Lead</a> on his phone so he sees the exact <a href="/cmu-block-count/">piece count and special-shape layout</a> for Lift 1 before a saw ever touches a custom block.</li>
+    </ul>
+
+    <p>
+      One batch. One color run. Nothing waiting on a second plant setup, and no dead pallets parked behind the shop at closeout.
+    </p>
+
+    <p>
+      If you have a job with special shapes and color bands sitting on your desk right now, send the prints over and check the piece list against your own count.
+    </p>
+
+    <a href="/#demo" class="post-cta-inline">Send us your next bid →</a>
+
+  </article>
+
+  <div class="blog-post-footer">
+    <a href="/blog/" class="blog-back-link">← All posts</a>
+  </div>
+</Layout>

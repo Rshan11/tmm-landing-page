@@ -1,86 +1,76 @@
 ---
-// Founder pricing — two cards. Card A (founder seat) is the highlighted/
-// primary card; Card B is the plain "what a seat covers" card.
-//
-// Pricing copy updated 2026-08-01 to Ryan's wording. Deliberately NOT a live
-// remaining-seat counter: the offer reads "first 10 companies", which carries
-// the scarcity without asserting a number nobody is maintaining. When seats
-// actually sell, a real counter can replace `seatCap` and it will be true.
+// Straight pricing — two cards. Card A ($375/mo company editing seat);
+// Card B ($0 view-only & foreman logins + isolated company server).
 interface Props {
   sectionNum?: string;
   label?: string;
-  seatCap?: number;
   ctaHref?: string;
   ctaLabel?: string;
   contactEmail?: string;
 }
 
 const {
-  sectionNum = '09',
+  sectionNum = '06',
   label = 'Pricing',
-  seatCap = 10,
   ctaHref = '/#demo',
-  ctaLabel = 'Book a demo',
-  // Direct route for a buyer who is already convinced and doesn't want a
-  // waitlist. TMM's own address — the product stands on its own brand.
+  ctaLabel = 'Send us your next bid',
   contactEmail = 'ryan@themasonrymodeler.com',
 } = Astro.props;
 
 const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
-  'Founder seat — ready to talk'
+  'TMM subscription — ready to talk'
 )}&body=${encodeURIComponent(
   "Tell me about your outfit and the work you bid, and I'll get you set up."
 )}`;
 
-const founderFeatures = [
-  'Block today — brick, stone and thin brick included as they ship, no upcharge',
-  'Takeoff, bid & add-alternates with visible math',
-  'Shop drawings, keyed elevations & placing sets',
-  'Your crews, rates & regions on every project',
-  'Direct line to the founder — your walls shape the roadmap',
+const seatFeatures = [
+  'CMU, brick veneer, cavity wall, stone, and thin brick — all included',
+  'Takeoff, loaded crew & burden bidding, and 2-click supplier quote copy',
+  'In-house shop drawings, coursed elevations & steel rebar bar lists',
+  'Floating company seat — whoever starts editing signs it out (frees after 15 min idle)',
+  'US Imperial & Canadian Metric (190/200 mm block, 15M/20M bar)',
 ];
 
-const coverageFeatures = [
-  'Unlimited projects & walls',
-  'Every update, included — the roadmap ships weekly',
-  "Your feedback becomes features: founders' walls get built first",
-  'No per-report fees, no export fees, no surprise tiers',
+const includedFeatures = [
+  'Unlimited view-only logins for owners, PMs, and superintendents',
+  'The Lead field link & iOS AR — foremen see blocks and bars, never your bid margins',
+  'Dedicated company server & isolated database — your drawings and unit prices stay yours',
+  'Unlimited projects, sheets & revisions — no per-sheet export fees, cancel anytime',
 ];
 ---
 
 <section class="pricing-section" id="pricing">
   <div class="pricing-inner">
     <div class="section-num" data-num={sectionNum}>{label}</div>
-    <h2>Masonry estimating software at founder pricing. Locked for life.</h2>
+    <h2>One short-run setup charge &mdash; or two dead pallets in the yard &mdash; costs more than a year.</h2>
     <p class="pricing-lead">
-      Your rate is locked for life. Every wall type is included as it comes online —
-      block today, brick, stone, and thin brick as they ship. No upcharge.
+      Straight monthly pricing. Every wall type is included, and view-only and foreman logins are free so your whole crew works off the same count.
     </p>
 
     <div class="pricing-cards">
       <div class="pricing-card pricing-card-hot">
-        <div class="pricing-card-head">Founder seat &mdash; first {seatCap} companies</div>
-        <div class="pricing-amount">$300<span> per seat, per month</span></div>
+        <div class="pricing-card-head">Estimating &amp; Shop Drawing Seat</div>
+        <div class="pricing-amount">$375<span> per seat, per month</span></div>
         <ul class="pricing-list">
-          {founderFeatures.map((item) => <li>{item}</li>)}
+          {seatFeatures.map((item) => <li>{item}</li>)}
         </ul>
         <p class="pricing-note">
-          Price never rises while your seat is active. <strong>You're buying it from the contractor who bids with it.</strong>
+          Rate stays locked while your subscription is active. <strong>You're buying straight from a mason contractor who bids with it every week.</strong>
         </p>
         <a href={ctaHref} class="hero-cta pricing-cta">{ctaLabel}<span class="hero-cta-arrow">→</span></a>
         <p class="pricing-direct">
-          Have a question? <a href={contactHref}>Talk to Ryan</a> — ask about your work and current availability.
+          Have a question? <a href={contactHref}>Talk to Ryan</a> &mdash; ask about your work or set up a 15-minute walkthrough.
         </p>
       </div>
 
       <div class="pricing-card">
-        <div class="pricing-card-head">What a seat covers</div>
-        <div class="pricing-amount">Everything<span> &mdash; one seat, whole model</span></div>
+        <div class="pricing-card-head">Viewers, Foremen &amp; Private Server</div>
+        <div class="pricing-amount">$0<span> &mdash; unlimited view-only &amp; crew logins</span></div>
         <ul class="pricing-list">
-          {coverageFeatures.map((item) => <li>{item}</li>)}
+          {includedFeatures.map((item) => <li>{item}</li>)}
         </ul>
         <p class="pricing-note">
-          Bid one mid-size CMU job with it and the seat has paid for the year.
+          Every company runs on its own isolated server and database &mdash; never mixed into a shared table with competitors.
         </p>
       </div>
     </div>
