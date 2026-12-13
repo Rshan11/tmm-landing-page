@@ -33,11 +33,13 @@ const casperArImg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http:/
             <h2>Georgeville Arsenic Pump Station</h2>
             <p>Two-color 8&Prime; CMU (Onyx base + Glacier White field), gabled rakes, 6 openings, CIP concrete curb, <strong>1,481 blocks</strong>, and <strong>257 #5 bars (2,190 lbs)</strong>.</p>
           </div>
-          <a rel="ar" href="/view/georgeville/model.usdz" class="ar-ql-link" id="arLinkGeorgeville">
+          <a rel="ar" href="/view/georgeville/desk.usdz" class="ar-ql-link" id="arLinkGeorgeville">
             <img src={georgevilleArImg} width="560" height="76" alt="Drop Georgeville Pump Station on your desk in AR" />
           </a>
           <div class="ar-card-links">
-            <a href="/view/georgeville/" class="ar-3d-btn">Open interactive 3-D Lead viewer (tap lifts &amp; bars) &rarr;</a>
+            <a href="/view/georgeville/" class="ar-3d-btn">Open interactive 3-D Lead viewer &rarr;</a>
+            &nbsp;&middot;&nbsp;
+            <a rel="ar" href="/view/georgeville/model.usdz" class="ar-3d-btn"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" alt="" style="display:inline" />1:1 Full-Size Jobsite AR &rarr;</a>
           </div>
         </div>
 
@@ -47,11 +49,13 @@ const casperArImg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http:/
             <h2>Casper Commercial Arena</h2>
             <p><strong>51 walls</strong> of 4&Prime; and 8&Prime; CMU: <strong>13,125 blocks</strong> (332 corners, 678 halves, 2,607 bond beams, 1,137 cuts) and <strong>2,152 bars (12,183 lbs)</strong>.</p>
           </div>
-          <a rel="ar" href="/view/casper-arena/model.usdz" class="ar-ql-link" id="arLinkCasper">
+          <a rel="ar" href="/view/casper-arena/desk.usdz" class="ar-ql-link" id="arLinkCasper">
             <img src={casperArImg} width="560" height="76" alt="Drop Casper Commercial Arena on your desk in AR" />
           </a>
           <div class="ar-card-links">
-            <a href="/view/casper-arena/" class="ar-3d-btn">Open interactive 3-D Lead viewer (51 walls by lift) &rarr;</a>
+            <a href="/view/casper-arena/" class="ar-3d-btn">Open interactive 3-D Lead viewer (51 walls) &rarr;</a>
+            &nbsp;&middot;&nbsp;
+            <a rel="ar" href="/view/casper-arena/model.usdz" class="ar-3d-btn"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" alt="" style="display:inline" />1:1 Full-Size Jobsite AR &rarr;</a>
           </div>
         </div>
       </div>
@@ -152,7 +156,7 @@ const casperArImg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http:/
       }
     } else if (supportsAr && auto) {
       // iPhone / iPad scanning the desktop QR code: hand the USDZ directly to iOS Quick Look AR.
-      const usdzUrl = job === 'casper' ? '/view/casper-arena/model.usdz' : '/view/georgeville/model.usdz';
+      const usdzUrl = job === 'casper' ? '/view/casper-arena/desk.usdz' : '/view/georgeville/desk.usdz';
       if (statusEl) {
         statusEl.textContent = 'Opening Apple AR camera view… (Tap a building card below anytime to re-open or switch jobs.)';
       }

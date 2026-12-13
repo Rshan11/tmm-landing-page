@@ -6,3 +6,6 @@
 
 /view/:job/model.usdz
   Content-Type: model/vnd.usdz+zip
+
+/view/:job/desk.usdz
+  Content-Type: model/vnd.usdz+zip

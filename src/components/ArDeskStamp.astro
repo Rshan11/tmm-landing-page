@@ -6,8 +6,8 @@
 // - On iPhone / iPad: also surfaces a direct 1-tap <a rel="ar"><img/></a> Quick Look trigger right in place.
 import { renderQrSvg } from '../utils/qrSvg';
 
-const defaultProdUrl = 'https://themasonrymodeler.com/ar/?auto=1';
-const casperProdUrl = 'https://themasonrymodeler.com/ar/?j=casper&auto=1';
+const defaultProdUrl = 'https://themasonrymodeler.com/view/georgeville/desk.usdz';
+const casperProdUrl = 'https://themasonrymodeler.com/view/casper-arena/desk.usdz';
 const qrGeorgeville = renderQrSvg(defaultProdUrl, { fg: '#171b1e', bg: '#ffffff', quiet: 3 });
 const qrCasper = renderQrSvg(casperProdUrl, { fg: '#171b1e', bg: '#ffffff', quiet: 3 });
 
@@ -72,7 +72,7 @@ const directArSvgCasper = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="
         <div class="ar-direct-wrap">
           <a
             rel="ar"
-            href="/view/georgeville/model.usdz"
+            href="/view/georgeville/desk.usdz"
             class="ar-direct-ql"
             id="arDirectGeorgeville"
           >
@@ -85,7 +85,7 @@ const directArSvgCasper = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="
           </a>
           <a
             rel="ar"
-            href="/view/casper-arena/model.usdz"
+            href="/view/casper-arena/desk.usdz"
             class="ar-direct-ql"
             id="arDirectCasper"
             hidden
@@ -386,22 +386,22 @@ const directArSvgCasper = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="
 
   const JOBS = {
     georgeville: {
-      tag: 'GEORGEVILLE',
-      query: '/ar/?auto=1',
+      tag: 'GEORGEVILLE · 18" DESK SCALE',
+      query: '/view/georgeville/desk.usdz',
       viewHref: '/view/georgeville/',
       blocks: '1,481 CMU',
       specials: '68 Corners · 77 Halves · 380 BB',
       steel: '257 #5 Bars (2,190 lbs)',
-      grout: '13.6 CY · 4 Lifts',
+      grout: '13.6 CY · 18.7" Desk Model',
     },
     casper: {
-      tag: 'CASPER ARENA',
-      query: '/ar/?j=casper&auto=1',
+      tag: 'CASPER ARENA · 26" DESK SCALE',
+      query: '/view/casper-arena/desk.usdz',
       viewHref: '/view/casper-arena/',
       blocks: '13,125 CMU',
       specials: '332 Corners · 678 Halves · 2,607 BB',
       steel: '2,152 Bars (12,183 lbs)',
-      grout: '89.5 CY · 51 Walls',
+      grout: '89.5 CY · 25.7" Desk Model',
     },
   } as const;
 
