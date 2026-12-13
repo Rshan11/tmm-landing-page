@@ -31,6 +31,7 @@ A three-minute screen recording of the 88th Avenue pump station being traced and
 - [Changes](https://themasonrymodeler.com/changes/): One model, not four documents: takeoff, bar list, shop drawings and the crew's link all come from the one model; IFC exports carry a revision stamp
 - [Schedule](https://themasonrymodeler.com/schedule/): Day-by-day plan from the block count: lay the lift, sit overnight, grout, go up. Crew-from-deadline and plan-vs-actual are coming
 - [How It Works & Pricing](https://themasonrymodeler.com/how-it-works/): Worked estimate, screenshots, how the count is built, shop drawing, comparison, $375/mo subscription pricing, FAQ
+- [Desk & 1:1 Jobsite AR](https://themasonrymodeler.com/ar/): Drop a real coursed CMU and rebar building export (Georgeville Pump Station with 1,481 blocks & 257 #5 bars, or Casper Commercial Arena with 51 walls, 13,125 blocks & 2,152 bars) onto your desk or walk inside at 1:1 scale in iPhone AR with zero app install
 
 ### Architectural (product / topic pages)
 - [CMU Block Count](https://themasonrymodeler.com/cmu-block-count/): CMU quantity review and a worked estimate with explicit sample material, labor, equipment, overhead, and profit inputs

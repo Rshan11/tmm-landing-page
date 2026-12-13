@@ -9,6 +9,7 @@ import Layout from '../components/Layout.astro';
 import MasonXMonogram from '../components/MasonXMonogram.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import SpecialOrderInspector from '../components/SpecialOrderInspector.astro';
+import ArDeskStamp from '../components/ArDeskStamp.astro';
 import TryItSection from '../components/TryItSection.astro';
 import PricingSection from '../components/PricingSection.astro';
 import PageTiles from '../components/PageTiles.astro';
@@ -50,12 +51,15 @@ const canonical = 'https://themasonrymodeler.com/';
         <p><strong>One batch. One color run. Zero guessing.</strong> And when someone questions a number, point right to the sheet.</p>
         <div class="pain-actions">
           <a class="pain-btn" href="#send">Send us your next bid</a>
-          <a class="pain-btn-alt" href="#try-it">Try a real job</a>
+          <a class="pain-btn-alt" href="#desk-ar">Drop on your desk (AR)</a>
+          <a class="pain-btn-alt" href="#try-it">Spin 3-D in browser</a>
         </div>
       </div>
       <p class="pain-mono">Built at Powder River Masonry &middot; $375/mo per seat &middot; view-only &amp; foreman logins free</p>
     </div>
   </section>
+
+  <ArDeskStamp />
 
   <section class="page-section pain-sec" id="protect-order">
     <div class="page-section-inner section-wide">

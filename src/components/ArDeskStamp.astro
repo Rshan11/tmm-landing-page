@@ -1,0 +1,477 @@
+---
+// Architectural "Drop a Real Building on Your Desk in AR" blueprint stamp.
+// - On Desktop: shows a crisp vector QR code (zero external dependency, pre-rendered at build
+//   time and synced to window.location.origin on preview domains) that launches /ar/?auto=1 on
+//   the visitor's phone camera (native Apple AR Quick Look on iPhone/iPad; interactive 3-D Lead on Android).
+// - On iPhone / iPad: also surfaces a direct 1-tap <a rel="ar"><img/></a> Quick Look trigger right in place.
+import { renderQrSvg } from '../utils/qrSvg';
+
+const defaultProdUrl = 'https://themasonrymodeler.com/ar/?auto=1';
+const casperProdUrl = 'https://themasonrymodeler.com/ar/?j=casper&auto=1';
+const qrGeorgeville = renderQrSvg(defaultProdUrl, { fg: '#171b1e', bg: '#ffffff', quiet: 3 });
+const qrCasper = renderQrSvg(casperProdUrl, { fg: '#171b1e', bg: '#ffffff', quiet: 3 });
+
+// Sole-child <img> SVG graphics for strict iOS Safari <a rel="ar"> inline Quick Look support
+const directArSvgGeorgeville = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="460" height="58" viewBox="0 0 460 58"><rect width="460" height="58" fill="#b83c36"/><g transform="translate(18,13)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><path d="M16 2l13 7.5v15L16 32 3 24.5v-15z"/><path d="M3 9.5L16 17l13-7.5M16 17v15"/></g><text x="60" y="26" font-family="Barlow Condensed, Oswald, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.7" fill="#ffffff">TAP TO DROP THIS BUILDING ON YOUR DESK (IPHONE AR)</text><text x="60" y="44" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#f7d6d3">NO APP INSTALL · GEORGEVILLE PUMP STATION · 1,481 BLOCKS + REBAR</text></svg>`)}`;
+
+const directArSvgCasper = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="460" height="58" viewBox="0 0 460 58"><rect width="460" height="58" fill="#b83c36"/><g transform="translate(18,13)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><path d="M16 2l13 7.5v15L16 32 3 24.5v-15z"/><path d="M3 9.5L16 17l13-7.5M16 17v15"/></g><text x="60" y="26" font-family="Barlow Condensed, Oswald, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.7" fill="#ffffff">TAP TO DROP CASPER ARENA ON YOUR DESK (IPHONE AR)</text><text x="60" y="44" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#f7d6d3">NO APP INSTALL · 51 WALLS · 13,125 BLOCKS · 2,152 REBAR BARS</text></svg>`)}`;
+---
+
+<section class="ar-desk-section" id="desk-ar" aria-labelledby="ar-desk-heading">
+  <div class="ar-desk-inner">
+    <div class="ar-desk-plate">
+      <!-- Left: Copy, job toggle, exact piece ledger, and direct iOS Quick Look button -->
+      <div class="ar-desk-copy">
+        <div class="ar-stamp-header">
+          <span class="ar-stamp-pill">DETAIL AR-01 &middot; ZERO APP INSTALL</span>
+          <span class="ar-stamp-meta">TABLETOP SCALE OR 1:1 FULL SIZE</span>
+        </div>
+
+        <h2 id="ar-desk-heading" class="ar-desk-h2">
+          Other sites show colored polygons on a PDF. <span class="accent">Put a real coursed building on your desk right now.</span>
+        </h2>
+
+        <p class="ar-desk-body">
+          Pull out your phone and point the camera at the stamp. Set an actual TMM building export &mdash; every block, half, corner, bond beam, opening, and <strong>#5 rebar bar</strong> &mdash; right on top of your bid prints. Pinch to inspect a jamb on your desk, or tap <strong>100%</strong> in the yard and walk inside the walls at full 1:1 scale.
+        </p>
+
+        <div class="ar-job-tabs" role="tablist" aria-label="Choose AR building">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="ar-job-tab is-active"
+            data-ar-tab="georgeville"
+          >
+            <span class="tab-kicker">JOB 01 &middot; INSTANT (1.2 MB)</span>
+            <strong>Georgeville Pump Station</strong>
+            <span class="tab-sub">1,481 CMU &middot; 2 colors + rakes &middot; 257 #5 bars</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="ar-job-tab"
+            data-ar-tab="casper"
+          >
+            <span class="tab-kicker">JOB 02 &middot; FULL ARENA (11 MB)</span>
+            <strong>Casper Commercial Arena</strong>
+            <span class="tab-sub">51 walls &middot; 13,125 CMU &middot; 2,152 rebar bars</span>
+          </button>
+        </div>
+
+        <!-- Live model ledger -->
+        <div class="ar-ledger" id="arLedger">
+          <div><span>BLOCKS</span><strong data-ar-stat="blocks">1,481 CMU</strong></div>
+          <div><span>SPECIALS</span><strong data-ar-stat="specials">68 Corners &middot; 77 Halves &middot; 380 BB</strong></div>
+          <div><span>REINFORCING</span><strong data-ar-stat="steel">257 #5 Bars (2,190 lbs)</strong></div>
+          <div><span>GROUT</span><strong data-ar-stat="grout">13.6 CY &middot; 4 Lifts</strong></div>
+        </div>
+
+        <!-- Direct 1-tap Apple AR Quick Look link (sole-child <img> per WebKit rel="ar" spec) -->
+        <div class="ar-direct-wrap">
+          <a
+            rel="ar"
+            href="/view/georgeville/model.usdz"
+            class="ar-direct-ql"
+            id="arDirectGeorgeville"
+          >
+            <img
+              src={directArSvgGeorgeville}
+              width="460"
+              height="58"
+              alt="Tap to drop Georgeville Pump Station on your desk in iPhone AR"
+            />
+          </a>
+          <a
+            rel="ar"
+            href="/view/casper-arena/model.usdz"
+            class="ar-direct-ql"
+            id="arDirectCasper"
+            hidden
+          >
+            <img
+              src={directArSvgCasper}
+              width="460"
+              height="58"
+              alt="Tap to drop Casper Commercial Arena on your desk in iPhone AR"
+            />
+          </a>
+          <p class="ar-direct-note">
+            On desktop? Scan the blueprint QR with your phone camera &mdash; or <a href="/view/georgeville/" id="arWebFallback">open the 3-D model in this browser &rarr;</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Architectural Blueprint QR Stamp -->
+      <div class="ar-qr-column">
+        <div class="ar-qr-sheet">
+          <div class="ar-qr-top">
+            <span>IPHONE CAMERA &rarr; AR</span>
+            <span id="arQrJobTag">GEORGEVILLE</span>
+          </div>
+
+          <div class="ar-qr-box" id="arQrContainer" data-prod-g-vb={qrGeorgeville.viewBoxSize} data-prod-c-vb={qrCasper.viewBoxSize}>
+            <svg
+              id="arQrSvg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox={`0 0 ${qrGeorgeville.viewBoxSize} ${qrGeorgeville.viewBoxSize}`}
+              shape-rendering="crispEdges"
+              role="img"
+              aria-label="Scan with iPhone camera to place masonry building on your desk in AR"
+            >
+              <rect id="arQrBg" width={qrGeorgeville.viewBoxSize} height={qrGeorgeville.viewBoxSize} fill="#ffffff" />
+              <path id="arQrPath" d={qrGeorgeville.pathD} fill="#171b1e" />
+            </svg>
+          </div>
+
+          <!-- Hidden precomputed Casper path for zero-latency switching on themasonrymodeler.com -->
+          <template id="arQrPrecomputed" data-g-path={qrGeorgeville.pathD} data-g-vb={qrGeorgeville.viewBoxSize} data-c-path={qrCasper.pathD} data-c-vb={qrCasper.viewBoxSize}></template>
+
+          <div class="ar-qr-steps">
+            <div><strong>1.</strong> Point iPhone camera at square</div>
+            <div><strong>2.</strong> Aim at your desk or prints</div>
+            <div><strong>3.</strong> Pinch tabletop or tap <strong>100%</strong> 1:1</div>
+          </div>
+
+          <div class="ar-qr-foot">
+            <span>NO APP &middot; ANDROID OPENS 3-D LEAD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ar-desk-section {
+    background: #e6eaed;
+    border-top: 2px solid #171b1e;
+    border-bottom: 2px solid #171b1e;
+    padding: 36px 20px;
+  }
+  .ar-desk-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .ar-desk-plate {
+    background: #171b1e;
+    color: #f2f4f5;
+    border: 1px solid #171b1e;
+    box-shadow: 0 12px 30px rgba(17, 23, 27, 0.14);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) 290px;
+    gap: 28px;
+    align-items: center;
+  }
+  .ar-stamp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .ar-stamp-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #b83c36;
+    color: #ffffff;
+    padding: 4px 9px;
+  }
+  .ar-stamp-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #9fb0bc;
+  }
+  .ar-desk-h2 {
+    font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3.3vw, 38px);
+    line-height: 1.06;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 12px;
+  }
+  .ar-desk-h2 .accent {
+    color: #ed8178;
+  }
+  .ar-desk-body {
+    margin: 0 0 18px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #d5dce0;
+  }
+  .ar-job-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .ar-job-tab {
+    text-align: left;
+    background: #20262b;
+    border: 1px solid #3a444c;
+    padding: 11px 13px;
+    color: #d5dce0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .ar-job-tab:hover {
+    border-color: #8e9ca6;
+  }
+  .ar-job-tab.is-active {
+    background: #261e1d;
+    border-color: #ed8178;
+    border-left: 3px solid #e0594b;
+  }
+  .ar-job-tab .tab-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: #ed8178;
+  }
+  .ar-job-tab strong {
+    font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .ar-job-tab .tab-sub {
+    font-size: 12.5px;
+    color: #b4bec5;
+  }
+  .ar-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px;
+    background: #111518;
+    border: 1px solid #2e373e;
+    margin-bottom: 14px;
+  }
+  .ar-ledger div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ar-ledger span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    color: #8896a0;
+  }
+  .ar-ledger strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #f2f4f5;
+  }
+  .ar-direct-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ar-direct-ql {
+    display: inline-block;
+    max-width: 460px;
+    line-height: 0;
+    text-decoration: none;
+    border: 1px solid rgba(237, 129, 120, 0.45);
+  }
+  .ar-direct-ql img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ar-direct-note {
+    margin: 0;
+    font-size: 13.5px;
+    color: #aeb9c0;
+  }
+  .ar-direct-note a {
+    color: #ed8178;
+    font-weight: 600;
+    text-underline-offset: 2px;
+  }
+  .ar-qr-column {
+    display: flex;
+    justify-content: center;
+  }
+  .ar-qr-sheet {
+    width: 100%;
+    background: #f4f6f7;
+    color: #171b1e;
+    border: 2px solid #c3cbd0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ar-qr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-bottom: 1.5px solid #171b1e;
+    padding-bottom: 6px;
+  }
+  .ar-qr-top span:last-child {
+    color: #922d29;
+  }
+  .ar-qr-box {
+    background: #ffffff;
+    border: 1.5px solid #171b1e;
+    padding: 6px;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+  }
+  .ar-qr-box svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ar-qr-steps {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #262d32;
+    border-top: 1px solid #c3cbd0;
+    padding-top: 8px;
+  }
+  .ar-qr-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #55626b;
+    text-align: center;
+    background: #e3e8eb;
+    padding: 4px 6px;
+  }
+  @media (max-width: 920px) {
+    .ar-desk-plate {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ar-ledger {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ar-qr-sheet {
+      max-width: 300px;
+    }
+  }
+  @media (max-width: 580px) {
+    .ar-job-tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ar-desk-plate {
+      padding: 20px 16px;
+    }
+  }
+</style>
+
+<script>
+  import { renderQrSvg } from '../utils/qrSvg';
+
+  const JOBS = {
+    georgeville: {
+      tag: 'GEORGEVILLE',
+      query: '/ar/?auto=1',
+      viewHref: '/view/georgeville/',
+      blocks: '1,481 CMU',
+      specials: '68 Corners · 77 Halves · 380 BB',
+      steel: '257 #5 Bars (2,190 lbs)',
+      grout: '13.6 CY · 4 Lifts',
+    },
+    casper: {
+      tag: 'CASPER ARENA',
+      query: '/ar/?j=casper&auto=1',
+      viewHref: '/view/casper-arena/',
+      blocks: '13,125 CMU',
+      specials: '332 Corners · 678 Halves · 2,607 BB',
+      steel: '2,152 Bars (12,183 lbs)',
+      grout: '89.5 CY · 51 Walls',
+    },
+  } as const;
+
+  type JobKey = keyof typeof JOBS;
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-ar-tab]');
+  const svgEl = document.getElementById('arQrSvg');
+  const bgEl = document.getElementById('arQrBg');
+  const pathEl = document.getElementById('arQrPath');
+  const tagEl = document.getElementById('arQrJobTag');
+  const preEl = document.getElementById('arQrPrecomputed');
+  const directG = document.getElementById('arDirectGeorgeville');
+  const directC = document.getElementById('arDirectCasper');
+  const fallbackA = document.getElementById('arWebFallback') as HTMLAnchorElement | null;
+
+  let currentJob: JobKey = 'georgeville';
+
+  function updateQr(job: JobKey) {
+    currentJob = job;
+    const info = JOBS[job];
+    const origin = window.location.origin;
+    const isProdOrigin = origin === 'https://themasonrymodeler.com';
+
+    let vb = 35;
+    let d = '';
+    if (isProdOrigin && preEl) {
+      vb = Number(job === 'casper' ? preEl.dataset.cVb : preEl.dataset.gVb) || 35;
+      d = (job === 'casper' ? preEl.dataset.cPath : preEl.dataset.gPath) || '';
+    } else {
+      const generated = renderQrSvg(origin + info.query, { quiet: 3 });
+      vb = generated.viewBoxSize;
+      d = generated.pathD;
+    }
+
+    if (svgEl && bgEl && pathEl && d) {
+      svgEl.setAttribute('viewBox', `0 0 ${vb} ${vb}`);
+      bgEl.setAttribute('width', String(vb));
+      bgEl.setAttribute('height', String(vb));
+      pathEl.setAttribute('d', d);
+    }
+    if (tagEl) tagEl.textContent = info.tag;
+    if (directG) directG.hidden = job !== 'georgeville';
+    if (directC) directC.hidden = job !== 'casper';
+    if (fallbackA) fallbackA.href = info.viewHref;
+
+    const setStat = (key: string, val: string) => {
+      const el = document.querySelector<HTMLElement>(`[data-ar-stat="${key}"]`);
+      if (el) el.textContent = val;
+    };
+    setStat('blocks', info.blocks);
+    setStat('specials', info.specials);
+    setStat('steel', info.steel);
+    setStat('grout', info.grout);
+
+    tabs.forEach((btn) => {
+      const active = btn.dataset.arTab === job;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const job = (btn.dataset.arTab === 'casper' ? 'casper' : 'georgeville') as JobKey;
+      updateQr(job);
+    });
+  });
+
+  // Sync QR code to current origin immediately so preview builds scan cleanly too
+  if (window.location.origin !== 'https://themasonrymodeler.com') {
+    updateQr(currentJob);
+  }
+</script>

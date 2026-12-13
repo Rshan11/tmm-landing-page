@@ -1,0 +1,164 @@
+---
+import Layout from '../components/Layout.astro';
+import MasonXMonogram from '../components/MasonXMonogram.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = 'Drop a Masonry Building on Your Desk in AR | The Masonry Modeler';
+const description = 'Open a real coursed CMU and rebar building on your desk or jobsite at 1:1 scale in iPhone AR — no app download, straight from The Masonry Modeler.';
+const canonical = 'https://themasonrymodeler.com/ar/';
+
+// Inline SVG button graphics so <img> is the sole child of <a rel="ar"> (strict iOS Safari AR Quick Look rule).
+const georgevilleArImg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="560" height="76" viewBox="0 0 560 76"><rect width="560" height="76" fill="#b83c36"/><rect x="1" y="1" width="558" height="74" fill="none" stroke="#ed8178" stroke-opacity="0.45"/><g transform="translate(22,19)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><path d="M19 3l15 8.5v17L19 37 4 28.5v-17z"/><path d="M4 11.5L19 20l15-8.5M19 20v17"/></g><text x="72" y="33" font-family="Barlow Condensed, Oswald, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.8" fill="#ffffff">DROP GEORGEVILLE PUMP STATION ON YOUR DESK (AR)</text><text x="72" y="55" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#f7d6d3">1,481 CMU BLOCKS · 257 #5 BARS · 2 COLORS + RAKES · 1.2 MB INSTANT</text></svg>`)}`;
+
+const casperArImg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="560" height="76" viewBox="0 0 560 76"><rect width="560" height="76" fill="#20262b"/><rect x="1" y="1" width="558" height="74" fill="none" stroke="#5b6973"/><g transform="translate(22,19)" fill="none" stroke="#ed8178" stroke-width="2" stroke-linejoin="round"><path d="M19 3l15 8.5v17L19 37 4 28.5v-17z"/><path d="M4 11.5L19 20l15-8.5M19 20v17"/></g><text x="72" y="33" font-family="Barlow Condensed, Oswald, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.8" fill="#f2f4f5">DROP CASPER COMMERCIAL ARENA ON YOUR DESK (AR)</text><text x="72" y="55" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#c3cbd0">51 WALLS · 13,125 CMU BLOCKS · 2,152 REBAR BARS · 11 MB FULL ARENA</text></svg>`)}`;
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <MasonXMonogram />
+  <TitleBlock sheet="AR-01 — Desk & 1:1 AR" ctaLabel="Send Your Next Bid →" ctaHref="/#demo" />
+
+  <section class="page-section page-section-dark pain-sec ar-page">
+    <div class="page-section-inner">
+      <p class="pain-kicker">Sheet AR-01 &middot; Zero-App Tabletop &amp; 1:1 Jobsite Scale</p>
+      <h1 class="pain-h1" style="margin-bottom: 12px;">Drop the building <span class="accent">on your desk.</span></h1>
+      <p id="arStatus" class="ar-lead">
+        Tap a job below on iPhone or iPad to place every coursed CMU block, corner, bond beam, and rebar bar right on your table &mdash; or switch to <strong>100%</strong> and walk inside the walls at full 1:1 scale.
+      </p>
+
+      <div class="ar-cards">
+        <div class="ar-card" id="card-georgeville">
+          <div class="ar-card-head">
+            <span class="pain-mono">JOB 01 &middot; FASTEST LOAD (1.2 MB)</span>
+            <h2>Georgeville Arsenic Pump Station</h2>
+            <p>Two-color 8&Prime; CMU (Onyx base + Glacier White field), gabled rakes, 6 openings, CIP concrete curb, <strong>1,481 blocks</strong>, and <strong>257 #5 bars (2,190 lbs)</strong>.</p>
+          </div>
+          <a rel="ar" href="/view/georgeville/model.usdz" class="ar-ql-link" id="arLinkGeorgeville">
+            <img src={georgevilleArImg} width="560" height="76" alt="Drop Georgeville Pump Station on your desk in AR" />
+          </a>
+          <div class="ar-card-links">
+            <a href="/view/georgeville/" class="ar-3d-btn">Open interactive 3-D Lead viewer (tap lifts &amp; bars) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="ar-card" id="card-casper">
+          <div class="ar-card-head">
+            <span class="pain-mono">JOB 02 &middot; COMMERCIAL SCALE (11 MB)</span>
+            <h2>Casper Commercial Arena</h2>
+            <p><strong>51 walls</strong> of 4&Prime; and 8&Prime; CMU: <strong>13,125 blocks</strong> (332 corners, 678 halves, 2,607 bond beams, 1,137 cuts) and <strong>2,152 bars (12,183 lbs)</strong>.</p>
+          </div>
+          <a rel="ar" href="/view/casper-arena/model.usdz" class="ar-ql-link" id="arLinkCasper">
+            <img src={casperArImg} width="560" height="76" alt="Drop Casper Commercial Arena on your desk in AR" />
+          </a>
+          <div class="ar-card-links">
+            <a href="/view/casper-arena/" class="ar-3d-btn">Open interactive 3-D Lead viewer (51 walls by lift) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="pain-mono" style="margin-top: 24px;">
+        Exported straight from The Masonry Modeler &middot; <a href="/#demo" style="color: #ed8178;">Send us your next bid &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>
+
+<style>
+  .ar-page .ar-lead {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #d7dee2;
+    max-width: 680px;
+    margin: 0 0 24px;
+  }
+  .ar-cards {
+    display: grid;
+    gap: 20px;
+    max-width: 640px;
+  }
+  .ar-card {
+    background: #20262b;
+    border: 1px solid #39424a;
+    border-left: 4px solid var(--signal);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ar-card.is-selected {
+    border-color: #ed8178;
+    box-shadow: 0 0 0 1px rgba(237, 129, 120, 0.35);
+  }
+  .ar-card-head h2 {
+    font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 4px 0 6px;
+  }
+  .ar-card-head p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #c3cbd0;
+  }
+  .ar-ql-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    line-height: 0;
+  }
+  .ar-ql-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ar-3d-btn {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2f4f5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
+
+<script>
+  (function () {
+    const q = new URLSearchParams(window.location.search);
+    const job = q.get('j') === 'casper' ? 'casper' : 'georgeville';
+    const auto = q.get('auto') === '1';
+    const statusEl = document.getElementById('arStatus');
+    const selectedCard = document.getElementById(job === 'casper' ? 'card-casper' : 'card-georgeville');
+    selectedCard?.classList.add('is-selected');
+
+    const probe = document.createElement('a');
+    const supportsAr = !!(probe.relList && probe.relList.supports && probe.relList.supports('ar'));
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (isAndroid && !supportsAr) {
+      // Android phones don't open Apple USDZ files; route straight to the touch 3-D WebGL Lead model.
+      document.querySelectorAll<HTMLElement>('.ar-ql-link').forEach((el) => { el.style.display = 'none'; });
+      const viewUrl = job === 'casper' ? '/view/casper-arena/' : '/view/georgeville/';
+      if (statusEl) {
+        statusEl.textContent = 'Android detected — opening the interactive 3-D touch model so you can spin every block, lift, and rebar bar.';
+      }
+      if (auto) {
+        window.location.replace(viewUrl);
+      }
+    } else if (supportsAr && auto) {
+      // iPhone / iPad scanning the desktop QR code: hand the USDZ directly to iOS Quick Look AR.
+      const usdzUrl = job === 'casper' ? '/view/casper-arena/model.usdz' : '/view/georgeville/model.usdz';
+      if (statusEl) {
+        statusEl.textContent = 'Opening Apple AR camera view… (Tap a building card below anytime to re-open or switch jobs.)';
+      }
+      window.setTimeout(() => {
+        window.location.assign(usdzUrl);
+      }, 120);
+    }
+  })();
+</script>
