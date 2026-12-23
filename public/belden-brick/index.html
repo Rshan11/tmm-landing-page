@@ -213,7 +213,7 @@
         <div class="viewport-box">
           <canvas id="studioCanvas"></canvas>
           <div class="hud-chip" style="top:8px; left:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <strong id="hudBlend">Belcrest® 530 / 560 Sandmold</strong>
+            <strong id="hudBlend">Belcrest® 530 / 500 / 740</strong>
             <span style="opacity:0.45;">·</span>
             <span id="hudJoint" style="color:#fcd34d; font-weight:700;">3/8" Raked</span>
             <span style="opacity:0.45;">·</span>
@@ -241,23 +241,23 @@
             <span id="skuTypeTag" style="opacity:0.75; font-size:11.5px;">Canton, OH · Sandmold</span>
           </div>
           <select id="blendSelect" class="sel">
-            <option value="belcrest_heritage">Belcrest® Sandmold: 530 Red · 560 Plum · 479 Ironspot</option>
-            <option value="alaska_ironspot">Modern Contrast: Alaska White Velour · Pearl Grey · 479 Ironspot</option>
-            <option value="ironspot_470">470–479 Ironspot: 475 Med Ironspot · 479 Dark · Charcoal Clear</option>
-            <option value="belcrest_white">Belcrest® 650 White: 650 White · 600 Ivory · Graystone</option>
-            <option value="regimental_campus">Campus Velour: Regimental Red · Landmark Rose · Bark</option>
+            <option value="belcrest_heritage">Belcrest® Sandmold: Belcrest 530 · Belcrest 500 · Belcrest 740</option>
+            <option value="alaska_ironspot">Modern White: Alaska White Velour · Belcrest 650 · Black Diamond</option>
+            <option value="ironspot_470">470–479 Ironspot: 470-479 Med · 470-479 Dark · 461-463 Smooth</option>
+            <option value="belcrest_white">White Sandmold: Belcrest 650 · Belcrest 600 · Polar White Clear</option>
+            <option value="regimental_campus">Dark Belcrest®: Belcrest 700 · Belcrest 740 · Belcrest Black</option>
           </select>
 
           <!-- Live 3-Color Custom % Blend Mixer -->
           <div style="padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:4px;">
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
               <span><i id="sw0" class="swatch-dot"></i><span id="nm0">Belcrest 530</span></span>
-              <strong id="pct0" style="font-family:monospace;">60%</strong>
+              <strong id="pct0" style="font-family:monospace;">55%</strong>
             </div>
-            <input id="wSlider0" type="range" min="15" max="100" value="60" />
+            <input id="wSlider0" type="range" min="15" max="100" value="55" />
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
-              <span><i id="sw1" class="swatch-dot"></i><span id="nm1">Belcrest 560</span> + <i id="sw2" class="swatch-dot"></i><span id="nm2">479 Ironspot</span></span>
-              <strong id="pct12" style="font-family:monospace;">25% / 15%</strong>
+              <span><i id="sw1" class="swatch-dot"></i><span id="nm1">Belcrest 500</span> + <i id="sw2" class="swatch-dot"></i><span id="nm2">Belcrest 740</span></span>
+              <strong id="pct12" style="font-family:monospace;">30% / 15%</strong>
             </div>
           </div>
 
@@ -403,44 +403,44 @@
 
       const BLENDS = {
         belcrest_heritage: {
-          label: 'Belcrest® 530 / 560 Sandmold',
-          tag: 'Canton, OH · Belcrest® Molded',
-          shortNames: ['Belcrest 530', 'Belcrest 560', '479 Ironspot'],
-          weights: [0.60, 0.25, 0.15],
-          colors: [[164, 68, 52], [122, 54, 54], [58, 50, 52]],
-          spread: 21
-        },
-        alaska_ironspot: {
-          label: 'Alaska White + 479 Ironspot',
-          tag: 'Architectural White Velour',
-          shortNames: ['Alaska White', 'Pearl Grey', '479 Ironspot'],
-          weights: [0.65, 0.20, 0.15],
-          colors: [[218, 215, 208], [168, 166, 161], [56, 54, 58]],
-          spread: 14
-        },
-        ironspot_470: {
-          label: '470–479 Metallic Ironspot',
-          tag: 'Flashed Manganese Smooth',
-          shortNames: ['475 Ironspot', '479 Dark Iron', 'Charcoal Clear'],
+          label: 'Belcrest® 530 / 500 / 740',
+          tag: 'Canton, OH · Belcrest® Sandmold',
+          shortNames: ['Belcrest 530', 'Belcrest 500', 'Belcrest 740'],
           weights: [0.55, 0.30, 0.15],
-          colors: [[82, 74, 72], [52, 49, 53], [38, 38, 43]],
-          spread: 16
-        },
-        belcrest_white: {
-          label: 'Belcrest® 650 / 600 White',
-          tag: 'White Sandmold Series',
-          shortNames: ['Belcrest 650', 'Belcrest 600', 'Graystone'],
-          weights: [0.65, 0.20, 0.15],
-          colors: [[224, 219, 209], [198, 189, 173], [148, 145, 140]],
+          colors: [[149, 109, 97], [155, 85, 67], [113, 73, 56]],
           spread: 15
         },
+        alaska_ironspot: {
+          label: 'Alaska White Velour + Black Diamond',
+          tag: 'Architectural White Velour',
+          shortNames: ['Alaska White', 'Belcrest 650', 'Black Diamond'],
+          weights: [0.65, 0.20, 0.15],
+          colors: [[220, 226, 225], [195, 186, 169], [52, 53, 60]],
+          spread: 10
+        },
+        ironspot_470: {
+          label: '470–479 Smooth Ironspot Range',
+          tag: 'Belden Smooth Ironspot',
+          shortNames: ['470-479 Med', '470-479 Dark', '461-463 Smooth'],
+          weights: [0.50, 0.35, 0.15],
+          colors: [[161, 102, 80], [139, 93, 71], [182, 149, 115]],
+          spread: 14
+        },
+        belcrest_white: {
+          label: 'Belcrest® 650 / 600 + Polar White',
+          tag: 'Flashed White Sandmold',
+          shortNames: ['Belcrest 650', 'Belcrest 600', 'Polar White'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[195, 186, 169], [191, 179, 165], [183, 178, 168]],
+          spread: 12
+        },
         regimental_campus: {
-          label: 'Regimental / Landmark Velour',
-          tag: 'Commercial Velour Wirecut',
-          shortNames: ['Regimental Red', 'Landmark Rose', 'Homestead Bark'],
-          weights: [0.60, 0.25, 0.15],
-          colors: [[154, 62, 47], [174, 88, 70], [92, 66, 55]],
-          spread: 20
+          label: 'Belcrest® 700 / 740 / Belcrest Black',
+          tag: 'Dark Sandmold & Cross-Set',
+          shortNames: ['Belcrest 700', 'Belcrest 740', 'Belcrest Black'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[127, 71, 59], [113, 73, 56], [81, 72, 70]],
+          spread: 14
         }
       };
 
@@ -473,8 +473,8 @@
         joint: 'raked',
         mortar: 'buff',
         blend: 'belcrest_heritage',
-        w0: 0.60,
-        w1: 0.25,
+        w0: 0.55,
+        w1: 0.30,
         w2: 0.15,
         size: 'modular',
         sunT: 0.30,
@@ -810,7 +810,7 @@
             }
 
             const overrideColor = (isWainscot || isWatertable || isAccentBand)
-              ? (cc, ii) => { const d = (hash2(cc * 31, ii * 17) - 0.5) * 14; return [56 + d, 52 + d, 57 + d]; }
+              ? (cc, ii) => { const d = (hash2(cc * 31, ii * 17) - 0.5) * 12; return [78 + d, 68 + d, 66 + d]; }
               : null;
 
             const spans = subtractSpans(southW, uCuts);
@@ -832,7 +832,7 @@
           document.getElementById('statAreaLabel').textContent = 'Utility Brick Shell Area';
           document.getElementById('statAreaVal').textContent = '262.0 SF';
           document.getElementById('statSpecials').textContent = soldierUnits + ' Soldiers · 28 Watertables';
-          document.getElementById('hudSceneNote').textContent = 'Belden Utility 11-5/8×3-5/8 Shell + 479 Ironspot Wainscot & Watertable Shapes';
+          document.getElementById('hudSceneNote').textContent = 'Belden Utility 11-5/8×3-5/8 Shell + Belcrest Black Wainscot & Watertable Shapes';
 
         } else {
           // SCENE 1: 2-Story Academic / Civic Wing (Indiana Limestone Ashlar Base + Watertable + 2-Story Belden Face Brick + Soldier Lintels!)
