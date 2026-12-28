@@ -342,19 +342,19 @@
           </div>
         </div>
 
-        <!-- 4. Architect Revit, Sample Board & Size-Based Custom Pursuit Models -->
+        <!-- 4. Architect Revit & Sample Board Lead Capture (All Territories) -->
         <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(201,42,50,0.52);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13px;">4. Architect Lead &amp; Custom Pursuits</strong>
+            <strong style="font-size:13px;">4. Architect Revit &amp; Dealer Lead</strong>
             <span style="font-size:10.5px; color:#fcd34d; font-weight:700;">ALL TERRITORIES</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
             <button type="button" id="openLeadBtn" class="btn btn-cta">Email Revit &amp; 3-D Link</button>
             <button type="button" id="openSampleBtn" class="btn" style="border-color:rgba(201,42,50,0.55);">Order Sample Board</button>
           </div>
-          <button type="button" id="openPursuitBtn" class="btn" style="width:100%; border-color:rgba(251,191,36,0.45); color:#fde68a;">
-            📐 Custom Building Model (Priced by Size) →
-          </button>
+          <div style="font-size:11.5px; opacity:0.78; line-height:1.32;">
+            Captures architect firm, project &amp; exact SKU blend % and routes directly to Pacific Clay's territory rep &amp; local dealer.
+          </div>
         </div>
       </div>
 
@@ -430,48 +430,6 @@
       </form>
 
       <div id="leadConfirm" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(22, 163, 74, 0.18); border:1px solid rgba(74, 222, 128, 0.45); font-size:12px; line-height:1.45;">
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Size-Based Custom Pursuit Building Modeling (On-Demand Add-On) -->
-  <div id="pursuitModal" class="modal-bg">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <span style="background:#b45309; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;">CUSTOM PURSUIT MODELING · PRICED BY PROJECT SIZE</span>
-        <button type="button" id="closePursuitBtn" class="btn" style="min-height:28px; padding:2px 9px;">✕</button>
-      </div>
-      <div style="font-size:16px; font-weight:700;">Model the Architect's Actual Building in Pacific Clay</div>
-      <div style="font-size:12.5px; opacity:0.86; margin-top:4px; line-height:1.4;">
-        Chasing a flagship specification? Send the architect's PDF elevations &amp; floor plan — we return a live 3-D coursed building link, tabletop iPhone AR model, and full Pacific Clay SKU + bullnose takeoff scaled to project size:
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:7px; margin-top:11px;">
-        <div class="tier-row">
-          <div>
-            <strong style="font-size:13px; color:#fde68a;">Small Facade / Retail / Addition</strong>
-            <div style="font-size:11.5px; opacity:0.78;">Under 8,000 SF masonry · 1–4 elevations</div>
-          </div>
-          <strong style="font-family:monospace; font-size:15px;">$650</strong>
-        </div>
-        <div class="tier-row" style="border-color:rgba(251,191,36,0.45); background:rgba(180,83,9,0.14);">
-          <div>
-            <strong style="font-size:13px; color:#fde68a;">Mid-Size Commercial / Clinic / School Wing</strong>
-            <div style="font-size:11.5px; opacity:0.82;">8,000 – 25,000 SF masonry · Full 3-D + iPhone AR + SKU takeoff</div>
-          </div>
-          <strong style="font-family:monospace; font-size:15px;">$1,250</strong>
-        </div>
-        <div class="tier-row">
-          <div>
-            <strong style="font-size:13px; color:#fde68a;">Major Campus / High School / Mixed-Use Podium</strong>
-            <div style="font-size:11.5px; opacity:0.78;">25,000+ SF masonry · Multi-wing 3-D + AR + dealer quote workbook</div>
-          </div>
-          <strong style="font-family:monospace; font-size:15px;">$1,950+</strong>
-        </div>
-      </div>
-
-      <div style="margin-top:11px; padding:9px 11px; border-radius:8px; background:rgba(255,255,255,0.05); font-size:12px; line-height:1.4;">
-        <strong>Base Website &amp; Rep Studio ($950/mo, month-to-month):</strong> Covers unlimited architect &amp; rep use across the 3 standard commercial buildings — custom pursuit builds are optional one-offs only when a rep or architect wants a specific project modeled.
       </div>
     </div>
   </div>
@@ -1732,7 +1690,6 @@
         if (state.touring) { stopTour(); return; }
         state.playing = false;
         document.getElementById('leadModal').classList.remove('open');
-        document.getElementById('pursuitModal').classList.remove('open');
         state.touring = true;
         runTourBtn.textContent = '⏹ Stop Tour';
         runTourBtn.classList.add('on');
@@ -1776,9 +1733,8 @@
         requestAnimationFrame(tourStep);
       });
 
-      // Modals
+      // Modal
       const modal = document.getElementById('leadModal');
-      const pursuitModal = document.getElementById('pursuitModal');
       const leadConfirm = document.getElementById('leadConfirm');
       function openModal(mode) {
         const bl = BLENDS[state.blend].label;
@@ -1796,13 +1752,6 @@
       document.getElementById('openSampleBtn').addEventListener('click', () => { stopTour(); openModal('sample'); });
       document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-      document.getElementById('openPursuitBtn').addEventListener('click', () => {
-        stopTour();
-        pursuitModal.classList.add('open');
-      });
-      document.getElementById('closePursuitBtn').addEventListener('click', () => pursuitModal.classList.remove('open'));
-      pursuitModal.addEventListener('click', (e) => { if (e.target === pursuitModal) pursuitModal.classList.remove('open'); });
 
       document.getElementById('leadForm').addEventListener('submit', (e) => {
         e.preventDefault();
