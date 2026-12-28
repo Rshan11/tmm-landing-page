@@ -27,13 +27,13 @@
       border-radius: 11px;
       border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
       background: var(--card, #141923);
-      padding: 9px 11px;
+      padding: 8px 11px;
     }
 
     .layout-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .layout-grid > * { min-width: 0; }
     .area-view { order: 1; }
-    .area-ctrl { order: 2; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .area-ctrl { order: 2; display: grid; grid-template-columns: 1fr; gap: 7px; }
     .area-stats { order: 3; }
 
     @media (min-width: 700px) and (max-width: 1039px) {
@@ -63,7 +63,7 @@
       transition: height 0.16s ease;
     }
     @media (min-width: 700px) { .viewport-box { height: 585px; } }
-    @media (min-width: 1040px) { .viewport-box { height: 655px; } }
+    @media (min-width: 1040px) { .viewport-box { height: 660px; } }
 
     body.max-view .viewport-box {
       height: calc(100dvh - 120px);
@@ -81,8 +81,8 @@
     canvas:active { cursor: grabbing; }
 
     .btn {
-      min-height: 35px;
-      padding: 6px 8px;
+      min-height: 34px;
+      padding: 5px 8px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.30);
       background: rgba(148, 163, 184, 0.10);
@@ -96,13 +96,19 @@
     }
     .btn.on { background: #8a151b; border-color: #c92a32; color: #ffffff; }
     .btn-cta { background: #8a151b; border-color: #c92a32; color: #ffffff; font-weight: 700; }
+    .btn-tour {
+      background: linear-gradient(135deg, #991b1b, #b45309);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #ffffff;
+      font-weight: 700;
+    }
 
     .sel {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      min-height: 37px;
-      padding: 6px 10px;
+      min-height: 36px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.34);
       background: rgba(148, 163, 184, 0.11);
@@ -120,7 +126,7 @@
       position: absolute;
       padding: 5px 10px;
       border-radius: 7px;
-      background: rgba(11, 15, 22, 0.80);
+      background: rgba(11, 15, 22, 0.82);
       color: #f8fafc;
       font-size: 12px;
       backdrop-filter: blur(4px);
@@ -129,7 +135,7 @@
     }
     .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding: 7px 10px; }
     .scene-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    input[type="range"] { width: 100%; height: 22px; accent-color: #a81c24; cursor: pointer; margin: 0; }
+    input[type="range"] { width: 100%; height: 21px; accent-color: #a81c24; cursor: pointer; margin: 0; }
 
     #tourCallout {
       display: none;
@@ -141,8 +147,8 @@
       z-index: 25;
       padding: 9px 14px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(15, 19, 28, 0.94), rgba(26, 19, 24, 0.92));
-      border-left: 4px solid #e11d48;
+      background: linear-gradient(90deg, rgba(15, 19, 28, 0.95), rgba(28, 19, 24, 0.93));
+      border-left: 4px solid #fbbf24;
       border-top: 1px solid rgba(255,255,255,0.18);
       border-right: 1px solid rgba(255,255,255,0.14);
       border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -155,7 +161,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(6, 9, 14, 0.78);
+      background: rgba(6, 9, 14, 0.80);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       align-items: center;
@@ -165,13 +171,13 @@
     .modal-bg.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 465px;
+      max-width: 490px;
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.18);
       background: #141923;
       color: #f8fafc;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.60);
     }
     .inp {
       width: 100%;
@@ -180,29 +186,40 @@
       border: 1px solid rgba(148,163,184,0.34);
       background: #0d1118;
       color: #f8fafc;
-      font-size: 15px;
+      font-size: 14.5px;
       margin-top: 3px;
       -webkit-user-select: text;
       user-select: text;
     }
     .swatch-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.25); }
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(148,163,184,0.22);
+    }
   </style>
 </head>
 <body>
   <div class="studio-wrap">
-    <!-- Top Header: Pacific Clay Products Brand + 3 Building Switcher + Camera/Sun Tools -->
+    <!-- Top Header: Pacific Clay Products Brand + 1-Click Guided Tour + 3 Building Switcher -->
     <div class="card-box top-bar">
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-        <span style="background:#8a151b; color:#fff; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:5px; letter-spacing:0.05em;">PACIFIC CLAY PRODUCTS</span>
-        <span style="opacity:0.85; font-size:12.5px; font-weight:600;">3-D Architectural &amp; Dealer Studio · Powered by TMM</span>
+        <span style="background:#8a151b; border:1px solid rgba(251,191,36,0.45); color:#fff; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:5px; letter-spacing:0.05em;">PACIFIC CLAY PRODUCTS</span>
+        <span style="opacity:0.86; font-size:12.5px; font-weight:600;">3-D Architectural &amp; Dealer Studio · Powered by TMM</span>
       </div>
 
       <div class="scene-strip">
-        <button type="button" data-scene="school" class="btn scenebtn on">🏢 2-Story PNW / Campus Wing</button>
+        <button type="button" id="runTourBtn" class="btn btn-tour">▶ Demo Tour</button>
+        <button type="button" data-scene="school" class="btn scenebtn on">🏢 2-Story Campus Wing</button>
         <button type="button" data-scene="retail" class="btn scenebtn">🏛️ Utility &amp; Norman Shell</button>
         <button type="button" data-scene="panel" class="btn scenebtn">🧱 Corner &amp; Bullnose Bay</button>
         <button type="button" id="macroCamBtn" class="btn">🔍 Macro Joint</button>
-        <button type="button" id="playSunBtn" class="btn">▶ Sun</button>
+        <button type="button" id="playSunBtn" class="btn">☀ Sun</button>
         <button type="button" id="maxViewBtn" class="btn">⛶ Full</button>
       </div>
     </div>
@@ -215,18 +232,20 @@
           <div class="hud-chip" style="top:8px; left:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <strong id="hudBlend">Sunset Red · Red Flashed · Burgundy</strong>
             <span style="opacity:0.45;">·</span>
+            <span id="hudTex" style="color:#fcd34d; font-weight:700;">Velour</span>
+            <span style="opacity:0.45;">·</span>
             <span id="hudJoint" style="color:#fda4af; font-weight:700;">3/8" Raked</span>
             <span style="opacity:0.45;">·</span>
             <span id="hudSun" style="font-family:monospace;">10:48 AM SE</span>
           </div>
 
           <div id="tourCallout">
-            <div id="tourStep" style="font-size:11px; font-weight:800; color:#fda4af; letter-spacing:0.06em; text-transform:uppercase;">STEP 1 OF 5</div>
+            <div id="tourStep" style="font-size:11px; font-weight:800; color:#fbbf24; letter-spacing:0.06em; text-transform:uppercase;">STEP 1 OF 5</div>
             <div id="tourHeadline" style="font-size:15px; font-weight:700; margin-top:2px;">Full-Scale 2-Story Pacific Clay Veneer + Precast Podium Base</div>
           </div>
 
           <div class="hud-chip" style="bottom:8px; left:8px; right:8px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
-            <span id="hudSceneNote" style="opacity:0.9;">2-Story Lake Elsinore Clay Veneer + Soldier Lintels · Drag to orbit</span>
+            <span id="hudSceneNote" style="opacity:0.9;">2-Story Lake Elsinore Clay Veneer + Soldier Lintels · Drag to orbit · Scroll/pinch to zoom</span>
             <span style="color:#4ade80; font-weight:700;">0 Sliver Cuts (&lt; 2") · ASTM C216 SW</span>
           </div>
         </div>
@@ -234,22 +253,23 @@
 
       <!-- 2. Controls -->
       <div class="area-ctrl">
-        <!-- 1. Pacific Clay Color Palette + Live Custom % Blend Sliders -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13px;">1. Pacific Clay Line &amp; Blend %</strong>
-            <span id="skuTypeTag" style="opacity:0.75; font-size:11.5px;">Lake Elsinore · #74600200</span>
+        <!-- 1. Pacific Clay Color Palette + Live Custom % Blend Sliders + Texture & Size -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13px;">1. Lake Elsinore Blend % &amp; Texture</strong>
+            <span id="skuTypeTag" style="opacity:0.78; font-size:11px; font-family:monospace; white-space:nowrap;">SKU #74600200</span>
           </div>
           <select id="blendSelect" class="sel">
             <option value="sunset_heritage">Sunset Red Blend: Sunset Red · Red Flashed · Burgundy</option>
-            <option value="sterling_ironspot">PNW Modern: Sterling Grey · Dark Ironspot · Charcoal</option>
+            <option value="sterling_ironspot">Modern Contrast: Sterling Grey · Dark Ironspot · Charcoal</option>
             <option value="ironspot_trio">Alberhill Ironspot: Dark Ironspot · Med Ironspot · Light Ironspot</option>
             <option value="pueblo_brown">California Earth: Pueblo Flashed · Brown Flashed · Charcoal</option>
-            <option value="americana_creek">Americana Rerolled: Cherry Creek · Cherry Lite · Burgundy</option>
+            <option value="americana_creek">Americana Rerolled: Cherry Creek · Concord · Burgundy</option>
+            <option value="charcoal_mono">Monolithic Dark: Charcoal Velour · Charcoal Smooth · Dark Ironspot</option>
           </select>
 
           <!-- Live 3-Color Custom % Blend Mixer -->
-          <div style="padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:4px;">
+          <div style="padding:5px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:3px;">
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
               <span><i id="sw0" class="swatch-dot"></i><span id="nm0">Sunset Red</span></span>
               <strong id="pct0" style="font-family:monospace;">55%</strong>
@@ -261,6 +281,14 @@
             </div>
           </div>
 
+          <!-- Pacific Clay Surface Textures (including Hacker custom texture!) -->
+          <div id="texButtons" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px;">
+            <button type="button" data-tex="velour" class="btn on" style="min-height:30px; font-size:11.5px; padding:4px;">Velour</button>
+            <button type="button" data-tex="smooth" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">Smooth</button>
+            <button type="button" data-tex="hacker" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">Hacker</button>
+            <button type="button" data-tex="rerolled" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">Rerolled</button>
+          </div>
+
           <div id="sizeButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
             <button type="button" data-size="norman" class="btn on">Norman<br/><span style="font-weight:400; opacity:0.85;">11-5/8 × 2-1/4</span></button>
             <button type="button" data-size="modular" class="btn">Modular<br/><span style="font-weight:400; opacity:0.85;">7-5/8 × 2-1/4</span></button>
@@ -269,10 +297,10 @@
         </div>
 
         <!-- 2. Mortar Joint Profile & Color -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">2. Mortar Joint &amp; Color</strong>
-            <span style="opacity:0.72; font-size:12px;">~18% of wall face</span>
+            <strong style="font-size:13px;">2. Mortar Joint &amp; Color</strong>
+            <span style="opacity:0.72; font-size:11.5px;">~18% of wall face</span>
           </div>
           <div id="jointButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
             <button type="button" data-joint="raked" class="btn on">Raked 3/8"</button>
@@ -282,19 +310,19 @@
             <button type="button" data-joint="weathered" class="btn">Weathered</button>
             <button type="button" data-joint="flush" class="btn">Flush Cut</button>
           </div>
-          <div id="mortarButtons" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:5px;">
-            <button type="button" data-mcol="natural" class="btn on" style="padding:5px 3px;">Natural</button>
-            <button type="button" data-mcol="buff" class="btn" style="padding:5px 3px;">Buff</button>
-            <button type="button" data-mcol="charcoal" class="btn" style="padding:5px 3px;">Charcoal</button>
-            <button type="button" data-mcol="ivory" class="btn" style="padding:5px 3px;">White</button>
-            <button type="button" data-mcol="cocoa" class="btn" style="padding:5px 3px;">Sable</button>
+          <div id="mortarButtons" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px;">
+            <button type="button" data-mcol="natural" class="btn on" style="padding:5px 2px;">Natural</button>
+            <button type="button" data-mcol="buff" class="btn" style="padding:5px 2px;">Buff</button>
+            <button type="button" data-mcol="charcoal" class="btn" style="padding:5px 2px;">Charcoal</button>
+            <button type="button" data-mcol="ivory" class="btn" style="padding:5px 2px;">White</button>
+            <button type="button" data-mcol="cocoa" class="btn" style="padding:5px 2px;">Sable</button>
           </div>
         </div>
 
-        <!-- 3. Real-Time Sun & Shadows -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
+        <!-- 3. Real-Time Time-of-Day Sun & Shadows -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">3. Real-Time Sun &amp; Shadows</strong>
+            <strong style="font-size:13px;">3. Time-of-Day Sun &amp; Joint Shadows</strong>
             <strong id="timeReadout" style="font-family:monospace; color:#fda4af; font-size:13px;">10:48 AM</strong>
           </div>
           <div>
@@ -307,27 +335,30 @@
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
-              <span style="opacity:0.75;">PNW / West Coast Sun Altitude</span>
+              <span style="opacity:0.75;">West Coast / PNW Sun Altitude</span>
               <span id="seasonReadout" style="font-family:monospace;">Spring / Fall (48°)</span>
             </div>
             <input id="sunSeason" type="range" min="18" max="72" value="48" aria-label="Season Sun Altitude" />
           </div>
         </div>
 
-        <!-- 4. Architect Revit, Sample Board & PNW Dealer Lead Engine -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(201,42,50,0.48);">
+        <!-- 4. Architect Revit, Sample Board & Size-Based Custom Pursuit Models -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(201,42,50,0.52);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">4. Architect Spec &amp; Dealer Lead</strong>
-            <span style="font-size:11px; color:#fda4af; font-weight:700;">REVIT + SAMPLE BOARD</span>
+            <strong style="font-size:13px;">4. Architect Lead &amp; Custom Pursuits</strong>
+            <span style="font-size:10.5px; color:#fcd34d; font-weight:700;">ALL TERRITORIES</span>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
             <button type="button" id="openLeadBtn" class="btn btn-cta">Email Revit &amp; 3-D Link</button>
             <button type="button" id="openSampleBtn" class="btn" style="border-color:rgba(201,42,50,0.55);">Order Sample Board</button>
           </div>
+          <button type="button" id="openPursuitBtn" class="btn" style="width:100%; border-color:rgba(251,191,36,0.45); color:#fde68a;">
+            📐 Custom Building Model (Priced by Size) →
+          </button>
         </div>
       </div>
 
-      <!-- 3. Live Pacific Clay Takeoff & Pallet Cards -->
+      <!-- 3. Live Pacific Clay Takeoff & Lake Elsinore Pallet Cards -->
       <div class="area-stats">
         <div class="stats-grid">
           <div class="card-box">
@@ -336,14 +367,14 @@
             <div id="statUnitDim" style="opacity:0.75; font-size:12px; margin-top:2px;">Norman 11-5/8" × 2-1/4"</div>
           </div>
           <div class="card-box">
-            <div style="opacity:0.7; font-size:12px;">Pacific Clay Face Units</div>
-            <div id="statUnits" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">812 EA</div>
+            <div style="opacity:0.7; font-size:12px;">Pacific Clay Units &amp; Pallets</div>
+            <div id="statUnits" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">812 EA · 2.5 Plt</div>
             <div id="statSplit" style="opacity:0.75; font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">447 Sunset · 203 Red · 162 Burg</div>
           </div>
           <div class="card-box">
-            <div style="opacity:0.7; font-size:12px;">Bullnose, Corners &amp; Trim</div>
-            <div id="statSpecials" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">144 Soldiers · 58 Corners</div>
-            <div style="color:#4ade80; font-size:12px; font-weight:700; margin-top:2px;">PNW / West Coast Dealer Ready</div>
+            <div style="opacity:0.7; font-size:12px;">Bullnose, Corners &amp; Freight</div>
+            <div id="statSpecials" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">144 Soldiers · 58 Crn</div>
+            <div id="statWeight" style="color:#4ade80; font-size:12px; font-weight:700; margin-top:2px;">4,385 lbs · Dealer Quote Ready</div>
           </div>
           <div class="card-box">
             <div style="opacity:0.7; font-size:12px;">Mortar &amp; Joint Shadow</div>
@@ -355,43 +386,92 @@
     </div>
   </div>
 
-  <!-- Architect & PNW Dealer Lead Capture Modal -->
+  <!-- Modal 1: All-Territory Architect Revit & Sample Board Lead Capture -->
   <div id="leadModal" class="modal-bg">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <span style="background:#8a151b; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;" id="modalBadge">PACIFIC CLAY REVIT + SAMPLE LEAD</span>
+        <span style="background:#8a151b; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;" id="modalBadge">PACIFIC CLAY REVIT + DEALER LEAD</span>
         <button type="button" id="closeModalBtn" class="btn" style="min-height:28px; padding:2px 9px;">✕</button>
       </div>
-      <div style="font-size:16px; font-weight:700;" id="modalTitle">Send 3-D Facade, Revit Pack &amp; Sample Request</div>
-      <div id="modalSpecSummary" style="font-size:12px; opacity:0.88; margin-top:4px; padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06); font-family:monospace;">
-        Sterling Grey + Dark Ironspot (55/25/20%) · Norman · 3/8" Raked
+      <div style="font-size:16px; font-weight:700;" id="modalTitle">Send 3-D Facade, Revit Pack &amp; Dealer Ticket</div>
+      <div id="modalSpecSummary" style="font-size:12px; opacity:0.90; margin-top:4px; padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06); font-family:monospace;">
+        Sterling Grey + Dark Ironspot (55/25/20%) · Velour · Norman · 3/8" Raked
       </div>
 
       <form id="leadForm" style="display:flex; flex-direction:column; gap:9px; margin-top:11px;">
-        <div>
-          <label style="font-size:12px; opacity:0.8;">Architect / Designer Work Email</label>
-          <input type="email" id="archEmail" class="inp" value="k.anderson@zgf.com" required />
-        </div>
-        <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:8px;">
+        <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:12px; opacity:0.8;">Architect Work Email</label>
+            <input type="email" id="archEmail" class="inp" value="k.anderson@zgf.com" required />
+          </div>
           <div>
             <label style="font-size:12px; opacity:0.8;">Project Name</label>
-            <input type="text" id="archProj" class="inp" value="Cascadia Mixed-Use &amp; Clinic" required />
+            <input type="text" id="archProj" class="inp" value="Cascadia Health &amp; Mixed-Use" required />
           </div>
-          <div>
-            <label style="font-size:12px; opacity:0.8;">Pacific Clay Territory</label>
-            <input type="text" id="archState" class="inp" value="Seattle / Portland (WA-OR)" required />
-          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12px; opacity:0.8;">Auto-Route Lead to Pacific Clay Territory &amp; Local Dealer</label>
+          <select id="archState" class="inp" style="font-weight:600;">
+            <option value="PNW — WA / OR / ID / BC (Craig Boris + Local Dealer)">PNW — WA / OR / ID / BC (Craig Boris + Local Dealer)</option>
+            <option value="SoCal — LA / OC / San Diego / Lake Elsinore HQ">SoCal — LA / OC / San Diego / Lake Elsinore HQ</option>
+            <option value="NorCal — Bay Area / Sacramento / Reno">NorCal — Bay Area / Sacramento / Reno</option>
+            <option value="Southwest — AZ / NV / UT / CO">Southwest — AZ / NV / UT / CO</option>
+            <option value="Texas / Midwest / National">Texas / Midwest / National</option>
+          </select>
         </div>
 
         <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.35; padding:8px 10px; border-radius:8px; background:rgba(138,21,27,0.20); border:1px solid rgba(201,42,50,0.40); cursor:pointer;">
           <input type="checkbox" id="tmmNewsletter" checked style="margin-top:2px; accent-color:#a81c24;" />
-          <span><strong>Route Physical Sample Board + Bullnose/Shape Schedule</strong> to Pacific Clay Regional Sales &amp; local PNW distributor.</span>
+          <span><strong>Include Physical Sample Board + Bullnose/Pallet Schedule</strong> routed to Pacific Clay Territory Rep &amp; authorized distributor.</span>
         </label>
 
-        <button type="submit" id="submitLeadBtn" class="btn btn-cta" style="min-height:40px; font-size:13.5px;">Email Revit Pack &amp; Alert Pacific Clay Rep →</button>
+        <button type="submit" id="submitLeadBtn" class="btn btn-cta" style="min-height:40px; font-size:13.5px;">Email Revit Pack &amp; Route Lead to Territory Rep →</button>
       </form>
 
       <div id="leadConfirm" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(22, 163, 74, 0.18); border:1px solid rgba(74, 222, 128, 0.45); font-size:12px; line-height:1.45;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Size-Based Custom Pursuit Building Modeling (On-Demand Add-On) -->
+  <div id="pursuitModal" class="modal-bg">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+        <span style="background:#b45309; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;">CUSTOM PURSUIT MODELING · PRICED BY PROJECT SIZE</span>
+        <button type="button" id="closePursuitBtn" class="btn" style="min-height:28px; padding:2px 9px;">✕</button>
+      </div>
+      <div style="font-size:16px; font-weight:700;">Model the Architect's Actual Building in Pacific Clay</div>
+      <div style="font-size:12.5px; opacity:0.86; margin-top:4px; line-height:1.4;">
+        Chasing a flagship specification? Send the architect's PDF elevations &amp; floor plan — we return a live 3-D coursed building link, tabletop iPhone AR model, and full Pacific Clay SKU + bullnose takeoff scaled to project size:
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:7px; margin-top:11px;">
+        <div class="tier-row">
+          <div>
+            <strong style="font-size:13px; color:#fde68a;">Small Facade / Retail / Addition</strong>
+            <div style="font-size:11.5px; opacity:0.78;">Under 8,000 SF masonry · 1–4 elevations</div>
+          </div>
+          <strong style="font-family:monospace; font-size:15px;">$650</strong>
+        </div>
+        <div class="tier-row" style="border-color:rgba(251,191,36,0.45); background:rgba(180,83,9,0.14);">
+          <div>
+            <strong style="font-size:13px; color:#fde68a;">Mid-Size Commercial / Clinic / School Wing</strong>
+            <div style="font-size:11.5px; opacity:0.82;">8,000 – 25,000 SF masonry · Full 3-D + iPhone AR + SKU takeoff</div>
+          </div>
+          <strong style="font-family:monospace; font-size:15px;">$1,250</strong>
+        </div>
+        <div class="tier-row">
+          <div>
+            <strong style="font-size:13px; color:#fde68a;">Major Campus / High School / Mixed-Use Podium</strong>
+            <div style="font-size:11.5px; opacity:0.78;">25,000+ SF masonry · Multi-wing 3-D + AR + dealer quote workbook</div>
+          </div>
+          <strong style="font-family:monospace; font-size:15px;">$1,950+</strong>
+        </div>
+      </div>
+
+      <div style="margin-top:11px; padding:9px 11px; border-radius:8px; background:rgba(255,255,255,0.05); font-size:12px; line-height:1.4;">
+        <strong>Base Website &amp; Rep Studio ($950/mo, month-to-month):</strong> Covers unlimited architect &amp; rep use across the 3 standard commercial buildings — custom pursuit builds are optional one-offs only when a rep or architect wants a specific project modeled.
       </div>
     </div>
   </div>
@@ -404,44 +484,65 @@
       const BLENDS = {
         sunset_heritage: {
           label: 'Sunset Red · Red Flashed · Burgundy',
-          tag: 'Lake Elsinore · #74600200',
+          tag: 'SKU #74600200',
           shortNames: ['Sunset Red', 'Red Flashed', 'Burgundy'],
           weights: [0.55, 0.25, 0.20],
           colors: [[180, 104, 92], [160, 116, 118], [141, 101, 114]],
-          spread: 15
+          spread: 15,
+          ironspot: false
         },
         sterling_ironspot: {
           label: 'Sterling Grey + Dark Ironspot',
-          tag: 'Norman #70503900 / #70500800',
+          tag: '#70503900 / #70500800',
           shortNames: ['Sterling Grey', 'Dark Ironspot', 'Charcoal'],
           weights: [0.55, 0.25, 0.20],
           colors: [[147, 142, 141], [105, 120, 146], [81, 86, 96]],
-          spread: 13
+          spread: 13,
+          ironspot: true
         },
         ironspot_trio: {
           label: 'Dark · Medium · Light Ironspot',
-          tag: 'Alberhill Ironspot #74600800',
+          tag: 'SKU #74600800',
           shortNames: ['Dark Ironspot', 'Med Ironspot', 'Light Ironspot'],
           weights: [0.55, 0.25, 0.20],
           colors: [[105, 120, 146], [133, 128, 165], [135, 113, 132]],
-          spread: 14
+          spread: 14,
+          ironspot: true
         },
         pueblo_brown: {
           label: 'Pueblo Flashed + Brown Flashed',
-          tag: 'Lake Elsinore · #74619000',
+          tag: 'SKU #74619000',
           shortNames: ['Pueblo Flashed', 'Brown Flashed', 'Charcoal Smooth'],
           weights: [0.55, 0.30, 0.15],
           colors: [[164, 145, 134], [123, 112, 115], [92, 97, 104]],
-          spread: 16
+          spread: 16,
+          ironspot: false
         },
         americana_creek: {
           label: 'Americana Cherry Creek Rerolled',
-          tag: 'Americana Series · #74611004',
-          shortNames: ['Cherry Creek', 'Cherry Flashed', 'Burgundy'],
+          tag: 'SKU #74611004',
+          shortNames: ['Cherry Creek', 'Concord', 'Burgundy'],
           weights: [0.55, 0.25, 0.20],
-          colors: [[157, 115, 117], [177, 153, 158], [133, 92, 102]],
-          spread: 16
+          colors: [[157, 115, 117], [175, 146, 149], [133, 92, 102]],
+          spread: 16,
+          ironspot: false
+        },
+        charcoal_mono: {
+          label: 'Monolithic Charcoal & Ironspot',
+          tag: 'SKU #70501800',
+          shortNames: ['Charcoal Velour', 'Charcoal Smooth', 'Dark Ironspot'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[80, 84, 93], [94, 97, 104], [105, 120, 146]],
+          spread: 11,
+          ironspot: true
         }
+      };
+
+      const TEX_LABELS = {
+        velour: 'Velour',
+        smooth: 'Smooth',
+        hacker: 'Hacker Tex',
+        rerolled: 'Rerolled'
       };
 
       const MORTARS = {
@@ -453,9 +554,9 @@
       };
 
       const SIZES = {
-        norman:  { label: 'Norman 11-5/8" × 2-1/4"',  L: 11.625, H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2 },
-        modular: { label: 'Modular 7-5/8" × 2-1/4"',  L: 7.625,  H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2 },
-        utility: { label: 'Utility 11-5/8" × 3-5/8"', L: 11.625, H: 3.625, W: 3.625, pitchY: 4.0,       bondDiv: 2 }
+        norman:  { label: 'Norman 11-5/8" × 2-1/4"',  L: 11.625, H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2, perPallet: 330, unitLbs: 5.4 },
+        modular: { label: 'Modular 7-5/8" × 2-1/4"',  L: 7.625,  H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2, perPallet: 500, unitLbs: 3.8 },
+        utility: { label: 'Utility 11-5/8" × 3-5/8"', L: 11.625, H: 3.625, W: 3.625, pitchY: 4.0,       bondDiv: 2, perPallet: 234, unitLbs: 7.8 }
       };
 
       const JOINT_LABELS = {
@@ -473,6 +574,7 @@
         joint: 'raked',
         mortar: 'natural',
         blend: 'sunset_heritage',
+        tex: 'velour',
         w0: 0.55,
         w1: 0.25,
         w2: 0.20,
@@ -480,6 +582,7 @@
         sunT: 0.30,
         sunAltDeg: 48,
         playing: false,
+        touring: false,
         yaw: -0.44,
         pitch: 0.12,
         dist: 388,
@@ -498,7 +601,7 @@
         update(patch) {
           let needRebuild = false;
           for (const k of Object.keys(patch)) {
-            if (['scene', 'joint', 'mortar', 'blend', 'size', 'w0', 'w1', 'w2'].includes(k) && state[k] !== patch[k]) {
+            if (['scene', 'joint', 'mortar', 'blend', 'size', 'tex', 'w0', 'w1', 'w2'].includes(k) && state[k] !== patch[k]) {
               needRebuild = true;
             }
             state[k] = patch[k];
@@ -516,10 +619,10 @@
 
       function applyDefaultCamera() {
         if (state.scene === 'school') {
-          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 50; state.target = [12, 62, -3]; }
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 48; state.target = [12, 62, -3]; }
           else { state.yaw = -0.44; state.pitch = 0.12; state.dist = 388; state.target = [62, 102, -18]; }
         } else if (state.scene === 'retail') {
-          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 64; state.target = [14, 56, -4]; }
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 62; state.target = [14, 56, -4]; }
           else { state.yaw = -0.43; state.pitch = 0.13; state.dist = 395; state.target = [76, 90, -22]; }
         } else {
           if (state.macro) { state.yaw = -0.38; state.pitch = 0.11; state.dist = 34; state.target = [14, 24, -2]; }
@@ -559,8 +662,8 @@
       let shadowCasters = [];
       let southMaxX = 144.0;
 
-      function addSouthBrick(x0, x1, y0, y1, z0, z1, rgb, rev) {
-        polys.push({ pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1, y0, y1, z: z1 });
+      function addSouthBrick(x0, x1, y0, y1, z0, z1, rgb, rev, seed) {
+        polys.push({ pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1, y0, y1, z: z1, seed: seed || 0 });
         if (z1 - rev.topZ > 0.015) polys.push({ pts: [[x0, y1, z1], [x1, y1, z1], [x1, y1, rev.topZ], [x0, y1, rev.topZ]], n: [0, 1, 0], rgb, kind: 'brickTop' });
         if (z1 - rev.botZ > 0.015) polys.push({ pts: [[x0, y0, rev.botZ], [x1, y0, rev.botZ], [x1, y0, z1], [x0, y0, z1]], n: [0, -1, 0], rgb, kind: 'brickBot' });
         if (z1 - rev.westZ > 0.015) polys.push({ pts: [[x0, y0, rev.westZ], [x0, y0, z1], [x0, y1, z1], [x0, y1, rev.westZ]], n: [-1, 0, 0], rgb, kind: 'brickW' });
@@ -571,7 +674,7 @@
         polys.push({ pts: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], n: [-1, 0, 0], rgb, kind: 'brickW' });
         if (rev.topX - x0 > 0.015) polys.push({ pts: [[x0, y1, z1], [rev.topX, y1, z1], [rev.topX, y1, z0], [x0, y1, z0]], n: [0, 1, 0], rgb, kind: 'brickTop' });
         if (rev.botX - x0 > 0.015) polys.push({ pts: [[x0, y0, z0], [rev.botX, y0, z0], [rev.botX, y0, z1], [x0, y0, z1]], n: [0, -1, 0], rgb, kind: 'brickBot' });
-        if (rev.southX - x0 > 0.015) polys.push({ pts: [[x0, y0, z1], [rev.southX, y0, z1], [rev.southX, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1: rev.southX, y0, y1, z: z1 });
+        if (rev.southX - x0 > 0.015) polys.push({ pts: [[x0, y0, z1], [rev.southX, y0, z1], [rev.southX, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1: rev.southX, y0, y1, z: z1, seed: 7 });
         if (rev.northX - x0 > 0.015) polys.push({ pts: [[rev.northX, y0, z0], [x0, y0, z0], [x0, y1, z0], [rev.northX, y1, z0]], n: [0, 0, -1], rgb, kind: 'brickN' });
       }
 
@@ -621,7 +724,7 @@
           addSouthBrick(sx, sx1, sY0, sY1, -3.1, sZ, sillRGB, {
             topZ: inOpen ? -3.1 : -0.05, botZ: -0.05,
             westZ: (sx <= sX0 + 0.05) ? -0.1 : sZ, eastZ: (sx1 >= sX1 - 0.05) ? -0.1 : sZ
-          });
+          }, 0);
         }
         shadowCasters.push({ x0: sX0, x1: sX1, yBottom: sY0, proud: sZ });
       }
@@ -663,7 +766,7 @@
 
           for (let px = -1.2; px < southW + 1.2; px += 8) {
             const px1 = Math.min(southW + 1.2, px + 8);
-            addSouthBrick(px, px1, -2.4, 0, -W, 1.0, [126, 125, 120], { topZ: -0.2, botZ: 1.0, westZ: px < -1.0 ? -W : 1.0, eastZ: px1 > southW + 1.0 ? -W : 1.0 });
+            addSouthBrick(px, px1, -2.4, 0, -W, 1.0, [126, 125, 120], { topZ: -0.2, botZ: 1.0, westZ: px < -1.0 ? -W : 1.0, eastZ: px1 > southW + 1.0 ? -W : 1.0 }, 0);
           }
           for (let pz = -W; pz > -westW - 1.2; pz -= 8) {
             const pz1 = Math.max(-westW - 1.2, pz - 8);
@@ -690,7 +793,7 @@
                   const isRight = sx1 >= southW - 0.1;
                   addSouthBrick(sx, sx1, sy0, sy1, -W, sProud, pickBrick(c + 90, sIdx), {
                     topZ: zRev, botZ: (sx1 > win.x0 && sx < win.x1) ? -3.1 : zRev, westZ: sIdx === 0 ? -W : zRev, eastZ: isRight ? -W : zRev
-                  });
+                  }, c * 31 + sIdx);
                   totalUnits++; soldierUnits++; sIdx++;
                   if (!isRight) headJointS(sx1, sx1 + J, sy0, sy1, 0, mCol);
                 }
@@ -725,16 +828,15 @@
           }
           document.getElementById('statAreaLabel').textContent = 'Sample Bay Net Area';
           document.getElementById('statAreaVal').textContent = '56.4 SF';
-          document.getElementById('statSpecials').textContent = soldierUnits + ' Soldiers · ' + cornerUnits + ' Bullnose/Crn';
-          document.getElementById('hudSceneNote').textContent = 'Pacific Clay Corner & Bullnose Bay · 1-finger orbit · 2-finger pinch zoom';
+          document.getElementById('statSpecials').textContent = soldierUnits + ' Soldiers · ' + cornerUnits + ' Bullnose';
+          document.getElementById('hudSceneNote').textContent = 'Pacific Clay Corner & Bullnose Bay · Zoom in to inspect ' + TEX_LABELS[state.tex] + ' texture';
 
         } else if (state.scene === 'retail') {
-          // SCENE 2: Commercial Pacific Clay Utility & Norman Storefront Shell (Utility Charcoal #71901800 Wainscot + Upper Blend!)
           const southW = 176.0, westW = 64.0, courses = 45;
           southMaxX = southW;
           for (let px = -2; px < southW + 2; px += 12) {
             const px1 = Math.min(southW + 2, px + 12);
-            addSouthBrick(px, px1, -3.5, 0, -W, 1.5, [94, 96, 100], { topZ: -0.1, botZ: 1.5, westZ: px < -1.5 ? -W : 1.5, eastZ: px1 > southW + 1.5 ? -W : 1.5 });
+            addSouthBrick(px, px1, -3.5, 0, -W, 1.5, [94, 96, 100], { topZ: -0.1, botZ: 1.5, westZ: px < -1.5 ? -W : 1.5, eastZ: px1 > southW + 1.5 ? -W : 1.5 }, 0);
           }
           for (let pz = -W; pz > -westW - 2; pz -= 12) {
             const pz1 = Math.max(-westW - 2, pz - 12);
@@ -764,7 +866,7 @@
                   const d = (hash2(c * 17, sIdx * 29) - 0.5) * 12;
                   addSouthBrick(sx, sx1, sy0, sy1, -W, sProud, [81 + d, 86 + d, 96 + d], {
                     topZ: zRev, botZ: overOpen ? -3.1 : zRev, westZ: sIdx === 0 ? -W : zRev, eastZ: isRight ? -W : zRev
-                  });
+                  }, c * 31 + sIdx);
                   totalUnits++; soldierUnits++; sIdx++;
                   if (!isRight) headJointS(sx1, sx1 + J, sy0, sy1, 0, mCol);
                 }
@@ -817,7 +919,7 @@
           const capY0 = courses * 4.0, capY1 = capY0 + 4.5, capRGB = [212, 206, 194];
           for (let cx = -1.8; cx < southW + 0.5; cx += 12) {
             const cx1 = Math.min(southW + 0.5, cx + 12);
-            addSouthBrick(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 });
+            addSouthBrick(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 }, 0);
           }
           for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
             const cz1 = Math.max(-westW - 0.5, cz - 12);
@@ -831,21 +933,19 @@
           document.getElementById('hudSceneNote').textContent = 'Pacific Clay Utility Charcoal (#71901800) Wainscot + Commercial Facade';
 
         } else {
-          // SCENE 1: 2-Story PNW / West Coast Campus & Mixed-Use Wing
           const southW = 144.0, westW = 48.0;
           southMaxX = southW;
           const cmuTopY = 32.0, wtTopY = 36.0;
 
           for (let px = -2; px < southW + 2; px += 12) {
             const px1 = Math.min(southW + 2, px + 12);
-            addSouthBrick(px, px1, -3.5, 0, -W, 1.8, [96, 98, 102], { topZ: -0.1, botZ: 1.8, westZ: px < -1.5 ? -W : 1.8, eastZ: px1 > southW + 1.5 ? -W : 1.8 });
+            addSouthBrick(px, px1, -3.5, 0, -W, 1.8, [96, 98, 102], { topZ: -0.1, botZ: 1.8, westZ: px < -1.5 ? -W : 1.8, eastZ: px1 > southW + 1.5 ? -W : 1.8 }, 0);
           }
           for (let pz = -W; pz > -westW - 2; pz -= 12) {
             const pz1 = Math.max(-westW - 2, pz - 12);
             addWestBrick(-1.8, W, -3.5, 0, pz1, pz, [96, 98, 102], { topX: 0.1, botX: -1.8, southX: -1.8, northX: pz1 < -westW - 1.5 ? W : -1.8 });
           }
 
-          // 4 courses of Architectural Precast / Cast Stone Podium Base
           const stL = 23.625, stH = 7.625, stProud = 0.78;
           for (let sc = 0; sc < 4; sc++) {
             const y0 = sc * 8.0, y1 = y0 + stH;
@@ -857,7 +957,7 @@
             let sx = even ? -stProud : 12.0;
             if (!even) {
               const d = (hash2(sc, 99) - 0.5) * 12;
-              addSouthBrick(-stProud, 12.0 - J, y0, y1, -W, stProud, [188 + d, 184 + d, 176 + d], { topZ: zRev, botZ: zRev, westZ: -W, eastZ: zRev });
+              addSouthBrick(-stProud, 12.0 - J, y0, y1, -W, stProud, [188 + d, 184 + d, 176 + d], { topZ: zRev, botZ: zRev, westZ: -W, eastZ: zRev }, 0);
               headJointS(12.0 - J, 12.0, y0, y1, stProud, mCol);
             }
             let si = 0;
@@ -868,7 +968,7 @@
               const d = (hash2(sc * 11, si * 17) - 0.5) * 14;
               addSouthBrick(sx, sx1, y0, y1, -W, stProud, [188 + d, 184 + d, 176 + d], {
                 topZ: zRev, botZ: sc === 0 ? stProud : zRev, westZ: (even && si === 0) ? -W : zRev, eastZ: isRight ? -W : zRev
-              });
+              }, 0);
               si++;
               if (!isRight) headJointS(sx1, sx1 + J, y0, y1, stProud, mCol);
               sx = sx1 + J;
@@ -894,7 +994,7 @@
             const wx1 = Math.min(southW, wx + 8);
             addSouthBrick(wx, wx1, cmuTopY, wtTopY - J, -W, 1.75, wtRGB, {
               topZ: -0.05, botZ: 0.78, westZ: wx <= -1.7 ? -W : 1.75, eastZ: wx1 >= southW - 0.1 ? -W : 1.75
-            });
+            }, 0);
           }
           for (let wz = -W; wz > -westW + 0.1; wz -= 8) {
             const wz1 = Math.max(-westW, wz - 8);
@@ -945,7 +1045,7 @@
                   const overW = (sx1 > 24 && sx < 60) || (sx1 > 84 && sx < 120);
                   addSouthBrick(sx, sx1, sy0, sy1, -W, sProud, pickBrick(c + 90, sIdx), {
                     topZ: zRev, botZ: overW ? -3.1 : zRev, westZ: sIdx === 0 ? -W : zRev, eastZ: isRight ? -W : zRev
-                  });
+                  }, c * 31 + sIdx);
                   totalUnits++; soldierUnits++; sIdx++;
                   if (!isRight) headJointS(sx1, sx1 + J, sy0, sy1, 0, mCol);
                 }
@@ -992,7 +1092,7 @@
           const capY0 = topBrickY, capY1 = topBrickY + 5.0;
           for (let cx = -2.2; cx < southW + 0.5; cx += 12) {
             const cx1 = Math.min(southW + 0.5, cx + 12);
-            addSouthBrick(cx, cx1, capY0, capY1, -W, 2.2, wtRGB, { topZ: -W, botZ: 0.9, westZ: cx <= -2.1 ? -W : 2.2, eastZ: cx1 >= southW + 0.4 ? -W : 2.2 });
+            addSouthBrick(cx, cx1, capY0, capY1, -W, 2.2, wtRGB, { topZ: -W, botZ: 0.9, westZ: cx <= -2.1 ? -W : 2.2, eastZ: cx1 >= southW + 0.4 ? -W : 2.2 }, 0);
           }
           for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
             const cz1 = Math.max(-westW - 0.5, cz - 12);
@@ -1003,15 +1103,19 @@
           document.getElementById('statAreaLabel').textContent = '2-Story Wing Net Area';
           document.getElementById('statAreaVal').textContent = '246.0 SF';
           document.getElementById('statSpecials').textContent = soldierUnits + ' Soldiers · ' + cornerUnits + ' Corners';
-          document.getElementById('hudSceneNote').textContent = '2-Story Pacific Clay Veneer + Soldier Lintels & Podium Base · ASTM C216 SW';
+          document.getElementById('hudSceneNote').textContent = '2-Story Pacific Clay Veneer (' + TEX_LABELS[state.tex] + ') · Drag to orbit · Zoom for joint detail';
         }
 
         const bl = BLENDS[state.blend];
         document.getElementById('hudBlend').textContent = bl.label;
+        document.getElementById('hudTex').textContent = TEX_LABELS[state.tex];
         document.getElementById('skuTypeTag').textContent = bl.tag;
         document.getElementById('hudJoint').textContent = JOINT_LABELS[state.joint];
-        document.getElementById('statUnitDim').textContent = sz.label;
-        document.getElementById('statUnits').textContent = totalUnits.toLocaleString() + ' EA';
+        document.getElementById('statUnitDim').textContent = sz.label + ' · ' + TEX_LABELS[state.tex];
+        const pallets = (totalUnits / sz.perPallet).toFixed(1);
+        const lbs = Math.round(totalUnits * sz.unitLbs).toLocaleString();
+        document.getElementById('statUnits').textContent = totalUnits.toLocaleString() + ' EA · ' + pallets + ' Plt';
+        document.getElementById('statWeight').textContent = lbs + ' lbs · Lake Elsinore Spec';
         document.getElementById('statSplit').textContent = bl.shortNames
           .map((nm, idx) => skuCounts[idx] > 0 ? (skuCounts[idx] + ' ' + nm.split(' ')[0]) : null)
           .filter(Boolean).join(' · ');
@@ -1042,7 +1146,7 @@
             if (sIdx === 0 && sp0 <= 0.01 && bondDiv === 3 && c % 3 !== 0 && shift < sp1 - 1.5) {
               addSouthBrick(-proud, shift - J, y0, y1, -W, proud, getCol(c, 0), {
                 topZ: isTop ? -W : zRev, botZ: zRev, westZ: -W, eastZ: zRev
-              });
+              }, c * 47 + 1);
               headJointS(shift - J, shift, y0, y1, proud, mCol);
               u++;
               x = shift;
@@ -1057,7 +1161,7 @@
                 topZ: isTop ? -W : zRev, botZ: zRev,
                 westZ: (outerCorner || isRightJamb(x)) ? -3.1 : zRev,
                 eastZ: (rightEnd || isLeftJamb(x1)) ? -3.1 : zRev
-              });
+              }, c * 59 + bi * 13 + sIdx);
               u++;
               if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, proud, mCol);
               x = x1 + J; bi++;
@@ -1101,7 +1205,7 @@
                 topZ: isTop ? -W : zRev, botZ: zRev,
                 westZ: isRightJamb(x) ? -3.1 : zRev,
                 eastZ: (rightEnd || isLeftJamb(x1)) ? -3.1 : zRev
-              });
+              }, c * 61 + bi * 17 + sIdx);
               u++;
               if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, proud, mCol);
               x = x1 + J; bi++;
@@ -1191,6 +1295,67 @@
         return 'rgb(' + r + ',' + g + ',' + b + ')';
       }
 
+      function drawClayTexture(d) {
+        if (!d.seed) return;
+        const xMin = Math.min(d.spts[0][0], d.spts[3][0]);
+        const xMax = Math.max(d.spts[1][0], d.spts[2][0]);
+        const yMin = Math.min(d.spts[2][1], d.spts[3][1]);
+        const yMax = Math.max(d.spts[0][1], d.spts[1][1]);
+        const bw = xMax - xMin, bh = yMax - yMin;
+        if (bw < 28 || bh < 9) return; // fast-skip distant small bricks for 60 FPS
+
+        const tex = state.tex;
+        const hasIron = BLENDS[state.blend].ironspot;
+
+        if (tex === 'velour') {
+          ctx.strokeStyle = 'rgba(12, 14, 18, 0.24)';
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          const n = Math.min(14, Math.floor(bw / 7));
+          for (let k = 1; k <= n; k++) {
+            const fx = (k / (n + 1)) + (hash2(d.seed, k) - 0.5) * 0.05;
+            const px = xMin + bw * fx;
+            const py0 = yMin + bh * (0.14 + 0.22 * hash2(k, d.seed));
+            const py1 = yMin + bh * (0.62 + 0.26 * hash2(d.seed + 5, k));
+            ctx.moveTo(px, py0);
+            ctx.lineTo(px, py1);
+          }
+          ctx.stroke();
+        } else if (tex === 'hacker') {
+          // Architectural custom horizontal/diagonal raked die striations
+          ctx.strokeStyle = 'rgba(10, 12, 16, 0.30)';
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          const rows = Math.max(3, Math.min(6, Math.floor(bh / 5)));
+          for (let r = 1; r <= rows; r++) {
+            const py = yMin + bh * (r / (rows + 1));
+            const seg0 = xMin + bw * (0.06 + 0.14 * hash2(d.seed, r));
+            const seg1 = xMin + bw * (0.76 + 0.18 * hash2(r, d.seed));
+            ctx.moveTo(seg0, py);
+            ctx.lineTo(seg1, py + (hash2(d.seed + r, 9) - 0.5) * 2.2);
+          }
+          ctx.stroke();
+        } else if (tex === 'rerolled') {
+          // Distressed tumbled surface mottling & soft lime-sand dust
+          ctx.fillStyle = 'rgba(236, 228, 218, 0.16)';
+          for (let k = 0; k < 5; k++) {
+            const px = xMin + bw * (0.12 + 0.76 * hash2(d.seed, k * 7));
+            const py = yMin + bh * (0.18 + 0.64 * hash2(k * 11, d.seed));
+            ctx.fillRect(px, py, Math.max(2, bw * 0.08), Math.max(1.5, bh * 0.16));
+          }
+        }
+
+        if (hasIron && bw >= 34) {
+          ctx.fillStyle = 'rgba(22, 24, 30, 0.46)';
+          const dots = Math.min(12, Math.floor(bw / 8));
+          for (let k = 0; k < dots; k++) {
+            const px = xMin + bw * (0.08 + 0.84 * hash2(d.seed + 19, k * 13));
+            const py = yMin + bh * (0.14 + 0.72 * hash2(k * 17, d.seed + 23));
+            ctx.fillRect(px, py, 1.7, 1.7);
+          }
+        }
+      }
+
       function render() {
         const rect = canvas.getBoundingClientRect();
         const cw = Math.max(280, rect.width || 360);
@@ -1233,14 +1398,14 @@
         }
 
         const drawList = [];
-        function pushQuad(pts3d, distSq, fill, isBrick, underCut) {
+        function pushQuad(pts3d, distSq, fill, isBrick, underCut, seed) {
           const spts = [];
           for (let k = 0; k < 4; k++) {
             const pr = project(pts3d[k]);
             if (!pr) return;
             spts.push(pr);
           }
-          drawList.push({ spts, distSq, fill, isBrick, underCut });
+          drawList.push({ spts, distSq, fill, isBrick, underCut, seed: seed || 0 });
         }
 
         const L = computeSun();
@@ -1261,8 +1426,8 @@
             const jH = pl.y1 - pl.y0;
             const drop = L[2] > 0.05 ? Math.max(0, Math.min(jH, pl.d * (L[1] / L[2]))) : jH;
             const ySplit = pl.y1 - drop;
-            if (drop > 0.01) pushQuad([[pl.x0, ySplit, pl.z], [pl.x1, ySplit, pl.z], [pl.x1, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeRGB(pl.rgb, 0.16, 0.0, sunWarm), false, false);
-            if (ySplit - pl.y0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, ySplit, pl.z], [pl.x0, ySplit, pl.z]], distSq, shadeRGB(pl.rgb, 0.36, ndotl * 0.80, sunWarm), false, false);
+            if (drop > 0.01) pushQuad([[pl.x0, ySplit, pl.z], [pl.x1, ySplit, pl.z], [pl.x1, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeRGB(pl.rgb, 0.16, 0.0, sunWarm), false, false, 0);
+            if (ySplit - pl.y0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, ySplit, pl.z], [pl.x0, ySplit, pl.z]], distSq, shadeRGB(pl.rgb, 0.36, ndotl * 0.80, sunWarm), false, false, 0);
             continue;
           }
 
@@ -1273,12 +1438,12 @@
             const litFill = shadeRGB(pl.rgb, 0.36, ndotl * 0.78, sunWarm);
             if (L[0] >= 0) {
               const xSplit = pl.x1 - side;
-              if (side > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, shadeFill, false, false);
-              if (xSplit - pl.x0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, litFill, false, false);
+              if (side > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, shadeFill, false, false, 0);
+              if (xSplit - pl.x0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, litFill, false, false, 0);
             } else {
               const xSplit = pl.x0 + side;
-              if (side > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeFill, false, false);
-              if (pl.x1 - xSplit > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, litFill, false, false);
+              if (side > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeFill, false, false, 0);
+              if (pl.x1 - xSplit > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, litFill, false, false, 0);
             }
             continue;
           }
@@ -1301,7 +1466,7 @@
             }
           }
 
-          pushQuad(pl.pts, distSq, shadeRGB(pl.rgb, amb, sunF, sunWarm), pl.kind.startsWith('brick'), pl.kind === 'weatheredS');
+          pushQuad(pl.pts, distSq, shadeRGB(pl.rgb, amb, sunF, sunWarm), pl.kind.startsWith('brick'), pl.kind === 'weatheredS', pl.kind === 'brickS' ? pl.seed : 0);
         }
 
         drawList.sort((a, b) => b.distSq - a.distSq);
@@ -1317,6 +1482,8 @@
           ctx.strokeStyle = d.isBrick ? 'rgba(14,15,18,0.22)' : d.fill;
           ctx.lineWidth = d.isBrick ? 0.50 : 0.42;
           ctx.stroke();
+
+          if (d.seed) drawClayTexture(d);
 
           if (d.underCut) {
             ctx.beginPath();
@@ -1351,12 +1518,22 @@
         }
       }
 
+      function stopTour() {
+        if (!state.touring) return;
+        state.touring = false;
+        const btn = document.getElementById('runTourBtn');
+        btn.textContent = '▶ Demo Tour';
+        btn.classList.remove('on');
+        window.__TMM_STUDIO.setTourBanner('', '');
+      }
+
       canvas.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false });
       canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
 
       const ptrs = new Map();
       let pinch0 = 0, dist0 = state.dist;
       canvas.addEventListener('pointerdown', (e) => {
+        stopTour();
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         if (ptrs.size === 2) {
@@ -1386,6 +1563,7 @@
       canvas.addEventListener('pointercancel', endPtr);
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
+        stopTour();
         state.dist = Math.max(24, Math.min(490, state.dist + e.deltaY * (state.scene === 'panel' ? 0.08 : 0.18)));
         render();
       }, { passive: false });
@@ -1416,12 +1594,14 @@
         document.querySelectorAll('#jointButtons button').forEach((b) => b.classList.toggle('on', b.dataset.joint === state.joint));
         document.querySelectorAll('#mortarButtons button').forEach((b) => b.classList.toggle('on', b.dataset.mcol === state.mortar));
         document.querySelectorAll('#sizeButtons button').forEach((b) => b.classList.toggle('on', b.dataset.size === state.size));
+        document.querySelectorAll('#texButtons button').forEach((b) => b.classList.toggle('on', b.dataset.tex === state.tex));
         syncBlendUI();
         syncSunUI();
       }
 
       document.querySelectorAll('.scenebtn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.scene = btn.dataset.scene;
           state.macro = false;
           if (state.scene === 'retail') { state.blend = 'sterling_ironspot'; state.size = 'utility'; syncBlendWeightsFromPreset('sterling_ironspot'); }
@@ -1434,6 +1614,7 @@
 
       const macroCamBtn = document.getElementById('macroCamBtn');
       macroCamBtn.addEventListener('click', () => {
+        stopTour();
         state.macro = !state.macro;
         macroCamBtn.classList.toggle('on', state.macro);
         applyDefaultCamera();
@@ -1449,8 +1630,18 @@
         setTimeout(render, 180);
       });
 
+      document.querySelectorAll('#texButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.tex = btn.dataset.tex;
+          setExclusive('#texButtons button', btn);
+          rebuildScene(); render();
+        });
+      });
+
       document.querySelectorAll('#jointButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.joint = btn.dataset.joint;
           setExclusive('#jointButtons button', btn);
           rebuildScene(); render();
@@ -1459,6 +1650,7 @@
 
       document.querySelectorAll('#mortarButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.mortar = btn.dataset.mcol;
           setExclusive('#mortarButtons button', btn);
           rebuildScene(); render();
@@ -1467,6 +1659,7 @@
 
       document.querySelectorAll('#sizeButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.size = btn.dataset.size;
           setExclusive('#sizeButtons button', btn);
           rebuildScene(); render();
@@ -1474,14 +1667,17 @@
       });
 
       document.getElementById('blendSelect').addEventListener('change', (e) => {
+        stopTour();
         state.blend = e.target.value;
+        if (state.blend === 'americana_creek') state.tex = 'rerolled';
         syncBlendWeightsFromPreset(state.blend);
-        syncBlendUI();
+        syncAllUI();
         rebuildScene();
         render();
       });
 
       document.getElementById('wSlider0').addEventListener('input', (e) => {
+        stopTour();
         const p0 = Number(e.target.value) / 100;
         const rem = Math.max(0, 1.0 - p0);
         state.w0 = p0;
@@ -1504,10 +1700,12 @@
         document.getElementById('seasonReadout').textContent = sName + ' (' + state.sunAltDeg + '°)';
       }
       sunTimeEl.addEventListener('input', () => {
+        stopTour();
         state.sunT = Number(sunTimeEl.value) / 100;
         syncSunUI(); render();
       });
       sunSeasonEl.addEventListener('input', () => {
+        stopTour();
         state.sunAltDeg = Number(sunSeasonEl.value);
         syncSunUI(); render();
       });
@@ -1521,13 +1719,66 @@
         requestAnimationFrame(tick);
       }
       playBtn.addEventListener('click', () => {
+        stopTour();
         state.playing = !state.playing;
         playBtn.classList.toggle('on', state.playing);
-        playBtn.textContent = state.playing ? '⏸ Pause' : '▶ Sun';
+        playBtn.textContent = state.playing ? '⏸ Sun' : '☀ Sun';
         if (state.playing) requestAnimationFrame(tick);
       });
 
+      // 1-Click Guided VP Presentation Tour (~20 seconds at 60 FPS)
+      const runTourBtn = document.getElementById('runTourBtn');
+      runTourBtn.addEventListener('click', () => {
+        if (state.touring) { stopTour(); return; }
+        state.playing = false;
+        document.getElementById('leadModal').classList.remove('open');
+        document.getElementById('pursuitModal').classList.remove('open');
+        state.touring = true;
+        runTourBtn.textContent = '⏹ Stop Tour';
+        runTourBtn.classList.add('on');
+        const t0 = performance.now();
+        const sm = (x) => x * x * (3 - 2 * x);
+        const lp = (a, b, x) => a + (b - a) * x;
+
+        function tourStep(now) {
+          if (!state.touring) return;
+          const s = (now - t0) / 1000;
+          if (s < 4.5) {
+            const k = sm(s / 4.5);
+            window.__TMM_STUDIO.setTourBanner('1 OF 5 · LAKE ELSINORE FULL-SCALE 3-D VENEER', 'Sunset Red · Red Flashed · Burgundy (#74600200) + Time-of-Day Sun');
+            window.__TMM_STUDIO.update({ scene: 'school', macro: false, blend: 'sunset_heritage', tex: 'velour', size: 'norman', joint: 'raked', mortar: 'natural', w0: 0.55, w1: 0.25, w2: 0.20, yaw: lp(-0.52, -0.26, k), pitch: 0.12, dist: 388, target: [62, 102, -18], sunT: lp(0.16, 0.68, k) });
+          } else if (s < 9.5) {
+            const k = sm((s - 4.5) / 5.0);
+            const w0 = Number(lp(0.70, 0.44, k).toFixed(2));
+            const w1 = Number(((1 - w0) * 0.58).toFixed(2));
+            const w2 = Number(Math.max(0, 1 - w0 - w1).toFixed(2));
+            window.__TMM_STUDIO.setTourBanner('2 OF 5 · LIVE CUSTOM % BLEND MIXER & PALLET MATH', 'Sterling Grey (#70503900) + Alberhill Dark Ironspot (#70500800) + Charcoal');
+            window.__TMM_STUDIO.update({ blend: 'sterling_ironspot', size: s > 7.2 ? 'modular' : 'norman', mortar: 'charcoal', w0, w1, w2, yaw: lp(-0.28, -0.46, k), sunT: 0.34 });
+          } else if (s < 14.5) {
+            const k = sm(Math.min(1, (s - 9.5) / 1.8));
+            const sub = s - 9.5;
+            const jt = sub < 2.2 ? 'raked' : (sub < 3.6 ? 'deep_raked' : 'flush');
+            const tx = sub < 2.4 ? 'hacker' : 'velour';
+            window.__TMM_STUDIO.setTourBanner('3 OF 5 · MACRO TEXTURES (VELOUR · HACKER) & JOINTS', 'Zoom into Hacker & Ironspot clay texture + 3/8" Raked, Deep 1/2" & Flush joints');
+            window.__TMM_STUDIO.update({ blend: 'ironspot_trio', tex: tx, size: 'norman', macro: true, joint: jt, mortar: sub < 1.3 ? 'natural' : 'charcoal', dist: lp(150, 44, k), yaw: -0.38, pitch: 0.10, target: [lp(34, 12, k), lp(80, 62, k), -3], sunT: lp(0.24, 0.46, sub / 5.0) });
+          } else if (s < 18.8) {
+            const k = sm((s - 14.5) / 4.3);
+            window.__TMM_STUDIO.setTourBanner('4 OF 5 · UTILITY CHARCOAL (#71901800) & PUEBLO SHELL', 'Commercial Storefront Shell + Bullnose, Soldier & Lake Elsinore Freight Weight');
+            window.__TMM_STUDIO.update({ scene: 'retail', macro: false, blend: 'pueblo_brown', tex: 'velour', size: 'utility', joint: 'raked', mortar: 'charcoal', w0: 0.55, w1: 0.30, w2: 0.15, yaw: lp(-0.50, -0.26, k), pitch: 0.13, dist: 395, target: [76, 90, -22], sunT: lp(0.26, 0.56, k) });
+          } else {
+            stopTour();
+            window.__TMM_STUDIO.update({ scene: 'school', macro: false, blend: 'sterling_ironspot', tex: 'velour', size: 'norman', joint: 'raked', mortar: 'charcoal', w0: 0.55, w1: 0.25, w2: 0.20, yaw: -0.44, pitch: 0.12, dist: 388, target: [62, 102, -18], sunT: 0.32 });
+            document.getElementById('openLeadBtn').click();
+            return;
+          }
+          requestAnimationFrame(tourStep);
+        }
+        requestAnimationFrame(tourStep);
+      });
+
+      // Modals
       const modal = document.getElementById('leadModal');
+      const pursuitModal = document.getElementById('pursuitModal');
       const leadConfirm = document.getElementById('leadConfirm');
       function openModal(mode) {
         const bl = BLENDS[state.blend].label;
@@ -1536,15 +1787,22 @@
         const jt = JOINT_LABELS[state.joint];
         const mt = MORTARS[state.mortar].name;
         document.getElementById('modalBadge').textContent = mode === 'sample' ? 'PACIFIC CLAY SAMPLE BOARD REQUEST' : 'PACIFIC CLAY REVIT + DEALER LEAD';
-        document.getElementById('modalTitle').textContent = mode === 'sample' ? 'Ship Custom Pacific Clay Sample Board' : 'Send 3-D Facade, Revit Pack & PNW Dealer Ticket';
-        document.getElementById('modalSpecSummary').textContent = bl + ' (' + p0 + '/' + p1 + '/' + p2 + '%) · ' + sz + ' · ' + jt + ' (' + mt + ')';
+        document.getElementById('modalTitle').textContent = mode === 'sample' ? 'Ship Custom Pacific Clay Sample Board' : 'Send 3-D Facade, Revit Pack & Dealer Ticket';
+        document.getElementById('modalSpecSummary').textContent = bl + ' (' + p0 + '/' + p1 + '/' + p2 + '%) · ' + TEX_LABELS[state.tex] + ' · ' + sz + ' · ' + jt + ' (' + mt + ')';
         leadConfirm.style.display = 'none';
         modal.classList.add('open');
       }
-      document.getElementById('openLeadBtn').addEventListener('click', () => openModal('revit'));
-      document.getElementById('openSampleBtn').addEventListener('click', () => openModal('sample'));
+      document.getElementById('openLeadBtn').addEventListener('click', () => { stopTour(); openModal('revit'); });
+      document.getElementById('openSampleBtn').addEventListener('click', () => { stopTour(); openModal('sample'); });
       document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      document.getElementById('openPursuitBtn').addEventListener('click', () => {
+        stopTour();
+        pursuitModal.classList.add('open');
+      });
+      document.getElementById('closePursuitBtn').addEventListener('click', () => pursuitModal.classList.remove('open'));
+      pursuitModal.addEventListener('click', (e) => { if (e.target === pursuitModal) pursuitModal.classList.remove('open'); });
 
       document.getElementById('leadForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1553,10 +1811,10 @@
         const st = document.getElementById('archState').value;
         leadConfirm.style.display = 'block';
         leadConfirm.innerHTML =
-          '<strong>✓ Instant Project Lead Routed to Pacific Clay &amp; PNW Dealer (' + st + '):</strong><br/>' +
+          '<strong>✓ Instant Project Lead Routed — ' + st + ':</strong><br/>' +
           '• <strong>Architect:</strong> ' + em + ' — <em>' + pr + '</em><br/>' +
           '• <strong>Spec:</strong> ' + document.getElementById('modalSpecSummary').textContent + '<br/>' +
-          '• <strong>Deliverables Sent:</strong> Live 3-D Link + Revit PBR/.PAT + Bullnose/Shape Count';
+          '• <strong>Deliverables Sent:</strong> Live 3-D Link + Revit PBR/.PAT + Pallet/Shape Schedule';
       });
 
       if (window.ResizeObserver) new ResizeObserver(render).observe(canvas);
