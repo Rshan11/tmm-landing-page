@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Mutual Materials × TMM — 3-D Architectural Brick, CMU &amp; Shadow Studio</title>
+  <title>Mutual Materials × TMM — 3-D Architectural Brick, RainBloc® CMU &amp; Dealer Studio</title>
   <style>
     html { color-scheme: dark; background: #0b0f16; color: #f1f5f9; -webkit-text-size-adjust: 100%; }
     html.light { color-scheme: light; background: #f4f6f9; color: #0f172a; }
@@ -27,13 +27,13 @@
       border-radius: 11px;
       border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
       background: var(--card, #141a23);
-      padding: 9px 11px;
+      padding: 8px 11px;
     }
 
     .layout-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .layout-grid > * { min-width: 0; }
     .area-view { order: 1; }
-    .area-ctrl { order: 2; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .area-ctrl { order: 2; display: grid; grid-template-columns: 1fr; gap: 7px; }
     .area-stats { order: 3; }
 
     @media (min-width: 700px) and (max-width: 1039px) {
@@ -63,7 +63,7 @@
       transition: height 0.16s ease;
     }
     @media (min-width: 700px) { .viewport-box { height: 585px; } }
-    @media (min-width: 1040px) { .viewport-box { height: 655px; } }
+    @media (min-width: 1040px) { .viewport-box { height: 660px; } }
 
     body.max-view .viewport-box {
       height: calc(100dvh - 120px);
@@ -81,8 +81,8 @@
     canvas:active { cursor: grabbing; }
 
     .btn {
-      min-height: 35px;
-      padding: 6px 8px;
+      min-height: 34px;
+      padding: 5px 8px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.30);
       background: rgba(148, 163, 184, 0.10);
@@ -96,13 +96,19 @@
     }
     .btn.on { background: #c2410c; border-color: #ea580c; color: #ffffff; }
     .btn-cta { background: #c2410c; border-color: #ea580c; color: #ffffff; font-weight: 700; }
+    .btn-tour {
+      background: linear-gradient(135deg, #c2410c, #b45309);
+      border-color: rgba(251, 191, 36, 0.70);
+      color: #ffffff;
+      font-weight: 700;
+    }
 
     .sel {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      min-height: 37px;
-      padding: 6px 10px;
+      min-height: 36px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.34);
       background: rgba(148, 163, 184, 0.11);
@@ -120,7 +126,7 @@
       position: absolute;
       padding: 5px 10px;
       border-radius: 7px;
-      background: rgba(11, 15, 22, 0.80);
+      background: rgba(11, 15, 22, 0.82);
       color: #f8fafc;
       font-size: 12px;
       backdrop-filter: blur(4px);
@@ -129,9 +135,8 @@
     }
     .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding: 7px 10px; }
     .scene-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    input[type="range"] { width: 100%; height: 22px; accent-color: #c2410c; cursor: pointer; margin: 0; }
+    input[type="range"] { width: 100%; height: 21px; accent-color: #ea580c; cursor: pointer; margin: 0; }
 
-    /* Tour Callout Overlay (used during executive demo playback / GIF capture) */
     #tourCallout {
       display: none;
       pointer-events: none;
@@ -142,8 +147,8 @@
       z-index: 25;
       padding: 9px 14px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(15, 20, 29, 0.94), rgba(24, 31, 44, 0.92));
-      border-left: 4px solid #ea580c;
+      background: linear-gradient(90deg, rgba(15, 20, 29, 0.95), rgba(28, 22, 18, 0.93));
+      border-left: 4px solid #fb923c;
       border-top: 1px solid rgba(255,255,255,0.18);
       border-right: 1px solid rgba(255,255,255,0.14);
       border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -156,7 +161,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(6, 9, 14, 0.78);
+      background: rgba(6, 9, 14, 0.80);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       align-items: center;
@@ -166,13 +171,13 @@
     .modal-bg.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 465px;
+      max-width: 495px;
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.18);
       background: #141a23;
       color: #f8fafc;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.60);
     }
     .inp {
       width: 100%;
@@ -181,7 +186,7 @@
       border: 1px solid rgba(148,163,184,0.34);
       background: #0d1118;
       color: #f8fafc;
-      font-size: 15px;
+      font-size: 14.5px;
       margin-top: 3px;
       -webkit-user-select: text;
       user-select: text;
@@ -191,19 +196,20 @@
 </head>
 <body>
   <div class="studio-wrap">
-    <!-- Top Header: Mutual Brand + 3 Building Switcher + Camera/Sun Tools -->
+    <!-- Top Header: Mutual Materials Brand + 1-Click Guided Tour + 3 Building Switcher -->
     <div class="card-box top-bar">
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-        <span style="background:#c2410c; color:#fff; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:5px; letter-spacing:0.04em;">MUTUAL MATERIALS</span>
-        <span style="opacity:0.84; font-size:12.5px; font-weight:600;">3-D Architectural Studio · Powered by TMM</span>
+        <span style="background:#c2410c; border:1px solid rgba(251,191,36,0.45); color:#fff; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:5px; letter-spacing:0.04em;">MUTUAL MATERIALS</span>
+        <span style="opacity:0.86; font-size:12.5px; font-weight:600;">3-D Brick, RainBloc® CMU &amp; Branch Studio · Powered by TMM</span>
       </div>
 
       <div class="scene-strip">
-        <button type="button" data-scene="school" class="btn scenebtn on">🏢 School / Medical Wing</button>
-        <button type="button" data-scene="cmu" class="btn scenebtn">🏗️ CMU Shell Building</button>
-        <button type="button" data-scene="panel" class="btn scenebtn">🧱 Corner Sample Bay</button>
+        <button type="button" id="runTourBtn" class="btn btn-tour">▶ Demo Tour</button>
+        <button type="button" data-scene="school" class="btn scenebtn on">🏢 2-Story Campus Wing</button>
+        <button type="button" data-scene="cmu" class="btn scenebtn">🏗️ RainBloc® CMU Shell</button>
+        <button type="button" data-scene="panel" class="btn scenebtn">🧱 Corner &amp; Wainscot Bay</button>
         <button type="button" id="macroCamBtn" class="btn">🔍 Macro Joint</button>
-        <button type="button" id="playSunBtn" class="btn">▶ Sun</button>
+        <button type="button" id="playSunBtn" class="btn">☀ Sun</button>
         <button type="button" id="maxViewBtn" class="btn">⛶ Full</button>
       </div>
     </div>
@@ -214,7 +220,9 @@
         <div class="viewport-box">
           <canvas id="studioCanvas"></canvas>
           <div class="hud-chip" style="top:8px; left:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <strong id="hudBlend">Campus Heritage Blend</strong>
+            <strong id="hudBlend">Old University · Red Varitone · Burgundy</strong>
+            <span style="opacity:0.45;">·</span>
+            <span id="hudTex" style="color:#fcd34d; font-weight:700;">Coated</span>
             <span style="opacity:0.45;">·</span>
             <span id="hudJoint" style="color:#fdba74; font-weight:700;">3/8" Raked</span>
             <span style="opacity:0.45;">·</span>
@@ -223,11 +231,11 @@
 
           <div id="tourCallout">
             <div id="tourStep" style="font-size:11px; font-weight:800; color:#fb923c; letter-spacing:0.06em; text-transform:uppercase;">STEP 1 OF 5</div>
-            <div id="tourHeadline" style="font-size:15px; font-weight:700; margin-top:2px;">Full-Scale 2-Story Veneer + RainBloc® Split-Face Base</div>
+            <div id="tourHeadline" style="font-size:15px; font-weight:700; margin-top:2px;">Full-Scale 2-Story Clay Veneer + RainBloc® Split-Face CMU Base</div>
           </div>
 
           <div class="hud-chip" style="bottom:8px; left:8px; right:8px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
-            <span id="hudSceneNote" style="opacity:0.9;">2-Story Veneer + Split-Face CMU Wainscot · Drag to orbit · Pinch to zoom</span>
+            <span id="hudSceneNote" style="opacity:0.9;">2-Story Brick Veneer + Charcoal Split-Face (#8687) Base · Drag to orbit · Zoom for texture</span>
             <span style="color:#4ade80; font-weight:700;">0 Sliver Cuts (&lt; 2") · True 8" Module</span>
           </div>
         </div>
@@ -235,45 +243,61 @@
 
       <!-- 2. Controls -->
       <div class="area-ctrl">
-        <!-- 1. Mutual Color Palette + Live Custom % Blend Sliders -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13px;">1. Mutual Color &amp; Blend %</strong>
-            <span id="skuTypeTag" style="opacity:0.72; font-size:11.5px;">Clay Face Brick</span>
+        <!-- 1. Mutual Active 2026 Color Palette + % Blend + Face Texture + Architectural Feature -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13px;">1. Mutual Color, Blend % &amp; Face</strong>
+            <span id="skuTypeTag" style="opacity:0.80; font-size:11px; font-family:monospace; white-space:nowrap;">PNW Clay Brick</span>
           </div>
           <select id="blendSelect" class="sel">
-            <option value="university">Campus Heritage: Old University · Columbia · Clinker</option>
-            <option value="pnw_contrast">PNW Modern: Chateau Gray · Harbor Mist · Mica Coal</option>
-            <option value="cascade_earth">Cascade Warm: Cascade Spice · Canyon Mist · Clinker</option>
-            <option value="coal_mono">Monolithic Dark: Mica Coal Creek · Midnight · Chateau</option>
-            <option value="cmu_charcoal">Architectural CMU: Charcoal Split · Ash Gray · Pewter</option>
+            <option value="university">Campus Heritage: Old University · Red Varitone · Burgundy</option>
+            <option value="pnw_contrast">PNW Modern: Chateau Gray · Harbor Mist · Mica Coal Creek</option>
+            <option value="coal_bark">2026 Obsidian &amp; Bark: Mica Coal Creek · Black Lake · Laurelhurst</option>
+            <option value="baker_cream">NW White &amp; Cream: Baker White · Seattle Cream · Canyon Mist</option>
+            <option value="tumbled_used">Historic Tumbled: Classic Used · Westport Used · Midnight Sky</option>
+            <option value="cmu_castle">RainBloc® CMU: Castle White #3487 · Natural #8773 · Charcoal #8687</option>
+            <option value="cmu_earth">RainBloc® CMU: Driftwood #8776 · Mesa Tan #8743 · Onyx #8708</option>
           </select>
 
           <!-- Live 3-Color Custom % Blend Mixer -->
-          <div style="padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:4px;">
+          <div style="padding:5px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:3px;">
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
               <span><i id="sw0" class="swatch-dot"></i><span id="nm0">Old University</span></span>
-              <strong id="pct0" style="font-family:monospace;">65%</strong>
+              <strong id="pct0" style="font-family:monospace;">60%</strong>
             </div>
-            <input id="wSlider0" type="range" min="15" max="100" value="65" />
+            <input id="wSlider0" type="range" min="15" max="100" value="60" />
             <div style="display:flex; justify-content:space-between; font-size:11.5px;">
-              <span><i id="sw1" class="swatch-dot"></i><span id="nm1">Columbia Red</span> + <i id="sw2" class="swatch-dot"></i><span id="nm2">Clinker</span></span>
-              <strong id="pct12" style="font-family:monospace;">20% / 15%</strong>
+              <span><i id="sw1" class="swatch-dot"></i><span id="nm1">Red Varitone</span> + <i id="sw2" class="swatch-dot"></i><span id="nm2">Burgundy</span></span>
+              <strong id="pct12" style="font-family:monospace;">25% / 15%</strong>
             </div>
           </div>
 
+          <!-- Surface Textures (Dynamically switches labels for Brick vs RainBloc CMU!) -->
+          <div id="texButtons" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px;">
+            <button type="button" data-tex="coated" class="btn on" style="min-height:30px; font-size:11.5px; padding:4px;" id="texBtn0">Coated</button>
+            <button type="button" data-tex="mission" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;" id="texBtn1">Mission</button>
+            <button type="button" data-tex="smooth" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;" id="texBtn2">Smooth</button>
+            <button type="button" data-tex="tumbled" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;" id="texBtn3">Tumbled</button>
+          </div>
+
+          <!-- Unit Sizes + TMM Feature Toggle (Dynamically switches Brick vs RainBloc CMU sizes!) -->
           <div id="sizeButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
-            <button type="button" data-size="norman" class="btn on">Norman<br/><span style="font-weight:400; opacity:0.85;">11-5/8 × 2-1/4</span></button>
-            <button type="button" data-size="modular" class="btn">Modular<br/><span style="font-weight:400; opacity:0.85;">7-5/8 × 2-1/4</span></button>
-            <button type="button" data-size="roman" class="btn">Roman 1/3<br/><span style="font-weight:400; opacity:0.85;">11-5/8 × 1-5/8</span></button>
+            <button type="button" data-size="norman" class="btn on" id="szBtn0">Norman<br/><span style="font-weight:400; opacity:0.85;">11-1/2 × 2-1/4</span></button>
+            <button type="button" data-size="modular" class="btn" id="szBtn1">Modular<br/><span style="font-weight:400; opacity:0.85;">7-5/8 × 2-1/4</span></button>
+            <button type="button" data-size="econ" class="btn" id="szBtn2">Econ / 448<br/><span style="font-weight:400; opacity:0.85;">11-1/2 × 3-1/2</span></button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            <button type="button" id="stackBandBtn" class="btn" style="min-height:30px; font-size:11.5px;">▤ + Stack Bond Band</button>
+            <button type="button" id="accentPanelBtn" class="btn on" style="min-height:30px; font-size:11.5px;">▣ Veneer Accent Panel</button>
           </div>
         </div>
 
         <!-- 2. Mortar Joint Profile & Color -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">2. Mortar Joint &amp; Color</strong>
-            <span style="opacity:0.72; font-size:12px;">~18% of wall face</span>
+            <strong style="font-size:13px;">2. Mortar Joint &amp; Color</strong>
+            <span style="opacity:0.72; font-size:11.5px;">~18% of wall face</span>
           </div>
           <div id="jointButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
             <button type="button" data-joint="raked" class="btn on">Raked 3/8"</button>
@@ -283,19 +307,19 @@
             <button type="button" data-joint="weathered" class="btn">Weathered</button>
             <button type="button" data-joint="flush" class="btn">Flush Cut</button>
           </div>
-          <div id="mortarButtons" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:5px;">
-            <button type="button" data-mcol="buff" class="btn on" style="padding:5px 3px;">Buff</button>
-            <button type="button" data-mcol="natural" class="btn" style="padding:5px 3px;">Natural</button>
-            <button type="button" data-mcol="charcoal" class="btn" style="padding:5px 3px;">Charcoal</button>
-            <button type="button" data-mcol="ivory" class="btn" style="padding:5px 3px;">White</button>
-            <button type="button" data-mcol="cocoa" class="btn" style="padding:5px 3px;">Cocoa</button>
+          <div id="mortarButtons" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px;">
+            <button type="button" data-mcol="buff" class="btn on" style="padding:5px 2px;">Buff</button>
+            <button type="button" data-mcol="natural" class="btn" style="padding:5px 2px;">Natural</button>
+            <button type="button" data-mcol="charcoal" class="btn" style="padding:5px 2px;">Charcoal</button>
+            <button type="button" data-mcol="ivory" class="btn" style="padding:5px 2px;">White</button>
+            <button type="button" data-mcol="cocoa" class="btn" style="padding:5px 2px;">Cocoa</button>
           </div>
         </div>
 
         <!-- 3. Real-Time PNW Sun & Shadows -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px;">
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">3. Real-Time PNW Sun &amp; Shadows</strong>
+            <strong style="font-size:13px;">3. Real-Time PNW Sun &amp; Shadows</strong>
             <strong id="timeReadout" style="font-family:monospace; color:#fdba74; font-size:13px;">10:48 AM</strong>
           </div>
           <div>
@@ -315,40 +339,43 @@
           </div>
         </div>
 
-        <!-- 4. Architect Revit & Sample Board Lead Engine -->
-        <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(234,88,12,0.48);">
+        <!-- 4. Architect Revit, Sample Board & 20-Branch Dealer Lead Engine -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(234,88,12,0.52);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">4. Architect Spec &amp; Sample Lead</strong>
-            <span style="font-size:11px; color:#fdba74; font-weight:700;">REVIT + SAMPLE BOARD</span>
+            <strong style="font-size:13px;">4. Architect Revit &amp; Branch Lead</strong>
+            <span style="font-size:10.5px; color:#fdba74; font-weight:700;">WA · OR · ID · MT · BC</span>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
             <button type="button" id="openLeadBtn" class="btn btn-cta">Email Revit &amp; 3-D Link</button>
             <button type="button" id="openSampleBtn" class="btn" style="border-color:rgba(234,88,12,0.55);">Order Sample Board</button>
+          </div>
+          <div style="font-size:11.5px; opacity:0.78; line-height:1.30;">
+            Routes architect spec, blend % &amp; dealer quote line items straight to Mutual's local branch &amp; commercial rep.
           </div>
         </div>
       </div>
 
-      <!-- 3. Live Mutual Materials Takeoff Cards -->
+      <!-- 3. Live Mutual Materials Takeoff, Pallets & Order-Line Cards -->
       <div class="area-stats">
         <div class="stats-grid">
           <div class="card-box">
             <div style="opacity:0.7; font-size:12px;" id="statAreaLabel">2-Story Wing Net Area</div>
             <div style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;" id="statAreaVal">246.0 SF</div>
-            <div id="statUnitDim" style="opacity:0.75; font-size:12px; margin-top:2px;">Norman 11-5/8" × 2-1/4"</div>
+            <div id="statUnitDim" style="opacity:0.75; font-size:12px; margin-top:2px;">Norman 11-1/2" × 2-1/4" · Coated</div>
           </div>
           <div class="card-box">
-            <div style="opacity:0.7; font-size:12px;">Mutual Materials Units</div>
-            <div id="statUnits" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">842 EA</div>
-            <div id="statSplit" style="opacity:0.75; font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">547 Old Univ · 168 Columbia · 127 Clinker</div>
+            <div style="opacity:0.7; font-size:12px;">Mutual Units &amp; Pallets</div>
+            <div id="statUnits" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">842 EA · 2.6 Plt</div>
+            <div id="statSplit" style="opacity:0.75; font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">505 Old Univ · 211 Red · 126 Burg</div>
           </div>
           <div class="card-box">
-            <div style="opacity:0.7; font-size:12px;">RainBloc® CMU &amp; Trim</div>
+            <div style="opacity:0.7; font-size:12px;">RainBloc® CMU &amp; Freight</div>
             <div id="statSpecials" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">52 Split CMU · 58 Corners</div>
-            <div style="color:#4ade80; font-size:12px; font-weight:700; margin-top:2px;">100% Mutual PNW Stock SKUs</div>
+            <div id="statWeight" style="color:#4ade80; font-size:12px; font-weight:700; margin-top:2px;">6,420 lbs · Branch Order Ready</div>
           </div>
           <div class="card-box">
             <div style="opacity:0.7; font-size:12px;">Mortar &amp; Joint Shadow</div>
-            <div id="statMortar" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">12.4 Bags (Buff)</div>
+            <div id="statMortar" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">15.4 Bags (Buff)</div>
             <div id="statShadow" style="opacity:0.75; font-size:12px; margin-top:2px;">3/8" recess (+38% shadow depth)</div>
           </div>
         </div>
@@ -356,40 +383,52 @@
     </div>
   </div>
 
-  <!-- Architect Lead Capture Modal -->
+  <!-- All-Branch Architect Revit, Sample Board & Dealer Order-Line Modal -->
   <div id="leadModal" class="modal-bg">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <span style="background:#c2410c; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;" id="modalBadge">MUTUAL MATERIALS REVIT + SAMPLE LEAD</span>
+        <span style="background:#c2410c; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px;" id="modalBadge">MUTUAL MATERIALS REVIT + BRANCH LEAD</span>
         <button type="button" id="closeModalBtn" class="btn" style="min-height:28px; padding:2px 9px;">✕</button>
       </div>
-      <div style="font-size:16px; font-weight:700;" id="modalTitle">Send 3-D Wall, Revit Pack &amp; Sample Request</div>
-      <div id="modalSpecSummary" style="font-size:12px; opacity:0.88; margin-top:4px; padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06); font-family:monospace;">
-        PNW Modern (60% Chateau · 25% Harbor · 15% Mica) · Norman · 3/8" Raked
+      <div style="font-size:16px; font-weight:700;" id="modalTitle">Send 3-D Facade, Revit Pack &amp; Branch Quote Ticket</div>
+      <div id="modalSpecSummary" style="font-size:12px; opacity:0.90; margin-top:4px; padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06); font-family:monospace;">
+        PNW Modern (55/25/20%) · Coated · Norman · 3/8" Raked (Charcoal)
       </div>
 
       <form id="leadForm" style="display:flex; flex-direction:column; gap:9px; margin-top:11px;">
-        <div>
-          <label style="font-size:12px; opacity:0.8;">Architect / Designer Work Email</label>
-          <input type="email" id="archEmail" class="inp" value="s.jenkins@perkinswill.com" required />
-        </div>
-        <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:8px;">
+        <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:12px; opacity:0.8;">Architect / Designer Work Email</label>
+            <input type="email" id="archEmail" class="inp" value="s.jenkins@perkinswill.com" required />
+          </div>
           <div>
             <label style="font-size:12px; opacity:0.8;">Project Name</label>
             <input type="text" id="archProj" class="inp" value="Bellevue Medical &amp; STEM Wing" required />
           </div>
-          <div>
-            <label style="font-size:12px; opacity:0.8;">Mutual Branch / City</label>
-            <input type="text" id="archState" class="inp" value="Bellevue / Seattle, WA" required />
-          </div>
         </div>
 
-        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.35; padding:8px 10px; border-radius:8px; background:rgba(194,65,12,0.14); border:1px solid rgba(234,88,12,0.38); cursor:pointer;">
-          <input type="checkbox" id="tmmNewsletter" checked style="margin-top:2px; accent-color:#c2410c;" />
-          <span><strong>Include 1-page Physical Sample Board request</strong> for our Mutual Materials Architectural Rep + monthly 3-D Masonry Constructability Details.</span>
+        <div>
+          <label style="font-size:12px; opacity:0.8;">Auto-Route Lead to Mutual Materials Branch &amp; Commercial Desk</label>
+          <select id="archState" class="inp" style="font-weight:600;">
+            <option value="Bellevue / Seattle / Woodinville, WA (Commercial HQ)">Bellevue / Seattle / Woodinville, WA (Commercial HQ)</option>
+            <option value="Auburn / Tacoma / Olympia / Port Orchard, WA">Auburn / Tacoma / Olympia / Port Orchard, WA</option>
+            <option value="Bellingham / Marysville, WA">Bellingham / Marysville, WA</option>
+            <option value="Portland / Clackamas / Durham / Salem, OR">Portland / Clackamas / Durham / Salem, OR</option>
+            <option value="Vancouver, WA / SW Washington">Vancouver, WA / SW Washington</option>
+            <option value="Bend, OR (Central Oregon)">Bend, OR (Central Oregon)</option>
+            <option value="Spokane Valley / Mica Plant / Hayden, WA–ID">Spokane Valley / Mica Plant / Hayden, WA–ID</option>
+            <option value="Boise, ID (Treasure Valley)">Boise, ID (Treasure Valley)</option>
+            <option value="Missoula / Three Forks, MT">Missoula / Three Forks, MT</option>
+            <option value="Vancouver / Langley, BC (Canada)">Vancouver / Langley, BC (Canada)</option>
+          </select>
+        </div>
+
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.35; padding:8px 10px; border-radius:8px; background:rgba(194,65,12,0.16); border:1px solid rgba(234,88,12,0.40); cursor:pointer;">
+          <input type="checkbox" id="tmmNewsletter" checked style="margin-top:2px; accent-color:#ea580c;" />
+          <span><strong>Include Physical Sample Board + TMM Product/Face/Color Order Schedule</strong> routed to Mutual's commercial &amp; dealer sales team.</span>
         </label>
 
-        <button type="submit" id="submitLeadBtn" class="btn btn-cta" style="min-height:40px; font-size:13.5px;">Email Revit Pack &amp; Alert Mutual Materials Team →</button>
+        <button type="submit" id="submitLeadBtn" class="btn btn-cta" style="min-height:40px; font-size:13.5px;">Email Revit Pack &amp; Route Lead to Mutual Branch →</button>
       </form>
 
       <div id="leadConfirm" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(22, 163, 74, 0.18); border:1px solid rgba(74, 222, 128, 0.45); font-size:12px; line-height:1.45;">
@@ -402,63 +441,139 @@
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
 
+      // Pixel-sampled directly from Mutual Materials' active 2026 Face Brick & RainBloc® CMU swatches
       const BLENDS = {
         university: {
-          label: 'Campus Heritage Blend',
-          tag: 'Mutual Clay Brick',
-          shortNames: ['Old University', 'Columbia Red', 'Clinker'],
-          weights: [0.65, 0.20, 0.15],
-          colors: [[172, 82, 58], [142, 62, 47], [64, 48, 45]],
-          spread: 22
+          label: 'Old University · Red Varitone · Burgundy',
+          tag: 'Active PNW Clay',
+          defaultTex: 'coated',
+          isCmuPalette: false,
+          shortNames: ['Old University', 'Red Varitone', 'Burgundy'],
+          weights: [0.60, 0.25, 0.15],
+          colors: [[135, 84, 69], [157, 94, 60], [115, 76, 71]],
+          spread: 16,
+          slurry: true
         },
         pnw_contrast: {
-          label: 'PNW Modern Contrast',
-          tag: 'Mutual Clay Brick',
-          shortNames: ['Chateau Gray', 'Harbor Mist', 'Mica Coal'],
-          weights: [0.60, 0.25, 0.15],
-          colors: [[148, 145, 139], [182, 179, 172], [58, 59, 64]],
-          spread: 18
+          label: 'Chateau Gray · Harbor Mist · Mica Coal',
+          tag: 'PNW Modern Clay',
+          defaultTex: 'coated',
+          isCmuPalette: false,
+          shortNames: ['Chateau Gray', 'Harbor Mist', 'Mica Coal Creek'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[174, 167, 158], [178, 176, 171], [32, 33, 43]],
+          spread: 14,
+          slurry: true
         },
-        cascade_earth: {
-          label: 'Cascade Warm Earth',
-          tag: 'Mutual Clay Brick',
-          shortNames: ['Cascade Spice', 'Canyon Mist', 'Clinker'],
+        coal_bark: {
+          label: 'Mica Coal Creek · Black Lake · Laurelhurst',
+          tag: '2026 Architectural',
+          defaultTex: 'mission',
+          isCmuPalette: false,
+          shortNames: ['Mica Coal Creek', 'Black Lake', 'Laurelhurst'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[30, 31, 40], [72, 78, 84], [56, 41, 29]],
+          spread: 12,
+          slurry: false
+        },
+        baker_cream: {
+          label: 'Baker White · Seattle Cream · Canyon Mist',
+          tag: 'NW Whites & Creams',
+          defaultTex: 'coated',
+          isCmuPalette: false,
+          shortNames: ['Baker White', 'Seattle Cream', 'Canyon Mist'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[204, 200, 178], [215, 203, 181], [180, 166, 151]],
+          spread: 13,
+          slurry: true
+        },
+        tumbled_used: {
+          label: 'Classic Used · Westport Used · Midnight Sky',
+          tag: 'Tumbled Vintage',
+          defaultTex: 'tumbled',
+          isCmuPalette: false,
+          shortNames: ['Classic Used', 'Westport Used', 'Midnight Sky'],
           weights: [0.55, 0.30, 0.15],
-          colors: [[172, 118, 79], [154, 134, 114], [58, 50, 48]],
-          spread: 20
+          colors: [[142, 103, 84], [170, 163, 157], [71, 59, 57]],
+          spread: 19,
+          slurry: true
         },
-        coal_mono: {
-          label: 'Mica Coal Creek Dark',
-          tag: 'Mutual Clay Brick',
-          shortNames: ['Mica Coal', 'Midnight', 'Chateau'],
-          weights: [0.75, 0.15, 0.10],
-          colors: [[60, 61, 66], [40, 41, 46], [134, 132, 128]],
-          spread: 14
+        cmu_castle: {
+          label: 'Castle White #3487 · Natural #8773 · Charcoal #8687',
+          tag: 'RainBloc® CMU',
+          defaultTex: 'ground',
+          isCmuPalette: true,
+          shortNames: ['Castle White #3487', 'Natural #8773', 'Charcoal #8687'],
+          weights: [0.60, 0.25, 0.15],
+          colors: [[187, 170, 146], [126, 132, 120], [74, 77, 65]],
+          spread: 13,
+          slurry: false
         },
-        cmu_charcoal: {
-          label: 'RainBloc® Architectural CMU',
-          tag: 'ASTM C90 Architectural Block',
-          shortNames: ['Ash Gray Smooth', 'Pewter Ground', 'Charcoal Split'],
-          weights: [0.65, 0.20, 0.15],
-          colors: [[156, 154, 149], [122, 121, 118], [68, 70, 74]],
-          spread: 15
+        cmu_earth: {
+          label: 'Driftwood #8776 · Mesa Tan #8743 · Onyx #8708',
+          tag: 'RainBloc® CMU',
+          defaultTex: 'split',
+          isCmuPalette: true,
+          shortNames: ['Driftwood #8776', 'Mesa Tan #8743', 'Onyx #8708'],
+          weights: [0.55, 0.25, 0.20],
+          colors: [[109, 104, 89], [150, 132, 103], [90, 96, 88]],
+          spread: 14,
+          slurry: false
         }
+      };
+
+      const BRICK_TEX_MODES = [
+        { key: 'coated',  label: 'Coated' },
+        { key: 'mission', label: 'Mission' },
+        { key: 'smooth',  label: 'Smooth' },
+        { key: 'tumbled', label: 'Tumbled' }
+      ];
+
+      const CMU_TEX_MODES = [
+        { key: 'split',   label: 'Split Face' },
+        { key: 'ground',  label: 'Ground Face' },
+        { key: 'scored',  label: '1-Score SF' },
+        { key: 'smooth',  label: 'Smooth CMU' }
+      ];
+
+      const TEX_FULL_LABELS = {
+        coated: 'Coated Slurry',
+        mission: 'Mission Wirecut',
+        smooth: 'Smooth',
+        tumbled: 'Tumbled Used',
+        split: 'Split Face',
+        ground: 'Ground Face',
+        scored: '1-Score Split Face'
       };
 
       const MORTARS = {
         buff:     { short: 'Buff',     name: 'Portland Buff', rgb: [214, 200, 174] },
         natural:  { short: 'Natural',  name: 'Natural Gray',  rgb: [168, 165, 158] },
-        charcoal: { short: 'Charcoal', name: 'Charcoal',      rgb: [68, 70, 75] },
-        ivory:    { short: 'White',    name: 'Ivory White',   rgb: [232, 229, 220] },
+        charcoal: { short: 'Charcoal', name: 'Charcoal',      rgb: [64, 66, 72] },
+        ivory:    { short: 'White',    name: 'Ivory White',   rgb: [233, 230, 222] },
         cocoa:    { short: 'Cocoa',    name: 'Warm Cocoa',    rgb: [114, 90, 75] }
       };
 
       const SIZES = {
-        norman:  { label: 'Norman 11-5/8" × 2-1/4"',  L: 11.625, H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2 },
-        modular: { label: 'Modular 7-5/8" × 2-1/4"',  L: 7.625,  H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2 },
-        roman:   { label: 'Roman 11-5/8" × 1-5/8" (1/3)', L: 11.625, H: 1.625, W: 3.625, pitchY: 2.0, bondDiv: 3 },
-        cmu816:  { label: '8-8-16 Architectural CMU', L: 15.625, H: 7.625, W: 7.625, pitchY: 8.0, bondDiv: 2 }
+        norman:  { label: 'Norman 11-1/2" × 2-1/4"',  L: 11.625, H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2, perPallet: 330, unitLbs: 5.4 },
+        modular: { label: 'Modular 7-5/8" × 2-1/4"',  L: 7.625,  H: 2.25,  W: 3.625, pitchY: 8.0 / 3.0, bondDiv: 2, perPallet: 500, unitLbs: 3.8 },
+        econ:    { label: 'Econ 11-1/2" × 3-1/2"',    L: 11.625, H: 3.625, W: 3.625, pitchY: 4.0,       bondDiv: 2, perPallet: 234, unitLbs: 7.6 },
+        cmu816:  { label: '8-8-16 RainBloc® CMU',     L: 15.625, H: 7.625, W: 7.625, pitchY: 8.0,       bondDiv: 2, perPallet: 90,  unitLbs: 36.0 },
+        cmu1216: { label: '12-8-16 RainBloc® CMU',    L: 15.625, H: 7.625, W: 11.625, pitchY: 8.0,      bondDiv: 2, perPallet: 60,  unitLbs: 48.0 },
+        cmu416:  { label: '4-8-16 Solid Veneer CMU',  L: 15.625, H: 7.625, W: 3.625, pitchY: 8.0,       bondDiv: 2, perPallet: 144, unitLbs: 24.0 }
       };
+
+      const BRICK_SIZE_MODES = [
+        { key: 'norman',  title: 'Norman',     sub: '11-1/2 × 2-1/4' },
+        { key: 'modular', title: 'Modular',    sub: '7-5/8 × 2-1/4' },
+        { key: 'econ',    title: 'Econ / 448', sub: '11-1/2 × 3-1/2' }
+      ];
+
+      const CMU_SIZE_MODES = [
+        { key: 'cmu816',  title: '8-8-16 CMU',    sub: '7-5/8 × 15-5/8' },
+        { key: 'cmu1216', title: '12-8-16 CMU',   sub: '11-5/8 × 15-5/8' },
+        { key: 'cmu416',  title: '4-8-16 Veneer', sub: '3-5/8 × 15-5/8' }
+      ];
 
       const JOINT_LABELS = {
         raked: '3/8" Raked',
@@ -475,20 +590,23 @@
         joint: 'raked',
         mortar: 'buff',
         blend: 'university',
-        w0: 0.65,
-        w1: 0.20,
+        tex: 'coated',
+        stackBand: false,    // TMM K43: Stack bond by course wrapping corners
+        accentPanel: true,   // TMM K37/K40/W4: Veneer panel with its own face & color + order line
+        w0: 0.60,
+        w1: 0.25,
         w2: 0.15,
         size: 'norman',
         sunT: 0.30,
         sunAltDeg: 46,
         playing: false,
+        touring: false,
         yaw: -0.44,
         pitch: 0.12,
         dist: 388,
         target: [62, 102, -18]
       };
 
-      // Expose controller hook for smooth demo tour / GIF recording
       window.__TMM_STUDIO = {
         state,
         setTourBanner(stepText, headline) {
@@ -501,7 +619,7 @@
         update(patch) {
           let needRebuild = false;
           for (const k of Object.keys(patch)) {
-            if (['scene', 'joint', 'mortar', 'blend', 'size', 'w0', 'w1', 'w2'].includes(k) && state[k] !== patch[k]) {
+            if (['scene', 'joint', 'mortar', 'blend', 'size', 'tex', 'stackBand', 'accentPanel', 'w0', 'w1', 'w2'].includes(k) && state[k] !== patch[k]) {
               needRebuild = true;
             }
             state[k] = patch[k];
@@ -519,10 +637,10 @@
 
       function applyDefaultCamera() {
         if (state.scene === 'school') {
-          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 50; state.target = [12, 62, -3]; }
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 48; state.target = [12, 62, -3]; }
           else { state.yaw = -0.44; state.pitch = 0.12; state.dist = 388; state.target = [62, 102, -18]; }
         } else if (state.scene === 'cmu') {
-          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 74; state.target = [14, 56, -5]; }
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 70; state.target = [16, 54, -5]; }
           else { state.yaw = -0.43; state.pitch = 0.13; state.dist = 395; state.target = [76, 90, -22]; }
         } else {
           if (state.macro) { state.yaw = -0.38; state.pitch = 0.11; state.dist = 34; state.target = [14, 24, -2]; }
@@ -544,6 +662,9 @@
       }
 
       let skuCounts = [0, 0, 0];
+      let panelUnitsCount = 0;
+      let bullnoseJambCount = 0;
+
       function pickBrick(c, i) {
         const bl = BLENDS[state.blend];
         const r = hash2(c * 19 + 3, i * 37 + 11);
@@ -552,9 +673,9 @@
         const base = bl.colors[k];
         const v = (hash2(c * 53, i * 23) - 0.5) * bl.spread;
         return [
-          Math.max(18, Math.min(246, base[0] + v)),
-          Math.max(18, Math.min(246, base[1] + v * 0.92)),
-          Math.max(18, Math.min(246, base[2] + v * 0.88))
+          Math.max(16, Math.min(246, base[0] + v)),
+          Math.max(16, Math.min(246, base[1] + v * 0.93)),
+          Math.max(16, Math.min(246, base[2] + v * 0.89))
         ];
       }
 
@@ -562,8 +683,12 @@
       let shadowCasters = [];
       let southMaxX = 144.0;
 
-      function addSouthBrick(x0, x1, y0, y1, z0, z1, rgb, rev) {
-        polys.push({ pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1, y0, y1, z: z1 });
+      function addSouthBrick(x0, x1, y0, y1, z0, z1, rgb, rev, seed, matKind) {
+        polys.push({
+          pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+          n: [0, 0, 1], rgb, kind: 'brickS', x0, x1, y0, y1, z: z1,
+          seed: seed || 0, mat: matKind || state.tex
+        });
         if (z1 - rev.topZ > 0.015) {
           polys.push({ pts: [[x0, y1, z1], [x1, y1, z1], [x1, y1, rev.topZ], [x0, y1, rev.topZ]], n: [0, 1, 0], rgb, kind: 'brickTop' });
         }
@@ -578,8 +703,12 @@
         }
       }
 
-      function addWestBrick(x0, x1, y0, y1, z0, z1, rgb, rev) {
-        polys.push({ pts: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], n: [-1, 0, 0], rgb, kind: 'brickW' });
+      function addWestBrick(x0, x1, y0, y1, z0, z1, rgb, rev, seed, matKind) {
+        polys.push({
+          pts: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]],
+          n: [-1, 0, 0], rgb, kind: 'brickW',
+          seed: seed || 0, mat: matKind || state.tex
+        });
         if (rev.topX - x0 > 0.015) {
           polys.push({ pts: [[x0, y1, z1], [rev.topX, y1, z1], [rev.topX, y1, z0], [x0, y1, z0]], n: [0, 1, 0], rgb, kind: 'brickTop' });
         }
@@ -587,7 +716,7 @@
           polys.push({ pts: [[x0, y0, z0], [rev.botX, y0, z0], [rev.botX, y0, z1], [x0, y0, z1]], n: [0, -1, 0], rgb, kind: 'brickBot' });
         }
         if (rev.southX - x0 > 0.015) {
-          polys.push({ pts: [[x0, y0, z1], [rev.southX, y0, z1], [rev.southX, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1: rev.southX, y0, y1, z: z1 });
+          polys.push({ pts: [[x0, y0, z1], [rev.southX, y0, z1], [rev.southX, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb, kind: 'brickS', x0, x1: rev.southX, y0, y1, z: z1, seed: (seed || 0) + 7, mat: matKind || state.tex });
         }
         if (rev.northX - x0 > 0.015) {
           polys.push({ pts: [[rev.northX, y0, z0], [x0, y0, z0], [x0, y1, z0], [rev.northX, y1, z0]], n: [0, 0, -1], rgb, kind: 'brickN' });
@@ -605,7 +734,6 @@
           }
         }
         if (isDoor) {
-          // Overhead rollup bay horizontal panel ribs
           for (let ry = w.y0 + 16; ry < w.y1 - 4; ry += 16) {
             for (let gx = w.x0; gx < w.x1; gx += 8) {
               const gx1 = Math.min(w.x1, gx + 8);
@@ -626,7 +754,7 @@
           polys.push({ pts: [[gx, sY1, -2.75], [gx1, sY1, -2.75], [gx1, sY1 + 0.7, -2.75], [gx, sY1 + 0.7, -2.75]], n: [0, 0, 1], rgb: [72, 78, 88], kind: 'mullion' });
         }
 
-        const sillRGB = [214, 208, 196];
+        const sillRGB = [208, 201, 188];
         const sX0 = w.x0 - 2.0, sX1 = w.x1 + 2.0, sZ = 1.45;
         for (let sx = sX0; sx < sX1 - 0.1; sx += 6.0) {
           const sx1 = Math.min(sX1, sx + 6.0);
@@ -634,7 +762,7 @@
           addSouthBrick(sx, sx1, sY0, sY1, -3.1, sZ, sillRGB, {
             topZ: inOpen ? -3.1 : -0.05, botZ: -0.05,
             westZ: (sx <= sX0 + 0.05) ? -0.1 : sZ, eastZ: (sx1 >= sX1 - 0.05) ? -0.1 : sZ
-          });
+          }, 0, 'precast');
         }
         shadowCasters.push({ x0: sX0, x1: sX1, yBottom: sY0, proud: sZ });
       }
@@ -659,29 +787,33 @@
         polys = [];
         shadowCasters = [];
         skuCounts = [0, 0, 0];
+        panelUnitsCount = 0;
+        bullnoseJambCount = 0;
+
         const useCmu = (state.scene === 'cmu');
-        const sz = useCmu ? SIZES.cmu816 : SIZES[state.size];
+        const sz = useCmu ? (SIZES[state.size] && state.size.startsWith('cmu') ? SIZES[state.size] : SIZES.cmu816) : (SIZES[state.size] && !state.size.startsWith('cmu') ? SIZES[state.size] : SIZES.norman);
         const L = sz.L, H = sz.H, W = sz.W, J = 0.375, pitchY = sz.pitchY;
         const mCol = MORTARS[state.mortar].rgb;
         const rec = jointRecess(state.joint);
         const zRev = -rec, xRev = rec;
 
-        let totalUnits = 0, cornerUnits = 0, splitCmuUnits = 0;
+        let totalUnits = 0, cornerUnits = 0, splitCmuUnits = 0, soldierUnits = 0;
 
         if (state.scene === 'panel') {
+          // SCENE 3: Corner & Split-Face Wainscot Sample Bay (Brick over 2 courses RainBloc® Charcoal Split-Face #8687)
           const wallH = 56.0, southW = 64.0, westW = 24.0;
           southMaxX = southW;
           const courses = Math.round(wallH / pitchY);
-          const win = { x0: 32.0, x1: 56.0, y0: 16.0, y1: 40.0 };
+          const win = { x0: 32.0, x1: 56.0, y0: 20.0, y1: 42.0 };
           const sillH = pitchY;
 
           for (let px = -1.2; px < southW + 1.2; px += 8) {
             const px1 = Math.min(southW + 1.2, px + 8);
-            addSouthBrick(px, px1, -2.4, 0, -W, 1.0, [126, 125, 120], { topZ: -0.2, botZ: 1.0, westZ: px < -1.0 ? -W : 1.0, eastZ: px1 > southW + 1.0 ? -W : 1.0 });
+            addSouthBrick(px, px1, -2.4, 0, -W, 1.0, [120, 118, 112], { topZ: -0.2, botZ: 1.0, westZ: px < -1.0 ? -W : 1.0, eastZ: px1 > southW + 1.0 ? -W : 1.0 }, 0, 'precast');
           }
           for (let pz = -W; pz > -westW - 1.2; pz -= 8) {
             const pz1 = Math.max(-westW - 1.2, pz - 8);
-            addWestBrick(-1.0, W, -2.4, 0, pz1, pz, [126, 125, 120], { topX: 0.2, botX: -1.0, southX: -1.0, northX: pz1 < -westW - 1.0 ? W : -1.0 });
+            addWestBrick(-1.0, W, -2.4, 0, pz1, pz, [120, 118, 112], { topX: 0.2, botX: -1.0, southX: -1.0, northX: pz1 < -westW - 1.0 ? W : -1.0 }, 0, 'precast');
           }
 
           addWindowAssembly(win, J, sillH, false);
@@ -691,6 +823,7 @@
           for (let c = 0; c < courses; c++) {
             const y0 = c * pitchY, y1 = y0 + H;
             const isTop = (c === courses - 1);
+            const isStackCourse = state.stackBand && (c === 3 || c === 4);
             if (c >= soldierStart && c < soldierStart + soldierSpan) {
               if (c === soldierStart) {
                 const sy0 = y0, sy1 = y0 + soldierSpan * pitchY - J, sProud = 0.55;
@@ -704,8 +837,8 @@
                   const isRight = sx1 >= southW - 0.1;
                   addSouthBrick(sx, sx1, sy0, sy1, -W, sProud, pickBrick(c + 90, sIdx), {
                     topZ: zRev, botZ: (sx1 > win.x0 && sx < win.x1) ? -3.1 : zRev, westZ: sIdx === 0 ? -W : zRev, eastZ: isRight ? -W : zRev
-                  });
-                  totalUnits++; sIdx++;
+                  }, c * 97 + sIdx, state.tex);
+                  totalUnits++; soldierUnits++; sIdx++;
                   if (!isRight) headJointS(sx1, sx1 + J, sy0, sy1, 0, mCol);
                 }
                 headJointW(-(W + J), -W, sy0, sy1, 0, mCol);
@@ -713,15 +846,15 @@
                 for (let szz = -(W + J); szz > -westW + 0.4; szz -= 2.25 + J) {
                   const sz1 = Math.max(-westW, szz - 2.25);
                   const isNorth = sz1 <= -westW + 0.1;
-                  addWestBrick(-sProud, W, sy0, sy1, sz1, szz, pickBrick(c + 120, wIdx), { topX: xRev, botX: xRev, southX: xRev, northX: isNorth ? W : xRev });
-                  totalUnits++; wIdx++;
+                  addWestBrick(-sProud, W, sy0, sy1, sz1, szz, pickBrick(c + 120, wIdx), { topX: xRev, botX: xRev, southX: xRev, northX: isNorth ? W : xRev }, c * 113 + wIdx, state.tex);
+                  totalUnits++; soldierUnits++; wIdx++;
                   if (!isNorth) headJointW(sz1 - J, sz1, sy0, sy1, 0, mCol);
                 }
                 cornerUnits++;
               }
               continue;
             }
-            const proud = (c >= courses - 2) ? (c - (courses - 3)) * 0.48 : 0.0;
+            const proud = (c >= courses - 2) ? (c - (courses - 3)) * 0.48 : (isStackCourse ? 0.25 : 0.0);
             if (proud > 0.05) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud });
             const inSill = (y0 >= win.y0 - sillH - 0.1 && y1 <= win.y0 + 0.1);
             const inWin = (y1 > win.y0 + 0.1 && y0 < win.y1 - 0.1);
@@ -734,26 +867,26 @@
             }
             const cuts = inSill ? [[win.x0 - 2.0 - J, win.x1 + 2.0 + J]] : (inWin ? [[win.x0, win.x1]] : []);
             const spans = subtractSpans(southW, cuts);
-            const res = layBondedCourse(c, y0, y1, L, W, J, proud, isTop, zRev, xRev, mCol, southW, westW, spans, [win], inWin, sz.bondDiv, null);
+            const res = layBondedCourse(c, y0, y1, L, W, J, proud, isTop, zRev, xRev, mCol, southW, westW, spans, [win], inWin, isStackCourse ? 1 : sz.bondDiv, null, state.tex);
             totalUnits += res.u; cornerUnits++;
           }
-          document.getElementById('statAreaLabel').textContent = 'Sample Bay Net Area';
+          document.getElementById('statAreaLabel').textContent = 'Corner Bay Net Area';
           document.getElementById('statAreaVal').textContent = '56.4 SF';
-          document.getElementById('statSpecials').textContent = cornerUnits + ' Corners · 1 Lug Sill';
-          document.getElementById('hudSceneNote').textContent = 'Corner Sample Bay · 1-finger orbit · 2-finger pinch zoom';
+          document.getElementById('statSpecials').textContent = cornerUnits + ' Corners · ' + soldierUnits + ' Soldiers';
+          document.getElementById('hudSceneNote').textContent = 'Corner & Sill Bay (' + TEX_FULL_LABELS[state.tex] + ') · Drag to orbit · Zoom for detail';
 
         } else if (state.scene === 'cmu') {
-          // SCENE 2: Commercial 8-8-16 Architectural CMU Shell Building (14'-8" South x 5'-4" West x 16'-0" Tall)
-          // Features Mutual RainBloc® Charcoal Split-Face Wainscot (courses 0..5) + Square Transition Sill + Ground-Face Belt + Overhead Bay & Storefront Window!
+          // SCENE 2: Commercial 8-8-16 RainBloc® Architectural CMU Shell Building
+          // Features: Charcoal Split-Face #8687 Wainscot (courses 0..4) + Optional 4-8-16 Ground-Face Castle White #3487 Veneer Panel over/around Overhead Bay (TMM K37/K40/W4) + CMU Bullnose Jambs (K6/K7/K8)!
           const southW = 176.0, westW = 64.0, courses = 23;
           southMaxX = southW;
           for (let px = -2; px < southW + 2; px += 12) {
             const px1 = Math.min(southW + 2, px + 12);
-            addSouthBrick(px, px1, -3.5, 0, -W, 1.5, [94, 96, 100], { topZ: -0.1, botZ: 1.5, westZ: px < -1.5 ? -W : 1.5, eastZ: px1 > southW + 1.5 ? -W : 1.5 });
+            addSouthBrick(px, px1, -3.5, 0, -W, 1.5, [94, 96, 100], { topZ: -0.1, botZ: 1.5, westZ: px < -1.5 ? -W : 1.5, eastZ: px1 > southW + 1.5 ? -W : 1.5 }, 0, 'precast');
           }
           for (let pz = -W; pz > -westW - 2; pz -= 12) {
             const pz1 = Math.max(-westW - 2, pz - 12);
-            addWestBrick(-1.5, W, -3.5, 0, pz1, pz, [94, 96, 100], { topX: 0.1, botX: -1.5, southX: -1.5, northX: pz1 < -westW - 1.5 ? W : -1.5 });
+            addWestBrick(-1.5, W, -3.5, 0, pz1, pz, [94, 96, 100], { topX: 0.1, botX: -1.5, southX: -1.5, northX: pz1 < -westW - 1.5 ? W : -1.5 }, 0, 'precast');
           }
 
           const door = { x0: 96.0, x1: 160.0, y0: 0.0, y1: 112.0, isDoor: true };
@@ -761,12 +894,17 @@
           addWindowAssembly(door, J, 0, true);
           addWindowAssembly(win, J, 8.0, false);
 
+          // Veneer Panel bounding box over & around overhead door (x: 88..168, courses 5..19) — matches TMM K37/K38/K40!
+          const panelBox = { x0: 88.0, x1: 168.0, c0: 5, c1: 19 };
+          bullnoseJambCount = 28; // 14 courses x 2 CMU bullnose jambs on overhead bay
+
           for (let c = 0; c < courses; c++) {
             const y0 = c * 8.0, y1 = y0 + 7.625;
             const isWainscot = (c < 5);
-            const isAccentBand = (c === 14 || c === 20);
-            const proud = isWainscot ? 0.65 : (isAccentBand ? 0.45 : 0.0);
-            if (c === 5 || isAccentBand) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud: 0.55 });
+            const isStackCourse = state.stackBand && (c === 15 || c === 16);
+            const isAccentBand = (c === 20);
+            const proud = isWainscot ? 0.65 : (isAccentBand ? 0.45 : (isStackCourse ? 0.25 : 0.0));
+            if (c === 5 || isAccentBand || isStackCourse) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud: 0.55 });
 
             const bCuts = [], uCuts = [];
             let anyOpen = false;
@@ -784,48 +922,71 @@
               for (let mz = 0; mz > -westW + 0.1; mz -= 8) bedJointW(Math.max(-westW, mz - 8), mz, y0 - J, y0, -proud, mCol);
             }
 
-            const overrideColor = isWainscot
-              ? (cc, ii) => { const d = (hash2(cc * 31, ii * 17) - 0.5) * 16; splitCmuUnits++; return [68 + d, 70 + d, 75 + d]; }
-              : (isAccentBand ? (cc, ii) => { const d = (hash2(cc * 29, ii * 19) - 0.5) * 12; splitCmuUnits++; return [114 + d, 112 + d, 108 + d]; } : null);
+            const cmuTex = ['split', 'ground', 'scored', 'smooth'].includes(state.tex) ? state.tex : 'ground';
+            const rowMat = isWainscot ? 'split' : cmuTex;
+
+            const overrideColor = (cc, ii, xMid) => {
+              if (isWainscot) {
+                const d = (hash2(cc * 31, ii * 17) - 0.5) * 14;
+                splitCmuUnits++;
+                return { rgb: [72 + d, 75 + d, 63 + d], mat: 'split' }; // Real sampled Charcoal Split-Face #8687
+              }
+              if (state.accentPanel && xMid !== null && cc >= panelBox.c0 && cc <= panelBox.c1 && xMid >= panelBox.x0 && xMid <= panelBox.x1) {
+                const d = (hash2(cc * 43, ii * 29) - 0.5) * 12;
+                panelUnitsCount++;
+                // Contrasting Ground-Face Veneer Panel (Onyx #8708 if light field, Castle White #3487 if dark field)
+                const bl0 = BLENDS[state.blend].colors[0];
+                const isLightField = (bl0[0] + bl0[1] + bl0[2]) > 420;
+                const pBase = isLightField ? [88, 94, 86] : [192, 174, 149];
+                return { rgb: [pBase[0] + d, pBase[1] + d, pBase[2] + d], mat: 'ground' };
+              }
+              if (isAccentBand) {
+                const d = (hash2(cc * 29, ii * 19) - 0.5) * 10;
+                splitCmuUnits++;
+                return { rgb: [90 + d, 95 + d, 87 + d], mat: 'ground' };
+              }
+              return { rgb: pickBrick(cc, ii), mat: rowMat };
+            };
 
             const spans = subtractSpans(southW, uCuts);
-            const res = layBondedCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, [win, door], anyOpen, 2, overrideColor);
+            const res = layBondedCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, [win, door], anyOpen, isStackCourse ? 1 : 2, overrideColor, rowMat);
             totalUnits += res.u; cornerUnits++;
           }
 
-          // Precast Sloped Parapet Cap (Mutual 10-4-16 Cap)
-          const capY0 = courses * 8.0, capY1 = capY0 + 4.5, capRGB = [210, 205, 194];
+          // Mutual 10-4-16 Sloped Parapet Cap
+          const capY0 = courses * 8.0, capY1 = capY0 + 4.5, capRGB = [208, 202, 190];
           for (let cx = -1.8; cx < southW + 0.5; cx += 12) {
             const cx1 = Math.min(southW + 0.5, cx + 12);
-            addSouthBrick(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 });
+            addSouthBrick(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 }, 0, 'precast');
           }
           for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
             const cz1 = Math.max(-westW - 0.5, cz - 12);
-            addWestBrick(-1.8, W, capY0, capY1, cz1, cz, capRGB, { topX: W, botX: -0.2, southX: -1.8, northX: cz1 <= -westW - 0.4 ? W : -1.8 });
+            addWestBrick(-1.8, W, capY0, capY1, cz1, cz, capRGB, { topX: W, botX: -0.2, southX: -1.8, northX: cz1 <= -westW - 0.4 ? W : -1.8 }, 0, 'precast');
           }
           shadowCasters.push({ x0: 0, x1: southW, yBottom: capY0, proud: 1.4 });
 
-          document.getElementById('statAreaLabel').textContent = 'CMU Shell Net Area';
+          document.getElementById('statAreaLabel').textContent = 'RainBloc® Shell Area';
           document.getElementById('statAreaVal').textContent = '268.0 SF';
-          document.getElementById('statSpecials').textContent = splitCmuUnits + ' Split/Ground · ' + cornerUnits + ' Corners';
-          document.getElementById('hudSceneNote').textContent = '8×16 RainBloc® CMU Shell · Split-Face Base + Smooth Upper';
+          document.getElementById('statSpecials').textContent = (state.accentPanel ? (panelUnitsCount + ' GF Panel · ') : (splitCmuUnits + ' Split · ')) + bullnoseJambCount + ' Bullnose';
+          document.getElementById('hudSceneNote').textContent = '8-8-16 RainBloc® CMU Shell · Charcoal #8687 Base' + (state.accentPanel ? ' + Ground-Face Veneer Panel' : '');
 
         } else {
-          // SCENE 1: 2-Story School / Medical Office Wing (Mutual Split-Face Charcoal RainBloc® CMU Base + Square Transition Sill + 2-Story Brick Upper!)
+          // SCENE 1: 2-Story School / Medical Office Wing
+          // Mutual RainBloc® Charcoal Split-Face #8687 Base (4 courses) + 12-4-16 Transition Sill + 2-Story Active Mutual Clay Brick + Optional Stack Bond Band (K43)!
           const southW = 144.0, westW = 48.0;
           southMaxX = southW;
           const cmuTopY = 32.0, wtTopY = 36.0;
 
           for (let px = -2; px < southW + 2; px += 12) {
             const px1 = Math.min(southW + 2, px + 12);
-            addSouthBrick(px, px1, -3.5, 0, -W, 1.8, [96, 98, 102], { topZ: -0.1, botZ: 1.8, westZ: px < -1.5 ? -W : 1.8, eastZ: px1 > southW + 1.5 ? -W : 1.8 });
+            addSouthBrick(px, px1, -3.5, 0, -W, 1.8, [96, 98, 102], { topZ: -0.1, botZ: 1.8, westZ: px < -1.5 ? -W : 1.8, eastZ: px1 > southW + 1.5 ? -W : 1.8 }, 0, 'precast');
           }
           for (let pz = -W; pz > -westW - 2; pz -= 12) {
             const pz1 = Math.max(-westW - 2, pz - 12);
-            addWestBrick(-1.8, W, -3.5, 0, pz1, pz, [96, 98, 102], { topX: 0.1, botX: -1.8, southX: -1.8, northX: pz1 < -westW - 1.5 ? W : -1.8 });
+            addWestBrick(-1.8, W, -3.5, 0, pz1, pz, [96, 98, 102], { topX: 0.1, botX: -1.8, southX: -1.8, northX: pz1 < -westW - 1.5 ? W : -1.8 }, 0, 'precast');
           }
 
-          // 4 courses of Mutual Materials 8-8-16 Charcoal Split-Face RainBloc® CMU Wainscot
+          // 4 courses of Mutual Materials 8-8-16 Charcoal Split-Face (#8687) RainBloc® CMU Wainscot
           const cmuL = 15.625, cmuH = 7.625, cmuProud = 0.75;
           for (let sc = 0; sc < 4; sc++) {
             const y0 = sc * 8.0, y1 = y0 + cmuH;
@@ -836,8 +997,8 @@
             const even = (sc % 2 === 0);
             let sx = even ? -cmuProud : 8.0;
             if (!even) {
-              const st = 74 + (hash2(sc, 99) - 0.5) * 14;
-              addSouthBrick(-cmuProud, 8.0 - J, y0, y1, -W, cmuProud, [st, st + 1, st + 4], { topZ: zRev, botZ: zRev, westZ: -W, eastZ: zRev });
+              const d = (hash2(sc, 99) - 0.5) * 14;
+              addSouthBrick(-cmuProud, 8.0 - J, y0, y1, -W, cmuProud, [72 + d, 75 + d, 63 + d], { topZ: zRev, botZ: zRev, westZ: -W, eastZ: zRev }, sc * 51 + 9, 'split');
               headJointS(8.0 - J, 8.0, y0, y1, cmuProud, mCol);
               splitCmuUnits++;
             }
@@ -846,10 +1007,10 @@
               let sx1 = Math.min(southW, sx + cmuL);
               if (southW - sx1 < 3.0) sx1 = southW;
               const isRight = sx1 >= southW - 0.1;
-              const st = 74 + (hash2(sc * 11, si * 17) - 0.5) * 16;
-              addSouthBrick(sx, sx1, y0, y1, -W, cmuProud, [st, st + 1, st + 5], {
+              const d = (hash2(sc * 11, si * 17) - 0.5) * 15;
+              addSouthBrick(sx, sx1, y0, y1, -W, cmuProud, [72 + d, 75 + d, 63 + d], {
                 topZ: zRev, botZ: sc === 0 ? cmuProud : zRev, westZ: (even && si === 0) ? -W : zRev, eastZ: isRight ? -W : zRev
-              });
+              }, sc * 71 + si, 'split');
               splitCmuUnits++; si++;
               if (!isRight) headJointS(sx1, sx1 + J, y0, y1, cmuProud, mCol);
               sx = sx1 + J;
@@ -860,29 +1021,29 @@
               let sz1 = Math.max(-westW, szz - cmuL);
               if (sz1 - (-westW) < 3.0) sz1 = -westW;
               const isNorth = sz1 <= -westW + 0.1;
-              const st = 74 + (hash2(sc * 13, wi * 23) - 0.5) * 16;
-              addWestBrick(-cmuProud, W, y0, y1, sz1, szz, [st, st + 1, st + 5], {
+              const d = (hash2(sc * 13, wi * 23) - 0.5) * 15;
+              addWestBrick(-cmuProud, W, y0, y1, sz1, szz, [72 + d, 75 + d, 63 + d], {
                 topX: xRev, botX: sc === 0 ? -cmuProud : xRev, southX: xRev, northX: isNorth ? W : xRev
-              });
+              }, sc * 83 + wi, 'split');
               splitCmuUnits++; wi++;
               if (!isNorth) headJointW(sz1 - J, sz1, y0, y1, -cmuProud, mCol);
               szz = sz1 - J;
             }
           }
 
-          // Mutual Square Transition Watertable Sill (12x4x16)
-          const wtRGB = [214, 208, 196];
+          // Mutual 12-4-16 Square Transition Watertable Sill
+          const wtRGB = [208, 201, 188];
           for (let wx = -1.75; wx < southW - 0.1; wx += 8) {
             const wx1 = Math.min(southW, wx + 8);
             addSouthBrick(wx, wx1, cmuTopY, wtTopY - J, -W, 1.75, wtRGB, {
               topZ: -0.05, botZ: 0.75, westZ: wx <= -1.7 ? -W : 1.75, eastZ: wx1 >= southW - 0.1 ? -W : 1.75
-            });
+            }, 0, 'precast');
           }
           for (let wz = -W; wz > -westW + 0.1; wz -= 8) {
             const wz1 = Math.max(-westW, wz - 8);
             addWestBrick(-1.75, W, cmuTopY, wtTopY - J, wz1, wz, wtRGB, {
               topX: 0.05, botX: -0.75, southX: -1.75, northX: wz1 <= -westW + 0.1 ? W : -1.75
-            });
+            }, 0, 'precast');
           }
           shadowCasters.push({ x0: 0, x1: southW, yBottom: cmuTopY, proud: 1.0 });
 
@@ -894,6 +1055,7 @@
           const win2Y1 = win2Y0 + Math.round(48.0 / pitchY) * pitchY;
           const topBrickY = win2Y1 + Math.round(20.0 / pitchY) * pitchY;
 
+          // Windows placed 24" from corner (clean half-bond & stack-bond corner geometry!)
           const wins = [
             { x0: 24.0, x1: 60.0, y0: win1Y0, y1: win1Y1 },
             { x0: 84.0, x1: 120.0, y0: win1Y0, y1: win1Y1 },
@@ -902,6 +1064,7 @@
           ];
           wins.forEach((w) => addWindowAssembly(w, J, sillH, false));
 
+          // Spandrel Veneer Accent Panel between 1st & 2nd floor windows (x: 24..120, courses between sol1 & win2 sill)
           const brickCourses = Math.round((topBrickY - wtTopY) / pitchY);
           const soldierSpan = Math.max(2, Math.round(8.0 / pitchY));
           const sol1C = Math.round((win1Y1 - wtTopY) / pitchY);
@@ -927,8 +1090,8 @@
                   const overW = (sx1 > 24 && sx < 60) || (sx1 > 84 && sx < 120);
                   addSouthBrick(sx, sx1, sy0, sy1, -W, sProud, pickBrick(c + 90, sIdx), {
                     topZ: zRev, botZ: overW ? -3.1 : zRev, westZ: sIdx === 0 ? -W : zRev, eastZ: isRight ? -W : zRev
-                  });
-                  totalUnits++; sIdx++;
+                  }, c * 97 + sIdx, state.tex);
+                  totalUnits++; soldierUnits++; sIdx++;
                   if (!isRight) headJointS(sx1, sx1 + J, sy0, sy1, 0, mCol);
                 }
                 headJointW(-(W + J), -W, sy0, sy1, 0, mCol);
@@ -936,8 +1099,8 @@
                 for (let szz = -(W + J); szz > -westW + 0.4; szz -= 2.25 + J) {
                   const sz1 = Math.max(-westW, szz - 2.25);
                   const isNorth = sz1 <= -westW + 0.1;
-                  addWestBrick(-sProud, W, sy0, sy1, sz1, szz, pickBrick(c + 120, wIdx), { topX: xRev, botX: xRev, southX: xRev, northX: isNorth ? W : xRev });
-                  totalUnits++; wIdx++;
+                  addWestBrick(-sProud, W, sy0, sy1, sz1, szz, pickBrick(c + 120, wIdx), { topX: xRev, botX: xRev, southX: xRev, northX: isNorth ? W : xRev }, c * 113 + wIdx, state.tex);
+                  totalUnits++; soldierUnits++; wIdx++;
                   if (!isNorth) headJointW(sz1 - J, sz1, sy0, sy1, 0, mCol);
                 }
                 cornerUnits++;
@@ -945,8 +1108,10 @@
               continue;
             }
 
+            // Stack Bond Course Band in Paint (TMM K43): runs continuously round building corners!
+            const isStackCourse = state.stackBand && (c >= bandC - 1 && c <= bandC + 1);
             let proud = 0.0;
-            if (c === bandC || c === bandC + 1) proud = 0.75;
+            if (c === bandC || c === bandC + 1) proud = 0.70;
             else if (c >= brickCourses - 2) proud = (c - (brickCourses - 3)) * 0.60;
             if (proud > 0.05) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud });
 
@@ -966,38 +1131,55 @@
             });
             for (let mz = 0; mz > -westW + 0.1; mz -= 6) bedJointW(Math.max(-westW, mz - 6), mz, y0 - J, y0, 0, mCol);
 
+            // Optional contrasting Mica Coal / Baker White Veneer Spandrel Panel between floors (TMM K37/K40)
+            const spandrelOverride = state.accentPanel ? (cc, ii, xMid) => {
+              if (xMid !== null && cc >= bandC - 2 && cc <= bandC + 2 && ((xMid >= 24 && xMid <= 60) || (xMid >= 84 && xMid <= 120))) {
+                const d = (hash2(cc * 47, ii * 31) - 0.5) * 10;
+                panelUnitsCount++;
+                const c2 = BLENDS[state.blend].colors[2];
+                return { rgb: [Math.max(18, c2[0] + d), Math.max(18, c2[1] + d), Math.max(18, c2[2] + d)], mat: state.tex };
+              }
+              return { rgb: pickBrick(cc, ii), mat: state.tex };
+            } : null;
+
             const spans = subtractSpans(southW, uCuts);
-            const res = layBondedCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, wins, anyWin, sz.bondDiv, null);
+            const res = layBondedCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, wins, anyWin, isStackCourse ? 1 : sz.bondDiv, spandrelOverride, state.tex);
             totalUnits += res.u; cornerUnits++;
           }
 
           const capY0 = topBrickY, capY1 = topBrickY + 5.0;
           for (let cx = -2.2; cx < southW + 0.5; cx += 12) {
             const cx1 = Math.min(southW + 0.5, cx + 12);
-            addSouthBrick(cx, cx1, capY0, capY1, -W, 2.2, wtRGB, { topZ: -W, botZ: 0.9, westZ: cx <= -2.1 ? -W : 2.2, eastZ: cx1 >= southW + 0.4 ? -W : 2.2 });
+            addSouthBrick(cx, cx1, capY0, capY1, -W, 2.2, wtRGB, { topZ: -W, botZ: 0.9, westZ: cx <= -2.1 ? -W : 2.2, eastZ: cx1 >= southW + 0.4 ? -W : 2.2 }, 0, 'precast');
           }
           for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
             const cz1 = Math.max(-westW - 0.5, cz - 12);
-            addWestBrick(-2.2, W, capY0, capY1, cz1, cz, wtRGB, { topX: W, botX: -0.9, southX: -2.2, northX: cz1 <= -westW - 0.4 ? W : -2.2 });
+            addWestBrick(-2.2, W, capY0, capY1, cz1, cz, wtRGB, { topX: W, botX: -0.9, southX: -2.2, northX: cz1 <= -westW + 0.4 ? W : -2.2 }, 0, 'precast');
           }
           shadowCasters.push({ x0: 0, x1: southW, yBottom: capY0, proud: 1.4 });
 
           document.getElementById('statAreaLabel').textContent = '2-Story Wing Net Area';
           document.getElementById('statAreaVal').textContent = '246.0 SF';
-          document.getElementById('statSpecials').textContent = splitCmuUnits + ' Split CMU · ' + cornerUnits + ' Corners';
-          document.getElementById('hudSceneNote').textContent = '2-Story School/Medical Veneer + RainBloc® Split-Face CMU Base';
+          document.getElementById('statSpecials').textContent = splitCmuUnits + ' Split #8687 · ' + cornerUnits + ' Crn';
+          document.getElementById('hudSceneNote').textContent = '2-Story Veneer + Charcoal Split-Face (#8687) Base' + (state.stackBand ? ' + Stack Band' : '');
         }
 
         const bl = BLENDS[state.blend];
+        const pallets = (totalUnits / sz.perPallet).toFixed(1);
+        const totalLbs = Math.round(totalUnits * sz.unitLbs + (state.scene === 'school' ? splitCmuUnits * 36.0 : 0));
+
         document.getElementById('hudBlend').textContent = bl.label;
-        document.getElementById('skuTypeTag').textContent = useCmu ? 'ASTM C90 RainBloc® CMU' : bl.tag;
+        document.getElementById('hudTex').textContent = TEX_FULL_LABELS[state.tex] || state.tex;
+        document.getElementById('skuTypeTag').textContent = useCmu ? 'ASTM C90 RainBloc®' : bl.tag;
         document.getElementById('hudJoint').textContent = JOINT_LABELS[state.joint];
-        document.getElementById('statUnitDim').textContent = sz.label;
-        document.getElementById('statUnits').textContent = totalUnits.toLocaleString() + ' EA';
+        document.getElementById('statUnitDim').textContent = sz.label + ' · ' + (TEX_FULL_LABELS[state.tex] || state.tex);
+        document.getElementById('statUnits').textContent = totalUnits.toLocaleString() + ' EA · ' + pallets + ' Plt';
         document.getElementById('statSplit').textContent = bl.shortNames
           .map((nm, idx) => skuCounts[idx] > 0 ? (skuCounts[idx] + ' ' + nm.split(' ')[0]) : null)
           .filter(Boolean).join(' · ');
-        const bags = ((totalUnits + splitCmuUnits * 1.8) * (useCmu ? 0.036 : (state.size === 'modular' ? 0.013 : 0.016)) * (state.joint.includes('raked') ? 1.09 : 1.0)).toFixed(1);
+        document.getElementById('statWeight').textContent = totalLbs.toLocaleString() + ' lbs · Branch Quote Ready';
+
+        const bags = ((totalUnits + (state.scene === 'school' ? splitCmuUnits * 1.8 : 0)) * (useCmu ? 0.036 : (state.size === 'modular' ? 0.013 : 0.016)) * (state.joint.includes('raked') ? 1.09 : 1.0)).toFixed(1);
         document.getElementById('statMortar').textContent = bags + ' Bags (' + MORTARS[state.mortar].short + ')';
         const sText = {
           raked: '3/8" recess (+38% crisp shadow relief)',
@@ -1010,36 +1192,32 @@
         document.getElementById('statShadow').textContent = sText[state.joint];
       }
 
-      function layBondedCourse(c, y0, y1, L, W, J, proud, isTop, zRev, xRev, mCol, southW, westW, spans, wins, anyWin, bondDiv, colorFn) {
+      function layBondedCourse(c, y0, y1, L, W, J, proud, isTop, zRev, xRev, mCol, southW, westW, spans, wins, anyWin, bondDiv, colorFn, defaultMat) {
         let u = 0;
-        const even = (c % 2 === 0);
-        const shift = (bondDiv === 3) ? ((c % 3) * ((L + J) / 3.0)) : (even ? 0 : (W + J));
-        const getCol = colorFn || pickBrick;
+        const isStack = (bondDiv === 1);
+        const even = isStack ? true : (c % 2 === 0);
+        const evalUnit = (cc, ii, xMid) => {
+          if (colorFn) return colorFn(cc, ii, xMid);
+          return { rgb: pickBrick(cc, ii), mat: defaultMat };
+        };
         const isLeftJamb = (x1) => anyWin && wins.some((w) => Math.abs(x1 - w.x0) < 0.14);
         const isRightJamb = (x0) => anyWin && wins.some((w) => Math.abs(x0 - w.x1) < 0.14);
 
-        if (even || bondDiv === 3) {
+        if (even) {
           spans.forEach(([sp0, sp1], sIdx) => {
             let x = (sIdx === 0 && sp0 <= 0.01) ? -proud : sp0;
-            if (sIdx === 0 && sp0 <= 0.01 && bondDiv === 3 && c % 3 !== 0 && shift < sp1 - 1.5) {
-              addSouthBrick(-proud, shift - J, y0, y1, -W, proud, getCol(c, 0), {
-                topZ: isTop ? -W : zRev, botZ: zRev, westZ: -W, eastZ: zRev
-              });
-              headJointS(shift - J, shift, y0, y1, proud, mCol);
-              u++;
-              x = shift;
-            }
             let bi = 1;
             while (x < sp1 - 0.2) {
-              let x1 = (sIdx === 0 && bi === 1 && sp0 <= 0.01 && bondDiv === 2) ? Math.min(sp1, L) : Math.min(sp1, x + L);
+              let x1 = (sIdx === 0 && bi === 1 && sp0 <= 0.01) ? Math.min(sp1, L) : Math.min(sp1, x + L);
               if (sp1 - x1 < 1.8) x1 = sp1;
               const outerCorner = (sIdx === 0 && x <= 0.01);
               const rightEnd = Math.abs(x1 - southW) < 0.1;
-              addSouthBrick(x, x1, y0, y1, -W, proud, getCol(c, bi + sIdx * 23), {
+              const picked = evalUnit(c, bi + sIdx * 23, 0.5 * (x + x1));
+              addSouthBrick(x, x1, y0, y1, -W, proud, picked.rgb, {
                 topZ: isTop ? -W : zRev, botZ: zRev,
                 westZ: (outerCorner || isRightJamb(x)) ? -3.1 : zRev,
                 eastZ: (rightEnd || isLeftJamb(x1)) ? -3.1 : zRev
-              });
+              }, c * 131 + bi + sIdx * 17, picked.mat);
               u++;
               if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, proud, mCol);
               x = x1 + J; bi++;
@@ -1051,9 +1229,10 @@
             let z1 = Math.max(-westW, z - L);
             if (z1 - (-westW) < 1.8) z1 = -westW;
             const northEnd = z1 <= -westW + 0.1;
-            addWestBrick(-proud, W, y0, y1, z1, z, getCol(c + 41, wi + 70), {
+            const picked = evalUnit(c + 41, wi + 70, null);
+            addWestBrick(-proud, W, y0, y1, z1, z, picked.rgb, {
               topX: isTop ? W : xRev, botX: xRev, southX: xRev, northX: northEnd ? W : xRev
-            });
+            }, c * 149 + wi + 50, picked.mat);
             u++;
             if (!northEnd) headJointW(z1 - J, z1, y0, y1, -proud, mCol);
             z = z1 - J; wi++;
@@ -1064,9 +1243,10 @@
             let z1 = (wi === 0) ? -L : Math.max(-westW, z - L);
             if (z1 - (-westW) < 1.8) z1 = -westW;
             const northEnd = z1 <= -westW + 0.1;
-            addWestBrick(-proud, W, y0, y1, z1, z, getCol(c + 41, wi + 70), {
+            const picked = evalUnit(c + 41, wi + 70, null);
+            addWestBrick(-proud, W, y0, y1, z1, z, picked.rgb, {
               topX: isTop ? W : xRev, botX: xRev, southX: wi === 0 ? W : xRev, northX: northEnd ? W : xRev
-            });
+            }, c * 149 + wi + 50, picked.mat);
             u++;
             if (!northEnd) headJointW(z1 - J, z1, y0, y1, -proud, mCol);
             z = z1 - J; wi++;
@@ -1079,11 +1259,12 @@
               let x1 = Math.min(sp1, x + L);
               if (sp1 - x1 < 1.8) x1 = sp1;
               const rightEnd = Math.abs(x1 - southW) < 0.1;
-              addSouthBrick(x, x1, y0, y1, -W, proud, getCol(c, bi + sIdx * 23), {
+              const picked = evalUnit(c, bi + sIdx * 23, 0.5 * (x + x1));
+              addSouthBrick(x, x1, y0, y1, -W, proud, picked.rgb, {
                 topZ: isTop ? -W : zRev, botZ: zRev,
                 westZ: isRightJamb(x) ? -3.1 : zRev,
                 eastZ: (rightEnd || isLeftJamb(x1)) ? -3.1 : zRev
-              });
+              }, c * 131 + bi + sIdx * 17, picked.mat);
               u++;
               if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, proud, mCol);
               x = x1 + J; bi++;
@@ -1173,6 +1354,130 @@
         return 'rgb(' + r + ',' + g + ',' + b + ')';
       }
 
+      function bilerpPt(s, u, v) {
+        const ax = s[0][0] + (s[1][0] - s[0][0]) * u;
+        const ay = s[0][1] + (s[1][1] - s[0][1]) * u;
+        const bx = s[3][0] + (s[2][0] - s[3][0]) * u;
+        const by = s[3][1] + (s[2][1] - s[3][1]) * u;
+        return [ax + (bx - ax) * v, ay + (by - ay) * v];
+      }
+
+      // Multi-material surface detail shader (Coated slurry, Mission wirecut, Tumbled vintage, Split-Face quartz & fracture, Ground-Face terrazzo, 1-Score faux joint)
+      function paintSurfaceDetail(item) {
+        const s = item.spts;
+        const pw = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]);
+        const ph = Math.hypot(s[3][0] - s[0][0], s[3][1] - s[0][1]);
+        const mat = item.mat;
+        if (!mat || mat === 'precast' || mat === 'smooth') return;
+        const sd = item.seed || 1;
+
+        if (mat === 'scored' || (mat === 'split' && pw >= 16)) {
+          // Split-Face rock fracture relief + bright crushed quartz aggregate flecks (like Mutual Charcoal SF #8687)
+          if (pw >= 16) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+            ctx.lineWidth = 1.0;
+            ctx.beginPath();
+            for (let k = 0; k < 2; k++) {
+              const u0 = 0.12 + hash2(sd, k * 11) * 0.25;
+              const u1 = 0.62 + hash2(sd, k * 17) * 0.26;
+              const v0 = 0.20 + hash2(sd, k * 23) * 0.60;
+              const v1 = Math.max(0.12, Math.min(0.88, v0 + (hash2(sd, k * 29) - 0.5) * 0.30));
+              const a = bilerpPt(s, u0, v0), b = bilerpPt(s, u1, v1);
+              ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+            }
+            ctx.stroke();
+
+            const nDots = pw > 60 ? 18 : 7;
+            const rSz = pw > 80 ? 2.1 : 1.3;
+            ctx.fillStyle = 'rgba(232,229,218,0.46)';
+            for (let d = 0; d < nDots; d++) {
+              const u = 0.08 + hash2(sd + d * 7, 13) * 0.84;
+              const v = 0.12 + hash2(sd + d * 11, 19) * 0.76;
+              if (mat === 'scored' && u > 0.46 && u < 0.54) continue;
+              const pt = bilerpPt(s, u, v);
+              ctx.fillRect(pt[0], pt[1], rSz, rSz);
+            }
+          }
+          if (mat === 'scored' && pw >= 12) {
+            // 1-Score center vertical recessed kerf (matches mortar joint shadow per Ryan's scored-block rule)
+            const a0 = bilerpPt(s, 0.485, 0.02), a1 = bilerpPt(s, 0.515, 0.02);
+            const b1 = bilerpPt(s, 0.515, 0.98), b0 = bilerpPt(s, 0.485, 0.98);
+            ctx.fillStyle = 'rgba(18,20,24,0.68)';
+            ctx.beginPath();
+            ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(b0[0], b0[1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+          return;
+        }
+
+        if (mat === 'ground' && pw >= 15) {
+          // Ground-Face honed terrazzo aggregate (dark basalt + grey granite + warm quartz chips like Castle White GF #3487)
+          const nChips = pw > 60 ? 22 : 8;
+          const rSz = pw > 80 ? 2.2 : 1.35;
+          for (let d = 0; d < nChips; d++) {
+            const u = 0.07 + hash2(sd + d * 5, 31) * 0.86;
+            const v = 0.10 + hash2(sd + d * 9, 37) * 0.80;
+            const pt = bilerpPt(s, u, v);
+            ctx.fillStyle = (d % 3 === 0) ? 'rgba(34,38,40,0.42)' : ((d % 3 === 1) ? 'rgba(242,236,222,0.44)' : 'rgba(110,115,108,0.34)');
+            ctx.fillRect(pt[0], pt[1], rSz, rSz);
+          }
+          return;
+        }
+
+        if ((mat === 'coated' || mat === 'tumbled') && pw >= 15) {
+          // Mutual Coated slurry wash patches & kiln-strap flash (matches Old University & Chateau Gray photos!)
+          const hasSlurry = hash2(sd, 41) > 0.34;
+          if (hasSlurry) {
+            const u0 = 0.06 + hash2(sd, 43) * 0.45;
+            const uw = 0.18 + hash2(sd, 47) * 0.32;
+            const v0 = 0.08 + hash2(sd, 53) * 0.25;
+            const vw = 0.40 + hash2(sd, 59) * 0.48;
+            const pA = bilerpPt(s, u0, v0), pB = bilerpPt(s, Math.min(0.95, u0 + uw), v0 + 0.05);
+            const pC = bilerpPt(s, Math.min(0.94, u0 + uw * 0.85), Math.min(0.94, v0 + vw));
+            const pD = bilerpPt(s, u0 + 0.03, Math.min(0.92, v0 + vw * 0.9));
+            ctx.fillStyle = mat === 'tumbled' ? 'rgba(230,221,206,0.22)' : 'rgba(238,231,218,0.20)';
+            ctx.beginPath();
+            ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.lineTo(pC[0], pC[1]); ctx.lineTo(pD[0], pD[1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+          if (pw >= 40 && hash2(sd, 61) > 0.52) {
+            // Subtle vertical kiln setting-strap flash band (visible on Old University stretchers)
+            const su = 0.28 + hash2(sd, 67) * 0.42;
+            const q0 = bilerpPt(s, su, 0.03), q1 = bilerpPt(s, su + 0.08, 0.03);
+            const q2 = bilerpPt(s, su + 0.08, 0.97), q3 = bilerpPt(s, su, 0.97);
+            ctx.fillStyle = 'rgba(35,24,18,0.14)';
+            ctx.beginPath();
+            ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.lineTo(q3[0], q3[1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+          return;
+        }
+
+        if (mat === 'mission' && pw >= 22 && ph >= 8) {
+          // Mutual Mission vertical wirecut drag comb lines + fine clay grog specs (matches Laurelhurst / Red Varitone)
+          const nLines = pw > 90 ? 11 : 5;
+          ctx.strokeStyle = 'rgba(12,12,15,0.24)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          for (let k = 1; k <= nLines; k++) {
+            const u = (k / (nLines + 1)) + (hash2(sd, k * 13) - 0.5) * 0.04;
+            const a = bilerpPt(s, u, 0.10), b = bilerpPt(s, u, 0.90);
+            ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+          }
+          ctx.stroke();
+          if (pw > 55) {
+            ctx.fillStyle = 'rgba(224,214,195,0.30)';
+            for (let g = 0; g < 5; g++) {
+              const pt = bilerpPt(s, 0.12 + hash2(sd + g, 71) * 0.76, 0.18 + hash2(sd + g, 73) * 0.64);
+              ctx.fillRect(pt[0], pt[1], 1.4, 1.4);
+            }
+          }
+        }
+      }
+
       function render() {
         const rect = canvas.getBoundingClientRect();
         const cw = Math.max(280, rect.width || 360);
@@ -1215,14 +1520,14 @@
         }
 
         const drawList = [];
-        function pushQuad(pts3d, distSq, fill, isBrick, underCut) {
+        function pushQuad(pts3d, distSq, fill, isBrick, underCut, seed, mat) {
           const spts = [];
           for (let k = 0; k < 4; k++) {
             const pr = project(pts3d[k]);
             if (!pr) return;
             spts.push(pr);
           }
-          drawList.push({ spts, distSq, fill, isBrick, underCut });
+          drawList.push({ spts, distSq, fill, isBrick, underCut, seed, mat });
         }
 
         const L = computeSun();
@@ -1244,12 +1549,12 @@
             const drop = L[2] > 0.05 ? Math.max(0, Math.min(jH, pl.d * (L[1] / L[2]))) : jH;
             const ySplit = pl.y1 - drop;
             if (drop > 0.01) {
-              pushQuad([[pl.x0, ySplit, pl.z], [pl.x1, ySplit, pl.z], [pl.x1, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]],
-                distSq, shadeRGB(pl.rgb, 0.16, 0.0, sunWarm), false, false);
+              pushQuad([[pl.x0, ySplit, pl.z], [pl.x1, ySplit, pl.z], [pl.x1, pl.y1, pl.z], [pl.x0, ySplit, pl.z].length ? [pl.x0, pl.y1, pl.z] : [pl.x0, pl.y1, pl.z]],
+                distSq, shadeRGB(pl.rgb, 0.16, 0.0, sunWarm), false, false, 0, null);
             }
             if (ySplit - pl.y0 > 0.01) {
               pushQuad([[pl.x0, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, ySplit, pl.z], [pl.x0, ySplit, pl.z]],
-                distSq, shadeRGB(pl.rgb, 0.36, ndotl * 0.80, sunWarm), false, false);
+                distSq, shadeRGB(pl.rgb, 0.36, ndotl * 0.80, sunWarm), false, false, 0, null);
             }
             continue;
           }
@@ -1261,12 +1566,12 @@
             const litFill = shadeRGB(pl.rgb, 0.36, ndotl * 0.78, sunWarm);
             if (L[0] >= 0) {
               const xSplit = pl.x1 - side;
-              if (side > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, shadeFill, false, false);
-              if (xSplit - pl.x0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, litFill, false, false);
+              if (side > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, shadeFill, false, false, 0, null);
+              if (xSplit - pl.x0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, litFill, false, false, 0, null);
             } else {
               const xSplit = pl.x0 + side;
-              if (side > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeFill, false, false);
-              if (pl.x1 - xSplit > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, litFill, false, false);
+              if (side > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeFill, false, false, 0, null);
+              if (pl.x1 - xSplit > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, litFill, false, false, 0, null);
             }
             continue;
           }
@@ -1293,157 +1598,224 @@
             }
           }
 
-          pushQuad(pl.pts, distSq, shadeRGB(pl.rgb, amb, sunF, sunWarm), pl.kind.startsWith('brick'), pl.kind === 'weatheredS');
+          pushQuad(pl.pts, distSq, shadeRGB(pl.rgb, amb, sunF, sunWarm), pl.kind === 'brickS' || pl.kind === 'brickW', pl.kind === 'weatheredS', pl.seed, (pl.kind === 'brickS' || pl.kind === 'brickW') ? pl.mat : null);
         }
 
         drawList.sort((a, b) => b.distSq - a.distSq);
 
+        ctx.lineJoin = 'round';
         for (let i = 0; i < drawList.length; i++) {
-          const d = drawList[i];
+          const item = drawList[i];
+          const s = item.spts;
           ctx.beginPath();
-          ctx.moveTo(d.spts[0][0], d.spts[0][1]);
-          for (let k = 1; k < d.spts.length; k++) ctx.lineTo(d.spts[k][0], d.spts[k][1]);
+          ctx.moveTo(s[0][0], s[0][1]);
+          ctx.lineTo(s[1][0], s[1][1]);
+          ctx.lineTo(s[2][0], s[2][1]);
+          ctx.lineTo(s[3][0], s[3][1]);
           ctx.closePath();
-          ctx.fillStyle = d.fill;
+          ctx.fillStyle = item.fill;
           ctx.fill();
-          ctx.strokeStyle = d.isBrick ? 'rgba(14,15,18,0.22)' : d.fill;
-          ctx.lineWidth = d.isBrick ? 0.50 : 0.42;
-          ctx.stroke();
 
-          if (d.underCut) {
-            ctx.beginPath();
-            ctx.moveTo(d.spts[3][0], d.spts[3][1]);
-            ctx.lineTo(d.spts[2][0], d.spts[2][1]);
-            ctx.strokeStyle = 'rgba(8,10,15,0.65)';
-            ctx.lineWidth = 1.6;
+          if (item.isBrick) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+            ctx.lineWidth = 0.55;
             ctx.stroke();
-          }
-        }
-
-        if (L[2] > 0.08 && L[1] > 0.02) {
-          for (let sc of shadowCasters) {
-            const drop = Math.min(5.0, sc.proud * (L[1] / L[2]));
-            const dx = -sc.proud * (L[0] / L[2]);
-            const xA = Math.max(0, sc.x0 + dx), xB = Math.min(southMaxX, sc.x1 + dx);
-            const sp = [
-              project([xA, sc.yBottom - drop, 0.04]),
-              project([xB, sc.yBottom - drop, 0.04]),
-              project([sc.x1, sc.yBottom, 0.04]),
-              project([sc.x0, sc.yBottom, 0.04])
-            ];
-            if (sp.every(Boolean)) {
-              ctx.beginPath();
-              ctx.moveTo(sp[0][0], sp[0][1]);
-              for (let k = 1; k < 4; k++) ctx.lineTo(sp[k][0], sp[k][1]);
-              ctx.closePath();
-              ctx.fillStyle = 'rgba(8, 11, 18, 0.42)';
-              ctx.fill();
-            }
+            if (item.mat) paintSurfaceDetail(item);
+          } else if (item.underCut) {
+            ctx.beginPath();
+            ctx.moveTo(s[3][0], s[3][1]);
+            ctx.lineTo(s[2][0], s[2][1]);
+            ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
           }
         }
       }
 
-      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false });
-      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+      // Pointer / Touch Orbit & Zoom
+      let drag = null, pinchDist = 0;
+      const pointers = new Map();
 
-      const ptrs = new Map();
-      let pinch0 = 0, dist0 = state.dist;
+      function stopTour() {
+        if (!state.touring) return;
+        state.touring = false;
+        const tb = document.getElementById('runTourBtn');
+        tb.textContent = '▶ Demo Tour';
+        tb.classList.remove('on');
+        window.__TMM_STUDIO.setTourBanner('', '');
+      }
+
       canvas.addEventListener('pointerdown', (e) => {
-        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-        if (ptrs.size === 2) {
-          const [a, b] = [...ptrs.values()];
-          pinch0 = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-          dist0 = state.dist;
+        stopTour();
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
+        } else if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         }
       });
+
       canvas.addEventListener('pointermove', (e) => {
-        if (!ptrs.has(e.pointerId)) return;
-        const prev = ptrs.get(e.pointerId);
-        const cur = { x: e.clientX, y: e.clientY };
-        ptrs.set(e.pointerId, cur);
-        if (ptrs.size === 1) {
-          state.yaw = Math.max(-1.35, Math.min(0.65, state.yaw - (cur.x - prev.x) * 0.008));
-          state.pitch = Math.max(-0.35, Math.min(0.68, state.pitch + (cur.y - prev.y) * 0.007));
-          render();
-        } else if (ptrs.size === 2) {
-          const [a, b] = [...ptrs.values()];
-          const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-          state.dist = Math.max(24, Math.min(490, dist0 * (pinch0 / d)));
-          render();
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (pinchDist > 8) {
+            state.dist = Math.max(24, Math.min(620, state.dist * (pinchDist / d)));
+            pinchDist = d;
+            render();
+          }
+          return;
         }
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        state.yaw = Math.max(-1.32, Math.min(0.45, drag.yaw - dx * 0.0065));
+        state.pitch = Math.max(-0.22, Math.min(0.56, drag.pitch + dy * 0.0052));
+        render();
       });
-      const endPtr = (e) => ptrs.delete(e.pointerId);
+
+      function endPtr(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinchDist = 0;
+        if (pointers.size === 0) drag = null;
+      }
       canvas.addEventListener('pointerup', endPtr);
       canvas.addEventListener('pointercancel', endPtr);
+
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        state.dist = Math.max(24, Math.min(490, state.dist + e.deltaY * (state.scene === 'panel' ? 0.08 : 0.18)));
+        stopTour();
+        state.dist = Math.max(24, Math.min(620, state.dist * (1 + e.deltaY * 0.0011)));
         render();
       }, { passive: false });
 
-      function setExclusive(sel, active) {
-        document.querySelectorAll(sel).forEach((b) => b.classList.toggle('on', b === active));
+      function setExclusive(selector, activeEl) {
+        document.querySelectorAll(selector).forEach((el) => el.classList.toggle('on', el === activeEl));
+      }
+
+      function syncTexButtonsForMode() {
+        const modes = (state.scene === 'cmu') ? CMU_TEX_MODES : BRICK_TEX_MODES;
+        if (!modes.some((m) => m.key === state.tex)) {
+          state.tex = (state.scene === 'cmu') ? 'ground' : (BLENDS[state.blend].defaultTex || 'coated');
+        }
+        modes.forEach((m, idx) => {
+          const btn = document.getElementById('texBtn' + idx);
+          btn.dataset.tex = m.key;
+          btn.textContent = m.label;
+          btn.classList.toggle('on', state.tex === m.key);
+        });
       }
 
       function syncBlendUI() {
         const bl = BLENDS[state.blend];
-        document.getElementById('blendSelect').value = state.blend;
-        for (let k = 0; k < 3; k++) {
-          const c = bl.colors[k];
-          document.getElementById('sw' + k).style.background = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
-          document.getElementById('nm' + k).textContent = bl.shortNames[k];
-        }
         const p0 = Math.round(state.w0 * 100);
         const p1 = Math.round(state.w1 * 100);
         const p2 = Math.max(0, 100 - p0 - p1);
-        document.getElementById('wSlider0').value = p0;
+        document.getElementById('nm0').textContent = bl.shortNames[0];
+        document.getElementById('nm1').textContent = bl.shortNames[1];
+        document.getElementById('nm2').textContent = bl.shortNames[2];
+        document.getElementById('sw0').style.background = 'rgb(' + bl.colors[0].join(',') + ')';
+        document.getElementById('sw1').style.background = 'rgb(' + bl.colors[1].join(',') + ')';
+        document.getElementById('sw2').style.background = 'rgb(' + bl.colors[2].join(',') + ')';
         document.getElementById('pct0').textContent = p0 + '%';
         document.getElementById('pct12').textContent = p1 + '% / ' + p2 + '%';
+        document.getElementById('wSlider0').value = p0;
+      }
+
+      function syncSizeButtonsForMode() {
+        const modes = (state.scene === 'cmu') ? CMU_SIZE_MODES : BRICK_SIZE_MODES;
+        if (!modes.some((m) => m.key === state.size)) {
+          state.size = (state.scene === 'cmu') ? 'cmu816' : 'norman';
+        }
+        modes.forEach((m, idx) => {
+          const btn = document.getElementById('szBtn' + idx);
+          btn.dataset.size = m.key;
+          btn.innerHTML = m.title + '<br/><span style="font-weight:400; opacity:0.85;">' + m.sub + '</span>';
+          btn.classList.toggle('on', state.size === m.key);
+        });
       }
 
       function syncAllUI() {
+        document.getElementById('blendSelect').value = state.blend;
+        syncBlendUI();
+        syncTexButtonsForMode();
+        syncSizeButtonsForMode();
         document.querySelectorAll('.scenebtn').forEach((b) => b.classList.toggle('on', b.dataset.scene === state.scene));
         document.getElementById('macroCamBtn').classList.toggle('on', state.macro);
         document.querySelectorAll('#jointButtons button').forEach((b) => b.classList.toggle('on', b.dataset.joint === state.joint));
         document.querySelectorAll('#mortarButtons button').forEach((b) => b.classList.toggle('on', b.dataset.mcol === state.mortar));
-        document.querySelectorAll('#sizeButtons button').forEach((b) => b.classList.toggle('on', b.dataset.size === state.size));
-        syncBlendUI();
+        document.getElementById('stackBandBtn').classList.toggle('on', state.stackBand);
+        document.getElementById('accentPanelBtn').classList.toggle('on', state.accentPanel);
         syncSunUI();
       }
 
       document.querySelectorAll('.scenebtn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.scene = btn.dataset.scene;
           state.macro = false;
-          if (state.scene === 'cmu') { state.blend = 'cmu_charcoal'; syncBlendWeightsFromPreset('cmu_charcoal'); }
-          else if (state.blend === 'cmu_charcoal') { state.blend = 'university'; syncBlendWeightsFromPreset('university'); }
-          applyDefaultCamera();
+          if (state.scene === 'cmu' && !BLENDS[state.blend].isCmuPalette) {
+            state.blend = 'cmu_castle';
+            syncBlendWeightsFromPreset('cmu_castle');
+            state.tex = 'ground';
+          } else if (state.scene !== 'cmu' && BLENDS[state.blend].isCmuPalette) {
+            state.blend = 'pnw_contrast';
+            syncBlendWeightsFromPreset('pnw_contrast');
+            state.tex = 'coated';
+          }
           syncAllUI();
+          applyDefaultCamera();
           rebuildScene();
           render();
         });
       });
 
-      const macroCamBtn = document.getElementById('macroCamBtn');
-      macroCamBtn.addEventListener('click', () => {
+      document.getElementById('macroCamBtn').addEventListener('click', () => {
+        stopTour();
         state.macro = !state.macro;
-        macroCamBtn.classList.toggle('on', state.macro);
+        document.getElementById('macroCamBtn').classList.toggle('on', state.macro);
         applyDefaultCamera();
         render();
       });
 
-      const maxViewBtn = document.getElementById('maxViewBtn');
-      maxViewBtn.addEventListener('click', () => {
-        const on = document.body.classList.toggle('max-view');
-        maxViewBtn.classList.toggle('on', on);
-        maxViewBtn.textContent = on ? '✕ Exit' : '⛶ Full';
-        setTimeout(render, 20);
-        setTimeout(render, 180);
+      document.getElementById('maxViewBtn').addEventListener('click', () => {
+        document.body.classList.toggle('max-view');
+        document.getElementById('maxViewBtn').classList.toggle('on', document.body.classList.contains('max-view'));
+        setTimeout(render, 40);
+      });
+
+      document.querySelectorAll('#texButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.tex = btn.dataset.tex;
+          setExclusive('#texButtons button', btn);
+          rebuildScene();
+          render();
+        });
+      });
+
+      document.getElementById('stackBandBtn').addEventListener('click', () => {
+        stopTour();
+        state.stackBand = !state.stackBand;
+        document.getElementById('stackBandBtn').classList.toggle('on', state.stackBand);
+        rebuildScene();
+        render();
+      });
+
+      document.getElementById('accentPanelBtn').addEventListener('click', () => {
+        stopTour();
+        state.accentPanel = !state.accentPanel;
+        document.getElementById('accentPanelBtn').classList.toggle('on', state.accentPanel);
+        rebuildScene();
+        render();
       });
 
       document.querySelectorAll('#jointButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.joint = btn.dataset.joint;
           setExclusive('#jointButtons button', btn);
           rebuildScene(); render();
@@ -1452,6 +1824,7 @@
 
       document.querySelectorAll('#mortarButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.mortar = btn.dataset.mcol;
           setExclusive('#mortarButtons button', btn);
           rebuildScene(); render();
@@ -1460,6 +1833,7 @@
 
       document.querySelectorAll('#sizeButtons button').forEach((btn) => {
         btn.addEventListener('click', () => {
+          stopTour();
           state.size = btn.dataset.size;
           setExclusive('#sizeButtons button', btn);
           rebuildScene(); render();
@@ -1467,18 +1841,31 @@
       });
 
       document.getElementById('blendSelect').addEventListener('change', (e) => {
+        stopTour();
         state.blend = e.target.value;
+        const bl = BLENDS[state.blend];
+        if (bl.isCmuPalette && state.scene !== 'cmu') {
+          state.scene = 'cmu';
+          state.macro = false;
+          applyDefaultCamera();
+        } else if (!bl.isCmuPalette && state.scene === 'cmu') {
+          state.scene = 'school';
+          state.macro = false;
+          applyDefaultCamera();
+        }
+        state.tex = bl.defaultTex;
         syncBlendWeightsFromPreset(state.blend);
-        syncBlendUI();
+        syncAllUI();
         rebuildScene();
         render();
       });
 
       document.getElementById('wSlider0').addEventListener('input', (e) => {
+        stopTour();
         const p0 = Number(e.target.value) / 100;
         const rem = Math.max(0, 1.0 - p0);
         state.w0 = p0;
-        state.w1 = Number((rem * 0.57).toFixed(2));
+        state.w1 = Number((rem * 0.58).toFixed(2));
         state.w2 = Math.max(0, Number((1.0 - state.w0 - state.w1).toFixed(2)));
         syncBlendUI();
         rebuildScene();
@@ -1493,14 +1880,16 @@
         const t = formatTime(state.sunT);
         document.getElementById('timeReadout').textContent = t.short;
         document.getElementById('hudSun').textContent = t.full;
-        const sName = state.sunAltDeg < 28 ? 'Winter Low Sun' : (state.sunAltDeg > 58 ? 'Summer High Sun' : 'Spring / Fall');
+        const sName = state.sunAltDeg < 28 ? 'Winter Low Sun' : (state.sunAltDeg > 56 ? 'Summer High Sun' : 'Spring / Fall');
         document.getElementById('seasonReadout').textContent = sName + ' (' + state.sunAltDeg + '°)';
       }
       sunTimeEl.addEventListener('input', () => {
+        stopTour();
         state.sunT = Number(sunTimeEl.value) / 100;
         syncSunUI(); render();
       });
       sunSeasonEl.addEventListener('input', () => {
+        stopTour();
         state.sunAltDeg = Number(sunSeasonEl.value);
         syncSunUI(); render();
       });
@@ -1514,29 +1903,93 @@
         requestAnimationFrame(tick);
       }
       playBtn.addEventListener('click', () => {
+        stopTour();
         state.playing = !state.playing;
         playBtn.classList.toggle('on', state.playing);
-        playBtn.textContent = state.playing ? '⏸ Pause' : '▶ Sun';
+        playBtn.textContent = state.playing ? '⏸ Sun' : '☀ Sun';
         if (state.playing) requestAnimationFrame(tick);
       });
 
-      // Lead Capture Modal
+      // 1-Click Guided Mutual Materials Presentation Tour (~21 seconds at 60 FPS)
+      const runTourBtn = document.getElementById('runTourBtn');
+      runTourBtn.addEventListener('click', () => {
+        if (state.touring) { stopTour(); return; }
+        state.playing = false;
+        document.getElementById('leadModal').classList.remove('open');
+        state.touring = true;
+        runTourBtn.textContent = '⏹ Stop Tour';
+        runTourBtn.classList.add('on');
+        const t0 = performance.now();
+        const sm = (x) => x * x * (3 - 2 * x);
+        const lp = (a, b, x) => a + (b - a) * x;
+
+        function tourStep(now) {
+          if (!state.touring) return;
+          const s = (now - t0) / 1000;
+          if (s < 4.5) {
+            const k = sm(s / 4.5);
+            window.__TMM_STUDIO.setTourBanner('1 OF 5 · 2-STORY BRICK + RAINBLOC® SPLIT-FACE BASE', 'Old University · Red Varitone · Burgundy over Charcoal Split-Face (#8687)');
+            window.__TMM_STUDIO.update({ scene: 'school', macro: false, blend: 'university', tex: 'coated', size: 'norman', stackBand: false, accentPanel: true, joint: 'raked', mortar: 'buff', w0: 0.60, w1: 0.25, w2: 0.15, yaw: lp(-0.52, -0.26, k), pitch: 0.12, dist: 388, target: [62, 102, -18], sunT: lp(0.16, 0.68, k) });
+          } else if (s < 9.5) {
+            const k = sm((s - 4.5) / 5.0);
+            const w0 = Number(lp(0.68, 0.44, k).toFixed(2));
+            const w1 = Number(((1 - w0) * 0.58).toFixed(2));
+            const w2 = Number(Math.max(0, 1 - w0 - w1).toFixed(2));
+            window.__TMM_STUDIO.setTourBanner('2 OF 5 · PNW MODERN % BLEND MIXER + STACK BOND BAND', 'Chateau Gray · Harbor Mist · Mica Coal Creek + corner-wrapping Stack Band');
+            window.__TMM_STUDIO.update({ blend: 'pnw_contrast', tex: 'coated', stackBand: s > 6.6, size: s > 7.8 ? 'modular' : 'norman', mortar: 'charcoal', w0, w1, w2, yaw: lp(-0.28, -0.46, k), sunT: 0.34 });
+          } else if (s < 14.5) {
+            const k = sm(Math.min(1, (s - 9.5) / 1.8));
+            const sub = s - 9.5;
+            const jt = sub < 2.2 ? 'raked' : (sub < 3.6 ? 'deep_raked' : 'flush');
+            const tx = sub < 2.5 ? 'coated' : 'mission';
+            window.__TMM_STUDIO.setTourBanner('3 OF 5 · MACRO TEXTURES (COATED · MISSION) & JOINTS', 'Inspect Coated slurry & Mission wirecut faces + 3/8" Raked vs. Flush joints');
+            window.__TMM_STUDIO.update({ blend: tx === 'coated' ? 'pnw_contrast' : 'coal_bark', tex: tx, size: 'norman', macro: true, joint: jt, mortar: sub < 2.2 ? 'buff' : 'charcoal', dist: lp(145, 44, k), yaw: -0.38, pitch: 0.10, target: [lp(34, 12, k), lp(80, 62, k), -3], sunT: lp(0.24, 0.46, sub / 5.0) });
+          } else if (s < 19.3) {
+            const k = sm((s - 14.5) / 4.8);
+            const sub = s - 14.5;
+            window.__TMM_STUDIO.setTourBanner('4 OF 5 · RAINBLOC® CMU SHELL + GROUND-FACE VENEER PANEL', 'Castle White #3487 + Charcoal #8687 Split Base + 1-Score & Bullnose Jambs');
+            window.__TMM_STUDIO.update({ scene: 'cmu', macro: false, blend: 'cmu_castle', tex: sub > 2.6 ? 'scored' : 'ground', stackBand: false, accentPanel: true, joint: 'raked', mortar: 'charcoal', w0: 0.60, w1: 0.25, w2: 0.15, yaw: lp(-0.50, -0.26, k), pitch: 0.13, dist: 395, target: [76, 90, -22], sunT: lp(0.26, 0.56, k) });
+          } else {
+            stopTour();
+            window.__TMM_STUDIO.update({ scene: 'school', macro: false, blend: 'pnw_contrast', tex: 'coated', size: 'norman', stackBand: true, accentPanel: true, joint: 'raked', mortar: 'charcoal', w0: 0.55, w1: 0.25, w2: 0.20, yaw: -0.44, pitch: 0.12, dist: 388, target: [62, 102, -18], sunT: 0.32 });
+            document.getElementById('openLeadBtn').click();
+            return;
+          }
+          requestAnimationFrame(tourStep);
+        }
+        requestAnimationFrame(tourStep);
+      });
+
+      // Modal
       const modal = document.getElementById('leadModal');
       const leadConfirm = document.getElementById('leadConfirm');
+      function buildOrderLinePreview() {
+        const bl = BLENDS[state.blend];
+        const sz = SIZES[state.size] || SIZES.norman;
+        const useCmu = (state.scene === 'cmu');
+        const face = TEX_FULL_LABELS[state.tex] || state.tex;
+        const mainLine = sz.label + ' · ' + face + ' · ' + bl.shortNames[0] + ' (' + skuCounts[0] + ' EA)';
+        if (useCmu && state.accentPanel && panelUnitsCount > 0) {
+          return mainLine + ' + 4-8-16 Ground Face Panel (' + panelUnitsCount + ' EA) + ' + bullnoseJambCount + ' Bullnose Jambs';
+        }
+        return mainLine + ' + ' + bl.shortNames[1] + ' (' + skuCounts[1] + ') + ' + bl.shortNames[2] + ' (' + skuCounts[2] + ')';
+      }
+
       function openModal(mode) {
         const bl = BLENDS[state.blend].label;
         const p0 = Math.round(state.w0 * 100), p1 = Math.round(state.w1 * 100), p2 = Math.max(0, 100 - p0 - p1);
-        const sz = (state.scene === 'cmu' ? SIZES.cmu816 : SIZES[state.size]).label;
+        const sz = (SIZES[state.size] || SIZES.norman).label;
         const jt = JOINT_LABELS[state.joint];
         const mt = MORTARS[state.mortar].name;
-        document.getElementById('modalBadge').textContent = mode === 'sample' ? 'MUTUAL MATERIALS SAMPLE BOARD REQUEST' : 'MUTUAL MATERIALS REVIT + 3-D SPEC LEAD';
-        document.getElementById('modalTitle').textContent = mode === 'sample' ? 'Ship Custom Mutual Materials Sample Board' : 'Send 3-D Building, Revit Pack & Sample Request';
-        document.getElementById('modalSpecSummary').textContent = bl + ' (' + p0 + '/' + p1 + '/' + p2 + '%) · ' + sz + ' · ' + jt + ' (' + mt + ')';
+        const face = TEX_FULL_LABELS[state.tex] || state.tex;
+        document.getElementById('modalBadge').textContent = mode === 'sample' ? 'MUTUAL MATERIALS SAMPLE BOARD REQUEST' : 'MUTUAL MATERIALS REVIT + BRANCH LEAD';
+        document.getElementById('modalTitle').textContent = mode === 'sample' ? 'Ship Custom Mutual Sample Board via Local Branch' : 'Send 3-D Facade, Revit Pack & Branch Quote Ticket';
+        document.getElementById('modalSpecSummary').textContent = bl + ' (' + p0 + '/' + p1 + '/' + p2 + '%) · ' + face + ' · ' + sz + ' · ' + jt + ' (' + mt + ')';
         leadConfirm.style.display = 'none';
         modal.classList.add('open');
       }
-      document.getElementById('openLeadBtn').addEventListener('click', () => openModal('revit'));
-      document.getElementById('openSampleBtn').addEventListener('click', () => openModal('sample'));
+      document.getElementById('openLeadBtn').addEventListener('click', () => { stopTour(); openModal('revit'); });
+      document.getElementById('openSampleBtn').addEventListener('click', () => { stopTour(); openModal('sample'); });
       document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
@@ -1547,10 +2000,10 @@
         const st = document.getElementById('archState').value;
         leadConfirm.style.display = 'block';
         leadConfirm.innerHTML =
-          '<strong>✓ Instant Project Lead Routed to Mutual Materials (' + st + '):</strong><br/>' +
+          '<strong>✓ Instant Lead Routed — ' + st + ':</strong><br/>' +
           '• <strong>Architect:</strong> ' + em + ' — <em>' + pr + '</em><br/>' +
-          '• <strong>Spec:</strong> ' + document.getElementById('modalSpecSummary').textContent + '<br/>' +
-          '• <strong>Deliverables Sent:</strong> Live 3-D Link + Revit PBR/.PAT + Sample Ticket';
+          '• <strong>TMM Order Line:</strong> ' + buildOrderLinePreview() + '<br/>' +
+          '• <strong>Deliverables Sent:</strong> Live 3-D Link + Revit PBR/.PAT + Branch Pallet Schedule';
       });
 
       if (window.ResizeObserver) new ResizeObserver(render).observe(canvas);
