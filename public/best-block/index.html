@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Best Block · Willamette Graystone / Colorado × TMM — 3-D Architectural CMU &amp; SPEC MIX® Studio</title>
+    <style>
+    html { color-scheme: dark; background: #0b0f15; color: #f1f5f9; -webkit-text-size-adjust: 100%; }
+    html.light { color-scheme: light; background: #f4f6f9; color: #0f172a; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      background: var(--background, #0b0f15);
+      color: var(--foreground, #f1f5f9);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .studio-wrap { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .card-box {
+      min-width: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+      background: var(--card, #141a23);
+      padding: 8px 11px;
+    }
+
+    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .layout-grid > * { min-width: 0; }
+    .area-view { order: 1; }
+    .area-ctrl { order: 2; display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .area-stats { order: 3; }
+
+    @media (min-width: 700px) and (max-width: 1039px) {
+      .area-ctrl { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 1040px) {
+      .layout-grid {
+        grid-template-columns: 2.30fr 1fr;
+        grid-template-areas:
+          "view ctrl"
+          "stats ctrl";
+        align-items: start;
+      }
+      .area-view { grid-area: view; }
+      .area-ctrl { grid-area: ctrl; grid-template-columns: 1fr; }
+      .area-stats { grid-area: stats; }
+    }
+
+    .viewport-box {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #101622;
+      transition: height 0.16s ease;
+    }
+    @media (min-width: 700px) { .viewport-box { height: 585px; } }
+    @media (min-width: 1040px) { .viewport-box { height: 660px; } }
+
+    body.max-view .viewport-box {
+      height: calc(100dvh - 120px);
+      min-height: 520px;
+    }
+    @media (min-width: 1040px) {
+      body.max-view .layout-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "view" "ctrl" "stats";
+      }
+      body.max-view .area-ctrl { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    .btn {
+      min-height: 34px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: rgba(148, 163, 184, 0.10);
+      color: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn.on { background: #d97706; border-color: #f59e0b; color: #0b0f15; font-weight: 800; }
+    .btn-cta { background: #d97706; border-color: #f59e0b; color: #0b0f15; font-weight: 800; }
+    .btn-tour {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(253, 224, 71, 0.75);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .btn-tour.on { color: #ffffff; background: #991b1b; border-color: #f87171; }
+
+    .sel {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(148, 163, 184, 0.11);
+      color: inherit;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    @media (min-width: 1040px) { .sel { font-size: 12.5px; } }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 700px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .hud-chip {
+      pointer-events: none;
+      position: absolute;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(11, 15, 22, 0.84);
+      color: #f8fafc;
+      font-size: 12px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding: 7px 10px; }
+    .scene-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    input[type="range"] { width: 100%; height: 21px; accent-color: #f59e0b; cursor: pointer; margin: 0; }
+
+    #tourCallout {
+      display: none;
+      pointer-events: none;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 62px;
+      z-index: 25;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(15, 20, 29, 0.95), rgba(30, 25, 16, 0.94));
+      border-left: 4px solid #f59e0b;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      border-right: 1px solid rgba(255,255,255,0.14);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(6, 9, 14, 0.80);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #141a23;
+      color: #f8fafc;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.60);
+    }
+    .inp {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.34);
+      background: #0d1118;
+      color: #f8fafc;
+      font-size: 14.5px;
+      margin-top: 3px;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .swatch-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+  <div class="studio-wrap">
+    <!-- Top Header: Best Block · Willamette Graystone / Colorado (QUIKRETE) + 3 Block Scenes -->
+    <div class="card-box top-bar">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+        <span style="background:#f59e0b; color:#0b0f15; font-size:11.5px; font-weight:900; padding:3px 9px; border-radius:5px; letter-spacing:0.04em;">BEST BLOCK · WILLAMETTE GRAYSTONE</span>
+        <span style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.45); color:#fde68a; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:5px;">QUIKRETE® · OR / WA / CO</span>
+        <span style="opacity:0.86; font-size:12.5px; font-weight:600;">3-D Architectural CMU Studio · Powered by TMM</span>
+      </div>
+
+      <div class="scene-strip">
+        <button type="button" id="runTourBtn" class="btn btn-tour">▶ Demo Tour</button>
+        <button type="button" data-scene="cstore" class="btn scenebtn on">🏪 Small Commercial Block Bldg</button>
+        <button type="button" data-scene="highbay" class="btn scenebtn">🚒 Single-Wythe High-Bay</button>
+        <button type="button" data-scene="panel" class="btn scenebtn">🧱 Corner &amp; Bullnose Bay</button>
+        <button type="button" id="macroCamBtn" class="btn">🔍 Macro Joint</button>
+        <button type="button" id="playSunBtn" class="btn">☀ Sun</button>
+        <button type="button" id="maxViewBtn" class="btn">⛶ Full</button>
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <!-- 1. Giant Unobstructed 3-D Block Building Viewport -->
+      <div class="area-view">
+        <div class="viewport-box">
+          <canvas id="studioCanvas"></canvas>
+          <div class="hud-chip" style="top:8px; left:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <strong id="hudBlend">#6 Grey Granite · #725 Smoke · #8 Charcoal</strong>
+            <span style="opacity:0.45;">·</span>
+            <span id="hudTex" style="color:#fcd34d; font-weight:700;">Ground Face</span>
+            <span style="opacity:0.45;">·</span>
+            <span id="hudJoint" style="color:#fdba74; font-weight:700;">3/8" Concave</span>
+            <span style="opacity:0.45;">·</span>
+            <span id="hudSun" style="font-family:monospace;">10:48 AM SE</span>
+          </div>
+
+          <div id="tourCallout">
+            <div id="tourStep" style="font-size:11px; font-weight:800; color:#fbbf24; letter-spacing:0.06em; text-transform:uppercase;">STEP 1 OF 5</div>
+            <div id="tourHeadline" style="font-size:15px; font-weight:700; margin-top:2px;">Small Commercial Architectural CMU Building + Split-Face Base</div>
+          </div>
+
+          <div class="hud-chip" style="bottom:8px; left:8px; right:8px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+            <span id="hudSceneNote" style="opacity:0.92;">1-Story Architectural Block Building · Split-Face #8 Charcoal Base · Drag to orbit</span>
+            <span id="hudModuleBadge" style="color:#4ade80; font-weight:700;">0 Sliver Cuts · Exact Corner &amp; Bond-Beam Count</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Controls -->
+      <div class="area-ctrl">
+        <!-- 1. Regional Plant CMU Palette + % Blend + Architectural Block Finish + Stock Takeoff Highlight -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13px;">1. Regional CMU Color &amp; Finish</strong>
+            <span id="skuTypeTag" style="opacity:0.82; font-size:11px; font-family:monospace; white-space:nowrap; color:#fde68a;">OR / SW WA Plant</span>
+          </div>
+          <select id="blendSelect" class="sel">
+            <option value="wg_granite">Willamette NW: #6 Grey Granite · #725 Smoke · #8 Charcoal</option>
+            <option value="co_limestone">Colorado Front Range: #813 Limestone Buff · #702 Cream · #8 Charcoal</option>
+            <option value="wg_walnut">Willamette NW Earth: Walnut Blend · #300 Island Sand · #8 Charcoal</option>
+            <option value="co_mojave">Colorado Mountain: #300 Island Sand · Mojave Brown · #8 Charcoal</option>
+            <option value="bb_white">Architectural White: #700 White Limestone · #725 Smoke · #8 Charcoal</option>
+            <option value="bb_dark">Modern Burnished Dark: #8 Charcoal · #725 Smoke · #6 Grey Granite</option>
+          </select>
+
+          <!-- Live 3-Color Regional Aggregate Blend Mixer -->
+          <div style="padding:5px 8px; border-radius:8px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; gap:3px;">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+              <span><i id="sw0" class="swatch-dot"></i><span id="nm0">#6 Grey Granite</span></span>
+              <strong id="pct0" style="font-family:monospace;">65%</strong>
+            </div>
+            <input id="wSlider0" type="range" min="15" max="100" value="65" />
+            <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+              <span><i id="sw1" class="swatch-dot"></i><span id="nm1">#725 Smoke</span> + <i id="sw2" class="swatch-dot"></i><span id="nm2">#8 Charcoal</span></span>
+              <strong id="pct12" style="font-family:monospace;">20% / 15%</strong>
+            </div>
+          </div>
+
+          <!-- 4 Architectural CMU Surface Finishes -->
+          <div id="texButtons" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px;">
+            <button type="button" data-tex="split" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">Split Face</button>
+            <button type="button" data-tex="ground" class="btn on" style="min-height:30px; font-size:11.5px; padding:4px;">Ground Face</button>
+            <button type="button" data-tex="polished" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">Polished</button>
+            <button type="button" data-tex="scored" class="btn" style="min-height:30px; font-size:11.5px; padding:4px;">1-Score SF</button>
+          </div>
+
+          <!-- Structural & Veneer Block Sizes -->
+          <div id="sizeButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
+            <button type="button" data-size="cmu816" class="btn on">8×8×16 CMU<br/><span style="font-weight:400; opacity:0.85;">Single-Wythe</span></button>
+            <button type="button" data-size="cmu1216" class="btn">12×8×16 CMU<br/><span style="font-weight:400; opacity:0.85;">Structural</span></button>
+            <button type="button" data-size="cmu416" class="btn">4×8×16 Solid<br/><span style="font-weight:400; opacity:0.85;">Arch Veneer</span></button>
+          </div>
+
+          <!-- TMM Exclusive Toggles: Show Corners & Bond Beams + Entry Veneer Accent Panel -->
+          <div style="display:grid; grid-template-columns:1.08fr 0.92fr; gap:5px;">
+            <button type="button" id="stockHighlightBtn" class="btn" style="min-height:31px; font-size:11.5px; border-color:rgba(245,158,11,0.50);">🔶 Corners &amp; Bond Beams</button>
+            <button type="button" id="accentPanelBtn" class="btn on" style="min-height:31px; font-size:11.5px;">▣ Entry Veneer Panel</button>
+          </div>
+        </div>
+
+        <!-- 2. SPEC MIX® Colored Mortar Joint Profile & Color (QUIKRETE Sister Division!) -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px;">2. SPEC MIX® Mortar &amp; Tooling</strong>
+            <span style="opacity:0.75; font-size:11px; color:#fde68a;">QUIKRETE® Silo / Bags</span>
+          </div>
+          <div id="jointButtons" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
+            <button type="button" data-joint="concave" class="btn on">Concave</button>
+            <button type="button" data-joint="raked" class="btn">Raked 3/8"</button>
+            <button type="button" data-joint="vjoint" class="btn">V-Joint</button>
+            <button type="button" data-joint="deep_raked" class="btn">Deep 1/2"</button>
+            <button type="button" data-joint="weathered" class="btn">Weathered</button>
+            <button type="button" data-joint="flush" class="btn">Flush Cut</button>
+          </div>
+          <div id="mortarButtons" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:4px;">
+            <button type="button" data-mcol="natural" class="btn on" style="padding:5px 2px;">Natural</button>
+            <button type="button" data-mcol="buff" class="btn" style="padding:5px 2px;">Buff</button>
+            <button type="button" data-mcol="charcoal" class="btn" style="padding:5px 2px;">Charcoal</button>
+            <button type="button" data-mcol="ivory" class="btn" style="padding:5px 2px;">White</button>
+            <button type="button" data-mcol="cocoa" class="btn" style="padding:5px 2px;">Adobe</button>
+          </div>
+        </div>
+
+        <!-- 3. Real-Time PNW / Colorado Sun & Shadows -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px;">3. Time-of-Day Sun &amp; Relief</strong>
+            <strong id="timeReadout" style="font-family:monospace; color:#fcd34d; font-size:13px;">10:48 AM</strong>
+          </div>
+          <div>
+            <input id="sunTime" type="range" min="0" max="100" value="30" aria-label="Time of Day" />
+            <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.7;">
+              <span>7:30 AM (East)</span>
+              <span>Noon (South)</span>
+              <span>6:30 PM (West)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+              <span style="opacity:0.75;">PNW / Front Range Sun Altitude</span>
+              <span id="seasonReadout" style="font-family:monospace;">Spring / Fall (48°)</span>
+            </div>
+            <input id="sunSeason" type="range" min="18" max="72" value="48" aria-label="Season Sun Altitude" />
+          </div>
+        </div>
+
+        <!-- 4. Architect Revit, Sample Box & Regional Plant Lead Router -->
+        <div class="card-box" style="display:flex; flex-direction:column; gap:6px; border-color:rgba(245,158,11,0.52);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px;">4. Architect Spec &amp; Plant Order</strong>
+            <span style="font-size:10.5px; color:#fcd34d; font-weight:700;">OR · WA · CO · NATIONAL</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            <button type="button" id="openLeadBtn" class="btn btn-cta">Email Revit &amp; 3-D Link</button>
+            <button type="button" id="openSampleBtn" class="btn" style="border-color:rgba(245,158,11,0.55);">Request Sample Box</button>
+          </div>
+          <div style="font-size:11.5px; opacity:0.78; line-height:1.30;">
+            Routes architect Revit download, sample box &amp; exact TMM shape takeoff to the regional Best Block / Willamette plant.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Live Block Shape Takeoff (Stretchers, Corners, Bullnose, Bond Beams) & SPEC MIX® Silo Cards -->
+      <div class="area-stats">
+        <div class="stats-grid">
+          <div class="card-box">
+            <div style="opacity:0.7; font-size:12px;" id="statAreaLabel">Small Bldg Net CMU Area</div>
+            <div style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;" id="statAreaVal">242.0 SF</div>
+            <div id="statUnitDim" style="opacity:0.75; font-size:12px; margin-top:2px;">8×8×16 CMU · Ground Face</div>
+          </div>
+          <div class="card-box">
+            <div style="opacity:0.7; font-size:12px;">Total Block &amp; Pallets</div>
+            <div id="statUnits" style="font-size:16px; font-weight:700; font-family:monospace; margin-top:2px;">272 EA · 3.0 Plt</div>
+            <div id="statSplit" style="opacity:0.75; font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">118 Granite · 36 Smoke · 68 Charcoal</div>
+          </div>
+          <div class="card-box">
+            <div style="opacity:0.7; font-size:12px;">Corners, Bullnose &amp; Bond Beams</div>
+            <div id="statSpecials" style="font-size:15.5px; font-weight:700; font-family:monospace; margin-top:2px;">20 Crn · 32 Bull · 38 BB</div>
+            <div id="statWeight" style="color:#4ade80; font-size:12px; font-weight:700; margin-top:2px;">9,792 lbs · Exact Plant Order</div>
+          </div>
+          <div class="card-box">
+            <div style="opacity:0.7; font-size:12px;">SPEC MIX® Mortar &amp; BB Grout</div>
+            <div id="statMortar" style="font-size:15.5px; font-weight:700; font-family:monospace; margin-top:2px;">11.2 Bags · 0.30 Silo</div>
+            <div id="statShadow" style="opacity:0.75; font-size:12px; margin-top:2px;">1.4 CY Bond-Beam Grout · Type S</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regional Plant Architect Revit & Exact CMU Shape Order Modal -->
+  <div id="leadModal" class="modal-bg">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+        <span style="background:#f59e0b; color:#0b0f15; font-size:11px; font-weight:800; padding:2px 8px; border-radius:5px;" id="modalBadge">BEST BLOCK · WILLAMETTE REVIT + PLANT LEAD</span>
+        <button type="button" id="closeModalBtn" class="btn" style="min-height:28px; padding:2px 9px;">✕</button>
+      </div>
+      <div style="font-size:16px; font-weight:700;" id="modalTitle">Send 3-D Block Building, Revit Pack &amp; Plant Schedule</div>
+      <div id="modalSpecSummary" style="font-size:12px; opacity:0.90; margin-top:4px; padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06); font-family:monospace;">
+        Willamette NW (#6 Granite / #725 Smoke / #8 Charcoal) · Ground Face · 8×8×16
+      </div>
+
+      <form id="leadForm" style="display:flex; flex-direction:column; gap:9px; margin-top:11px;">
+        <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:12px; opacity:0.8;">Architect / Estimator Email</label>
+            <input type="email" id="archEmail" class="inp" value="m.reynolds@mahlum.com" required />
+          </div>
+          <div>
+            <label style="font-size:12px; opacity:0.8;">Project Name</label>
+            <input type="text" id="archProj" class="inp" value="Tualatin Retail &amp; Utility Addition" required />
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12px; opacity:0.8;">Auto-Route Lead to Regional Best Block / Willamette Plant</label>
+          <select id="archState" class="inp" style="font-weight:600;">
+            <option value="Willamette Graystone — Tualatin / Portland Metro &amp; SW WA (Josh Hammer)">Willamette Graystone — Tualatin / Portland Metro &amp; SW WA (Josh Hammer)</option>
+            <option value="Willamette Graystone — Eugene HQ / Willamette Valley, OR">Willamette Graystone — Eugene HQ / Willamette Valley, OR</option>
+            <option value="Willamette Graystone — Bend / Central Oregon">Willamette Graystone — Bend / Central Oregon</option>
+            <option value="Willamette Graystone — Medford / Southern Oregon">Willamette Graystone — Medford / Southern Oregon</option>
+            <option value="Colorado Best Block — Denver / Monument / Front Range, CO (Josh Hammer)">Colorado Best Block — Denver / Monument / Front Range, CO (Josh Hammer)</option>
+            <option value="Best Block / QUIKRETE — Midwest / Texas / National Architectural Desk">Best Block / QUIKRETE — Midwest / Texas / National Architectural Desk</option>
+          </select>
+        </div>
+
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.35; padding:8px 10px; border-radius:8px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.42); cursor:pointer;">
+          <input type="checkbox" id="tmmNewsletter" checked style="margin-top:2px; accent-color:#f59e0b;" />
+          <span><strong>Include Regional Architectural Sample Box + TMM Shape Schedule</strong> (Stretchers, Corners, Bullnose, Bond Beams &amp; SPEC MIX® Silo estimate).</span>
+        </label>
+
+        <button type="submit" id="submitLeadBtn" class="btn btn-cta" style="min-height:40px; font-size:13.5px;">Email Revit Pack &amp; Route Lead to Regional Plant →</button>
+      </form>
+
+      <div id="leadConfirm" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(22, 163, 74, 0.18); border:1px solid rgba(74, 222, 128, 0.45); font-size:12px; line-height:1.45;">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('studioCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Regional aggregate CMU palettes for Willamette Graystone (OR/WA) & Colorado Best Block (QUIKRETE)
+      const BLENDS = {
+        wg_granite: {
+          label: '#6 Grey Granite · #725 Smoke · #8 Charcoal',
+          tag: 'Willamette OR / WA',
+          plantIdx: 0,
+          defaultTex: 'ground',
+          shortNames: ['#6 Grey Granite', '#725 Smoke', '#8 Charcoal'],
+          weights: [0.65, 0.20, 0.15],
+          colors: [[136, 139, 133], [104, 108, 105], [66, 69, 66]],
+          spread: 13
+        },
+        co_limestone: {
+          label: '#813 Limestone Buff · #702 Cream · #8 Charcoal',
+          tag: 'Colorado Best Block',
+          plantIdx: 4,
+          defaultTex: 'ground',
+          shortNames: ['#813 Limestone Buff', '#702 Cream', '#8 Charcoal'],
+          weights: [0.60, 0.25, 0.15],
+          colors: [[182, 163, 133], [198, 185, 162], [68, 70, 67]],
+          spread: 14
+        },
+        wg_walnut: {
+          label: 'Walnut Blend · #300 Island Sand · #8 Charcoal',
+          tag: 'Willamette OR / WA',
+          plantIdx: 1,
+          defaultTex: 'split',
+          shortNames: ['Walnut Blend', '#300 Island Sand', '#8 Charcoal'],
+          weights: [0.60, 0.25, 0.15],
+          colors: [[118, 103, 86], [170, 146, 116], [66, 68, 64]],
+          spread: 15
+        },
+        co_mojave: {
+          label: '#300 Island Sand · Mojave Brown · #8 Charcoal',
+          tag: 'Colorado Best Block',
+          plantIdx: 4,
+          defaultTex: 'split',
+          shortNames: ['#300 Island Sand', 'Mojave Brown', '#8 Charcoal'],
+          weights: [0.55, 0.30, 0.15],
+          colors: [[172, 147, 115], [132, 98, 77], [68, 69, 65]],
+          spread: 15
+        },
+        bb_white: {
+          label: '#700 White Limestone · #725 Smoke · #8 Charcoal',
+          tag: 'Best Block Arch Series',
+          plantIdx: 0,
+          defaultTex: 'polished',
+          shortNames: ['#700 White Limestone', '#725 Smoke', '#8 Charcoal'],
+          weights: [0.65, 0.20, 0.15],
+          colors: [[204, 197, 183], [106, 110, 107], [66, 69, 66]],
+          spread: 12
+        },
+        bb_dark: {
+          label: '#8 Charcoal · #725 Smoke · #6 Grey Granite',
+          tag: 'Burnished Modern CMU',
+          plantIdx: 0,
+          defaultTex: 'polished',
+          shortNames: ['#8 Charcoal', '#725 Smoke', '#6 Grey Granite'],
+          weights: [0.65, 0.20, 0.15],
+          colors: [[66, 69, 67], [104, 108, 105], [136, 139, 133]],
+          spread: 11
+        }
+      };
+
+      const TEX_FULL_LABELS = {
+        split: 'Split Face',
+        ground: 'Ground Face',
+        polished: 'Polished Face',
+        scored: '1-Score Split Face'
+      };
+
+      const MORTARS = {
+        natural:  { short: 'Natural',  name: 'SPEC MIX Natural Gray',  rgb: [166, 164, 157] },
+        buff:     { short: 'Buff',     name: 'SPEC MIX Limestone Buff', rgb: [212, 198, 171] },
+        charcoal: { short: 'Charcoal', name: 'SPEC MIX Charcoal',       rgb: [63, 65, 70] },
+        ivory:    { short: 'White',    name: 'SPEC MIX Arch White',     rgb: [232, 229, 221] },
+        cocoa:    { short: 'Adobe',    name: 'SPEC MIX Adobe Tan',      rgb: [122, 97, 79] }
+      };
+
+      const SIZES = {
+        cmu816:  { label: '8×8×16 Architectural CMU',  L: 15.625, H: 7.625, W: 7.625,  pitchY: 8.0, perPallet: 90,  unitLbs: 36.0, mortarBagPerUnit: 0.038, groutCyPerBb: 0.019 },
+        cmu1216: { label: '12×8×16 Structural CMU',    L: 15.625, H: 7.625, W: 11.625, pitchY: 8.0, perPallet: 60,  unitLbs: 48.0, mortarBagPerUnit: 0.046, groutCyPerBb: 0.031 },
+        cmu416:  { label: '4×8×16 Solid Veneer CMU',   L: 15.625, H: 7.625, W: 3.625,  pitchY: 8.0, perPallet: 144, unitLbs: 24.0, mortarBagPerUnit: 0.028, groutCyPerBb: 0.0 }
+      };
+
+      const JOINT_LABELS = {
+        concave: '3/8" Concave',
+        raked: '3/8" Raked',
+        vjoint: 'V-Joint',
+        deep_raked: '1/2" Deep Raked',
+        weathered: 'Weathered Drip',
+        flush: 'Flush Cut'
+      };
+
+      const state = {
+        scene: 'cstore',       // 'cstore' | 'highbay' | 'panel'
+        macro: false,
+        joint: 'concave',
+        mortar: 'natural',
+        blend: 'wg_granite',
+        tex: 'ground',
+        stockHighlight: false, // Highlights L-Corners (darker/amber), Bullnose Jambs, and Bond Beam courses!
+        accentPanel: true,     // Contrasting 4x8x16 Veneer Panel around/over entry (TMM K37/K40/W4)
+        w0: 0.65,
+        w1: 0.20,
+        w2: 0.15,
+        size: 'cmu816',
+        sunT: 0.30,
+        sunAltDeg: 48,
+        playing: false,
+        touring: false,
+        yaw: -0.43,
+        pitch: 0.13,
+        dist: 378,
+        target: [84, 72, -26]
+      };
+
+      window.__TMM_STUDIO = {
+        state,
+        setTourBanner(stepText, headline) {
+          const el = document.getElementById('tourCallout');
+          if (!headline) { el.style.display = 'none'; return; }
+          el.style.display = 'block';
+          document.getElementById('tourStep').textContent = stepText;
+          document.getElementById('tourHeadline').textContent = headline;
+        },
+        update(patch) {
+          let needRebuild = false;
+          for (const k of Object.keys(patch)) {
+            if (['scene', 'joint', 'mortar', 'blend', 'size', 'tex', 'stockHighlight', 'accentPanel', 'w0', 'w1', 'w2'].includes(k) && state[k] !== patch[k]) {
+              needRebuild = true;
+            }
+            state[k] = patch[k];
+          }
+          syncAllUI();
+          if (needRebuild) rebuildScene();
+          render();
+        }
+      };
+
+      function syncBlendWeightsFromPreset(key) {
+        const w = BLENDS[key].weights;
+        state.w0 = w[0]; state.w1 = w[1]; state.w2 = w[2];
+      }
+
+      function applyDefaultCamera() {
+        if (state.scene === 'cstore') {
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 68; state.target = [16, 48, -5]; }
+          else { state.yaw = -0.43; state.pitch = 0.13; state.dist = 378; state.target = [84, 72, -26]; }
+        } else if (state.scene === 'highbay') {
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.10; state.dist = 70; state.target = [16, 56, -5]; }
+          else { state.yaw = -0.43; state.pitch = 0.13; state.dist = 398; state.target = [76, 92, -22]; }
+        } else {
+          if (state.macro) { state.yaw = -0.38; state.pitch = 0.11; state.dist = 42; state.target = [16, 28, -3]; }
+          else { state.yaw = -0.45; state.pitch = 0.14; state.dist = 128; state.target = [26, 30, -10]; }
+        }
+      }
+
+      function hash2(a, b) {
+        const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+        return n - Math.floor(n);
+      }
+
+      function jointRecess(p) {
+        if (p === 'deep_raked') return 0.55;
+        if (p === 'raked') return 0.38;
+        if (p === 'weathered') return 0.28;
+        if (p === 'vjoint' || p === 'concave') return 0.10;
+        return 0.01;
+      }
+
+      let skuCounts = [0, 0, 0];
+      let panelUnitsCount = 0;
+      let cornerUnitsCount = 0;
+      let bullnoseUnitsCount = 0;
+      let bondBeamUnitsCount = 0;
+      let webCutCount = 0;
+
+      function pickBlockColor(c, i) {
+        const bl = BLENDS[state.blend];
+        const r = hash2(c * 19 + 3, i * 37 + 11);
+        const k = r < state.w0 ? 0 : (r < state.w0 + state.w1 ? 1 : 2);
+        skuCounts[k]++;
+        const base = bl.colors[k];
+        const v = (hash2(c * 53, i * 23) - 0.5) * bl.spread;
+        return [
+          Math.max(18, Math.min(246, base[0] + v)),
+          Math.max(18, Math.min(246, base[1] + v * 0.96)),
+          Math.max(18, Math.min(246, base[2] + v * 0.92))
+        ];
+      }
+
+      // When "Show Corners & Bond Beams" is active, tint corners darker charcoal-amber, bullnose warm gold, and bond beams structural teal-blue!
+      function applyStockHighlight(rgb, role) {
+        if (!state.stockHighlight || !role) return rgb;
+        if (role === 'corner') {
+          return [Math.round(rgb[0] * 0.42 + 22), Math.round(rgb[1] * 0.40 + 18), Math.round(rgb[2] * 0.38 + 14)];
+        }
+        if (role === 'bullnose') {
+          return [Math.min(245, Math.round(rgb[0] * 0.45 + 132)), Math.min(220, Math.round(rgb[1] * 0.45 + 88)), Math.round(rgb[2] * 0.35 + 22)];
+        }
+        if (role === 'bondbeam') {
+          return [Math.round(rgb[0] * 0.48 + 26), Math.min(225, Math.round(rgb[1] * 0.52 + 78)), Math.min(240, Math.round(rgb[2] * 0.52 + 104))];
+        }
+        return rgb;
+      }
+
+      let polys = [];
+      let shadowCasters = [];
+
+      function addSouthBlock(x0, x1, y0, y1, z0, z1, rgb, rev, seed, matKind, role) {
+        const cRgb = applyStockHighlight(rgb, role);
+        polys.push({
+          pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+          n: [0, 0, 1], rgb: cRgb, kind: 'brickS', x0, x1, y0, y1, z: z1,
+          seed: seed || 0, mat: matKind || state.tex, role: role || ''
+        });
+        if (z1 - rev.topZ > 0.015) {
+          polys.push({ pts: [[x0, y1, z1], [x1, y1, z1], [x1, y1, rev.topZ], [x0, y1, rev.topZ]], n: [0, 1, 0], rgb: cRgb, kind: 'brickTop' });
+        }
+        if (z1 - rev.botZ > 0.015) {
+          polys.push({ pts: [[x0, y0, rev.botZ], [x1, y0, rev.botZ], [x1, y0, z1], [x0, y0, z1]], n: [0, -1, 0], rgb: cRgb, kind: 'brickBot' });
+        }
+        if (z1 - rev.westZ > 0.015) {
+          polys.push({ pts: [[x0, y0, rev.westZ], [x0, y0, z1], [x0, y1, z1], [x0, y1, rev.westZ]], n: [-1, 0, 0], rgb: cRgb, kind: 'brickW', seed: (seed || 0) + 3, mat: matKind || state.tex });
+        }
+        if (z1 - rev.eastZ > 0.015) {
+          polys.push({ pts: [[x1, y0, z1], [x1, y0, rev.eastZ], [x1, y1, rev.eastZ], [x1, y1, z1]], n: [1, 0, 0], rgb: cRgb, kind: 'brickE' });
+        }
+      }
+
+      function addWestBlock(x0, x1, y0, y1, z0, z1, rgb, rev, seed, matKind, role) {
+        const cRgb = applyStockHighlight(rgb, role);
+        polys.push({
+          pts: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]],
+          n: [-1, 0, 0], rgb: cRgb, kind: 'brickW',
+          seed: seed || 0, mat: matKind || state.tex, role: role || ''
+        });
+        if (rev.topX - x0 > 0.015) {
+          polys.push({ pts: [[x0, y1, z1], [rev.topX, y1, z1], [rev.topX, y1, z0], [x0, y1, z0]], n: [0, 1, 0], rgb: cRgb, kind: 'brickTop' });
+        }
+        if (rev.botX - x0 > 0.015) {
+          polys.push({ pts: [[x0, y0, z0], [rev.botX, y0, z0], [rev.botX, y0, z1], [x0, y0, z1]], n: [0, -1, 0], rgb: cRgb, kind: 'brickBot' });
+        }
+        if (rev.southX - x0 > 0.015) {
+          polys.push({ pts: [[x0, y0, z1], [rev.southX, y0, z1], [rev.southX, y1, z1], [x0, y1, z1]], n: [0, 0, 1], rgb: cRgb, kind: 'brickS', x0, x1: rev.southX, y0, y1, z: z1, seed: (seed || 0) + 7, mat: matKind || state.tex });
+        }
+        if (rev.northX - x0 > 0.015) {
+          polys.push({ pts: [[rev.northX, y0, z0], [x0, y0, z0], [x0, y1, z0], [rev.northX, y1, z0]], n: [0, 0, -1], rgb: cRgb, kind: 'brickN' });
+        }
+      }
+
+      function addOpeningAssembly(w, J, sillH, kind) {
+        const isDoor = (kind === 'rollup' || kind === 'storefront');
+        const sY1 = isDoor ? w.y0 : (w.y0 - J);
+        const sY0 = w.y0 - sillH;
+        const glassRGB = kind === 'rollup' ? [48, 56, 66] : [30, 48, 66];
+        for (let gx = w.x0; gx < w.x1; gx += 8) {
+          for (let gy = sY1; gy < w.y1; gy += 8) {
+            const gx1 = Math.min(w.x1, gx + 8), gy1 = Math.min(w.y1, gy + 8);
+            polys.push({ pts: [[gx, gy, -3.2], [gx1, gy, -3.2], [gx1, gy1, -3.2], [gx, gy1, -3.2]], n: [0, 0, 1], rgb: glassRGB, kind: 'glass' });
+          }
+        }
+        if (kind === 'rollup') {
+          for (let ry = w.y0 + 16; ry < w.y1 - 4; ry += 16) {
+            for (let gx = w.x0; gx < w.x1; gx += 8) {
+              const gx1 = Math.min(w.x1, gx + 8);
+              polys.push({ pts: [[gx, ry - 0.5, -2.8], [gx1, ry - 0.5, -2.8], [gx1, ry + 0.5, -2.8], [gx, ry + 0.5, -2.8]], n: [0, 0, 1], rgb: [82, 90, 102], kind: 'mullion' });
+            }
+          }
+          return;
+        }
+        const midX = 0.5 * (w.x0 + w.x1);
+        const transY = kind === 'storefront' ? (w.y0 + 84.0) : (w.y0 + (w.y1 - w.y0) * 0.66);
+        for (let gy = sY1; gy < w.y1; gy += 8) {
+          const gy1 = Math.min(w.y1, gy + 8);
+          polys.push({ pts: [[midX - 0.6, gy, -2.8], [midX + 0.6, gy, -2.8], [midX + 0.6, gy1, -2.8], [midX - 0.6, gy1, -2.8]], n: [0, 0, 1], rgb: [74, 80, 90], kind: 'mullion' });
+        }
+        for (let gx = w.x0; gx < w.x1; gx += 8) {
+          const gx1 = Math.min(w.x1, gx + 8);
+          polys.push({ pts: [[gx, transY - 0.5, -2.8], [gx1, transY - 0.5, -2.8], [gx1, transY + 0.5, -2.8], [gx, transY + 0.5, -2.8]], n: [0, 0, 1], rgb: [74, 80, 90], kind: 'mullion' });
+        }
+        if (kind === 'storefront') {
+          // Crisp architectural steel entry canopy over commercial door!
+          const cy0 = w.y1 + 1.0, cy1 = w.y1 + 3.8, cx0 = w.x0 - 8.0, cx1 = w.x1 + 8.0, cz = 14.0;
+          addSouthBlock(cx0, cx1, cy0, cy1, -1.0, cz, [52, 58, 66], { topZ: -1.0, botZ: -1.0, westZ: -1.0, eastZ: -1.0 }, 0, 'precast', '');
+          shadowCasters.push({ x0: cx0, x1: cx1, yBottom: cy0, proud: 5.5 });
+          return;
+        }
+
+        // Precast Sloped CMU Sill under window
+        const sillRGB = [208, 202, 190];
+        const sX0 = w.x0 - 0.2, sX1 = w.x1 + 0.2, sZ = 1.45;
+        for (let sx = sX0; sx < sX1 - 0.1; sx += 8.0) {
+          const sx1 = Math.min(sX1, sx + 8.0);
+          addSouthBlock(sx, sx1, sY0, sY1, -3.2, sZ, sillRGB, {
+            topZ: -3.2, botZ: -0.05,
+            westZ: (sx <= sX0 + 0.05) ? -0.1 : sZ, eastZ: (sx1 >= sX1 - 0.05) ? -0.1 : sZ
+          }, 0, 'precast', '');
+        }
+        shadowCasters.push({ x0: sX0, x1: sX1, yBottom: sY0, proud: sZ });
+      }
+
+      function subtractSpans(fullW, cuts) {
+        let spans = [[0, fullW]];
+        for (const [c0, c1] of cuts) {
+          const next = [];
+          for (const [a, b] of spans) {
+            if (c1 <= a + 0.05 || c0 >= b - 0.05) next.push([a, b]);
+            else {
+              if (c0 - a > 0.2) next.push([a, c0]);
+              if (b - c1 > 0.2) next.push([c1, b]);
+            }
+          }
+          spans = next;
+        }
+        return spans;
+      }
+
+      function rebuildScene() {
+        polys = [];
+        shadowCasters = [];
+        skuCounts = [0, 0, 0];
+        panelUnitsCount = 0;
+        cornerUnitsCount = 0;
+        bullnoseUnitsCount = 0;
+        bondBeamUnitsCount = 0;
+        webCutCount = 0;
+
+        const sz = SIZES[state.size] || SIZES.cmu816;
+        const L = sz.L, H = sz.H, W = sz.W, J = 0.375;
+        const mCol = MORTARS[state.mortar].rgb;
+        const rec = jointRecess(state.joint);
+        const zRev = -rec, xRev = rec;
+
+        let totalUnits = 0, wainscotUnits = 0;
+
+        if (state.scene === 'panel') {
+          // SCENE 3: Architectural CMU Corner, Bullnose Jamb & 1-Score Mockup Bay (64" South x 32" West x 64" Tall = 8 courses)
+          const southW = 64.0, westW = 32.0, courses = 8;
+          const win = { x0: 32.0, x1: 56.0, y0: 24.0, y1: 48.0 };
+
+          for (let px = -1.5; px < southW + 1.5; px += 12) {
+            const px1 = Math.min(southW + 1.5, px + 12);
+            addSouthBlock(px, px1, -3.0, 0, -W, 1.2, [104, 106, 110], { topZ: -0.1, botZ: 1.2, westZ: px < -1.2 ? -W : 1.2, eastZ: px1 > southW + 1.2 ? -W : 1.2 }, 0, 'precast', '');
+          }
+          for (let pz = -W; pz > -westW - 1.5; pz -= 12) {
+            const pz1 = Math.max(-westW - 1.5, pz - 12);
+            addWestBlock(-1.2, W, -3.0, 0, pz1, pz, [104, 106, 110], { topX: 0.1, botX: -1.2, southX: -1.2, northX: pz1 < -westW - 1.2 ? W : -1.2 }, 0, 'precast', '');
+          }
+
+          addOpeningAssembly(win, J, 4.0, 'window');
+
+          for (let c = 0; c < courses; c++) {
+            const y0 = c * 8.0, y1 = y0 + H;
+            const isTop = (c === courses - 1);
+            const isBB = (c === 6);
+            const isWainscot = (c < 2);
+            const proud = isWainscot ? 0.55 : 0.0;
+            if (c === 2) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud: 0.55 });
+
+            const inWin = (y1 > win.y0 + 0.1 && y0 < win.y1 - 0.1);
+            const bCuts = (y0 >= win.y0 - 0.1 && y0 <= win.y1 + 0.1) ? [[win.x0, win.x1]] : [];
+            if (c > 0) {
+              subtractSpans(southW, bCuts).forEach(([b0, b1]) => {
+                for (let mx = b0; mx < b1 - 0.1; mx += 8) bedJointS(mx, Math.min(b1, mx + 8), y0 - J, y0, proud, mCol);
+              });
+              for (let mz = 0; mz > -westW + 0.1; mz -= 8) bedJointW(Math.max(-westW, mz - 8), mz, y0 - J, y0, -proud, mCol);
+            }
+
+            const rowMat = isWainscot ? 'split' : state.tex;
+            const evalFn = (cc, ii) => {
+              if (isWainscot) {
+                const d = (hash2(cc * 31, ii * 17) - 0.5) * 12;
+                wainscotUnits++;
+                return { rgb: [66 + d, 69 + d, 67 + d], mat: 'split' };
+              }
+              return { rgb: pickBlockColor(cc, ii), mat: rowMat };
+            };
+            const spans = subtractSpans(southW, inWin ? [[win.x0, win.x1]] : []);
+            const res = layCmuCourse(c, y0, y1, L, W, J, proud, isTop, zRev, xRev, mCol, southW, westW, spans, [win], inWin, evalFn, isBB);
+            totalUnits += res.u;
+          }
+
+          document.getElementById('statAreaLabel').textContent = 'Corner Mockup Net Area';
+          document.getElementById('statAreaVal').textContent = '48.5 SF';
+
+        } else if (state.scene === 'highbay') {
+          // SCENE 2: Single-Wythe High-Bay Fire / Utility CMU Shell (14'-8" South x 6'-8" West x 15'-4" Tall = 23 courses)
+          const southW = 176.0, westW = 80.0, courses = 23;
+          for (let px = -2; px < southW + 2; px += 12) {
+            const px1 = Math.min(southW + 2, px + 12);
+            addSouthBlock(px, px1, -3.5, 0, -W, 1.5, [92, 95, 100], { topZ: -0.1, botZ: 1.5, westZ: px < -1.5 ? -W : 1.5, eastZ: px1 > southW + 1.5 ? -W : 1.5 }, 0, 'precast', '');
+          }
+          for (let pz = -W; pz > -westW - 2; pz -= 12) {
+            const pz1 = Math.max(-westW - 2, pz - 12);
+            addWestBlock(-1.5, W, -3.5, 0, pz1, pz, [92, 95, 100], { topX: 0.1, botX: -1.5, southX: -1.5, northX: pz1 < -westW - 1.5 ? W : -1.5 }, 0, 'precast', '');
+          }
+
+          const door = { x0: 96.0, x1: 160.0, y0: 0.0, y1: 112.0 };
+          const win = { x0: 24.0, x1: 72.0, y0: 48.0, y1: 112.0 };
+          addOpeningAssembly(door, J, 0, 'rollup');
+          addOpeningAssembly(win, J, 4.0, 'window');
+
+          const panelBox = { x0: 88.0, x1: 168.0, c0: 5, c1: 19 };
+
+          for (let c = 0; c < courses; c++) {
+            const y0 = c * 8.0, y1 = y0 + H;
+            const isWainscot = (c < 5);
+            const isBB = (c === 14 || c === 21);
+            const isBelt = (c === 19);
+            const proud = isWainscot ? 0.65 : (isBelt ? 0.45 : 0.0);
+            if (c === 5 || isBelt) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud: 0.55 });
+
+            const bCuts = [], uCuts = [];
+            let anyOpen = false;
+            if (y1 > door.y0 + 0.1 && y0 < door.y1 - 0.1) { bCuts.push([door.x0, door.x1]); uCuts.push([door.x0, door.x1]); anyOpen = true; }
+            if (y0 >= win.y0 - 0.1 && y0 <= win.y1 + 0.1) bCuts.push([win.x0, win.x1]);
+            if (y1 > win.y0 + 0.1 && y0 < win.y1 - 0.1) { uCuts.push([win.x0, win.x1]); anyOpen = true; }
+
+            if (c > 0) {
+              subtractSpans(southW, bCuts).forEach(([b0, b1]) => {
+                for (let mx = b0; mx < b1 - 0.1; mx += 8) bedJointS(mx, Math.min(b1, mx + 8), y0 - J, y0, proud, mCol);
+              });
+              for (let mz = 0; mz > -westW + 0.1; mz -= 8) bedJointW(Math.max(-westW, mz - 8), mz, y0 - J, y0, -proud, mCol);
+            }
+
+            const evalFn = (cc, ii, xMid) => {
+              if (isWainscot) {
+                const d = (hash2(cc * 31, ii * 17) - 0.5) * 13;
+                wainscotUnits++;
+                return { rgb: [65 + d, 68 + d, 66 + d], mat: 'split' };
+              }
+              if (state.accentPanel && xMid !== null && cc >= panelBox.c0 && cc <= panelBox.c1 && xMid >= panelBox.x0 && xMid <= panelBox.x1) {
+                const d = (hash2(cc * 43, ii * 29) - 0.5) * 10;
+                panelUnitsCount++;
+                const bl0 = BLENDS[state.blend].colors[0];
+                const isLight = (bl0[0] + bl0[1] + bl0[2]) > 390;
+                const pBase = isLight ? [70, 74, 72] : [196, 189, 174];
+                return { rgb: [pBase[0] + d, pBase[1] + d, pBase[2] + d], mat: 'polished' };
+              }
+              if (isBelt) {
+                const d = (hash2(cc * 29, ii * 19) - 0.5) * 10;
+                return { rgb: [72 + d, 75 + d, 73 + d], mat: 'polished' };
+              }
+              return { rgb: pickBlockColor(cc, ii), mat: state.tex };
+            };
+
+            const spans = subtractSpans(southW, uCuts);
+            const res = layCmuCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, [win, door], anyOpen, evalFn, isBB);
+            totalUnits += res.u;
+          }
+
+          const capY0 = courses * 8.0, capY1 = capY0 + 4.5, capRGB = [208, 202, 190];
+          for (let cx = -1.8; cx < southW + 0.5; cx += 12) {
+            const cx1 = Math.min(southW + 0.5, cx + 12);
+            addSouthBlock(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 }, 0, 'precast', '');
+          }
+          for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
+            const cz1 = Math.max(-westW - 0.5, cz - 12);
+            addWestBlock(-1.8, W, capY0, capY1, cz1, cz, capRGB, { topX: W, botX: -0.2, southX: -1.8, northX: cz1 <= -westW - 0.4 ? W : -1.8 }, 0, 'precast', '');
+          }
+          shadowCasters.push({ x0: 0, x1: southW, yBottom: capY0, proud: 1.4 });
+
+          document.getElementById('statAreaLabel').textContent = 'High-Bay CMU Net Area';
+          document.getElementById('statAreaVal').textContent = '284.0 SF';
+
+        } else {
+          // SCENE 1 (DEFAULT HERO): Small Commercial / C-Store / Municipal Block Building
+          // 16'-0" South (192") x 8'-0" West (96") x 13'-4" Tall (20 courses of 8" CMU)
+          // Features: 4-course #8 Charcoal Split-Face Base + Watertable Transition Sill + Storefront Entry w/ Canopy & 4x8x16 Polished/Ground Accent Surround + Ribbon Window + Bullnose Jambs + Bond Beams at courses 11 & 18!
+          const southW = 192.0, westW = 96.0, courses = 20;
+          for (let px = -2; px < southW + 2; px += 12) {
+            const px1 = Math.min(southW + 2, px + 12);
+            addSouthBlock(px, px1, -3.5, 0, -W, 1.8, [94, 97, 102], { topZ: -0.1, botZ: 1.8, westZ: px < -1.5 ? -W : 1.8, eastZ: px1 > southW + 1.5 ? -W : 1.8 }, 0, 'precast', '');
+          }
+          for (let pz = -W; pz > -westW - 2; pz -= 12) {
+            const pz1 = Math.max(-westW - 2, pz - 12);
+            addWestBlock(-1.8, W, -3.5, 0, pz1, pz, [94, 97, 102], { topX: 0.1, botX: -1.8, southX: -1.8, northX: pz1 < -westW - 1.5 ? W : -1.8 }, 0, 'precast', '');
+          }
+
+          // Storefront Entry (4'-0" x 7'-4" -> x: 32..80, y: 0..88 = courses 0..10) & Commercial Window (5'-4" x 4'-0" -> x: 112..176, y: 40..88 = courses 5..10)
+          const entry = { x0: 32.0, x1: 80.0, y0: 0.0, y1: 88.0 };
+          const win = { x0: 112.0, x1: 176.0, y0: 40.0, y1: 88.0 };
+          addOpeningAssembly(entry, J, 0, 'storefront');
+          addOpeningAssembly(win, J, 4.0, 'window');
+
+          // Contrasting 4x8x16 Polished / Ground-Face Entry Portal Veneer Panel (x: 16..96, courses 4..16)
+          const portalBox = { x0: 16.0, x1: 96.0, c0: 4, c1: 16 };
+
+          for (let c = 0; c < courses; c++) {
+            const y0 = c * 8.0, y1 = y0 + H;
+            const isWainscot = (c < 4);
+            const isBB = (c === 11 || c === 18); // Lintel Bond Beam over openings (course 11) + Top Parapet Bond Beam (course 18)
+            const isBelt = (c === 17);
+            const proud = isWainscot ? 0.65 : (isBelt ? 0.45 : 0.0);
+            if (c === 4 || isBelt) shadowCasters.push({ x0: 0, x1: southW, yBottom: y0, proud: 0.55 });
+
+            const bCuts = [], uCuts = [];
+            let anyOpen = false;
+            if (y1 > entry.y0 + 0.1 && y0 < entry.y1 - 0.1) { bCuts.push([entry.x0, entry.x1]); uCuts.push([entry.x0, entry.x1]); anyOpen = true; }
+            if (y0 >= win.y0 - 0.1 && y0 <= win.y1 + 0.1) bCuts.push([win.x0, win.x1]);
+            if (y1 > win.y0 + 0.1 && y0 < win.y1 - 0.1) { uCuts.push([win.x0, win.x1]); anyOpen = true; }
+
+            if (c > 0) {
+              subtractSpans(southW, bCuts).forEach(([b0, b1]) => {
+                for (let mx = b0; mx < b1 - 0.1; mx += 8) bedJointS(mx, Math.min(b1, mx + 8), y0 - J, y0, proud, mCol);
+              });
+              for (let mz = 0; mz > -westW + 0.1; mz -= 8) bedJointW(Math.max(-westW, mz - 8), mz, y0 - J, y0, -proud, mCol);
+            }
+
+            const evalFn = (cc, ii, xMid) => {
+              if (isWainscot) {
+                const d = (hash2(cc * 31, ii * 17) - 0.5) * 13;
+                wainscotUnits++;
+                return { rgb: [65 + d, 68 + d, 66 + d], mat: 'split', proudOverride: 0.65 };
+              }
+              if (state.accentPanel && xMid !== null && cc >= portalBox.c0 && cc <= portalBox.c1 && xMid >= portalBox.x0 && xMid <= portalBox.x1) {
+                const d = (hash2(cc * 43, ii * 29) - 0.5) * 10;
+                panelUnitsCount++;
+                const bl0 = BLENDS[state.blend].colors[0];
+                const isLight = (bl0[0] + bl0[1] + bl0[2]) > 390;
+                const pBase = isLight ? [70, 74, 72] : [198, 190, 175];
+                return { rgb: [pBase[0] + d, pBase[1] + d, pBase[2] + d], mat: 'polished', proudOverride: 0.30 };
+              }
+              if (isBelt) {
+                const d = (hash2(cc * 29, ii * 19) - 0.5) * 10;
+                return { rgb: [72 + d, 75 + d, 73 + d], mat: 'polished' };
+              }
+              return { rgb: pickBlockColor(cc, ii), mat: state.tex };
+            };
+
+            const spans = subtractSpans(southW, uCuts);
+            const res = layCmuCourse(c, y0, y1, L, W, J, proud, false, zRev, xRev, mCol, southW, westW, spans, [entry, win], anyOpen, evalFn, isBB);
+            totalUnits += res.u;
+          }
+
+          // Precast Parapet Coping Cap
+          const capY0 = courses * 8.0, capY1 = capY0 + 4.5, capRGB = [210, 204, 192];
+          for (let cx = -1.8; cx < southW + 0.5; cx += 12) {
+            const cx1 = Math.min(southW + 0.5, cx + 12);
+            addSouthBlock(cx, cx1, capY0, capY1, -W, 1.8, capRGB, { topZ: -W, botZ: 0.2, westZ: cx <= -1.7 ? -W : 1.8, eastZ: cx1 >= southW + 0.4 ? -W : 1.8 }, 0, 'precast', '');
+          }
+          for (let cz = -W; cz > -westW - 0.5; cz -= 12) {
+            const cz1 = Math.max(-westW - 0.5, cz - 12);
+            addWestBlock(-1.8, W, capY0, capY1, cz1, cz, capRGB, { topX: W, botX: -0.2, southX: -1.8, northX: cz1 <= -westW - 0.4 ? W : -1.8 }, 0, 'precast', '');
+          }
+          shadowCasters.push({ x0: 0, x1: southW, yBottom: capY0, proud: 1.4 });
+
+          document.getElementById('statAreaLabel').textContent = 'Small Bldg Net CMU Area';
+          document.getElementById('statAreaVal').textContent = '258.0 SF';
+        }
+
+        const bl = BLENDS[state.blend];
+        const pallets = (totalUnits / sz.perPallet).toFixed(1);
+        const totalLbs = Math.round(totalUnits * sz.unitLbs);
+        const bags = (totalUnits * sz.mortarBagPerUnit * (state.joint.includes('raked') ? 1.08 : 1.0)).toFixed(1);
+        const silos = (Number(bags) / 37.5).toFixed(2); // 3,000-lb SPEC MIX silo = 37.5 x 80-lb bags
+        const groutCy = (bondBeamUnitsCount * sz.groutCyPerBb).toFixed(1);
+
+        document.getElementById('hudBlend').textContent = bl.label;
+        document.getElementById('hudTex').textContent = TEX_FULL_LABELS[state.tex] || state.tex;
+        document.getElementById('skuTypeTag').textContent = bl.tag;
+        document.getElementById('hudJoint').textContent = JOINT_LABELS[state.joint];
+        document.getElementById('statUnitDim').textContent = sz.label + ' · ' + (TEX_FULL_LABELS[state.tex] || state.tex);
+        document.getElementById('statUnits').textContent = totalUnits.toLocaleString() + ' EA · ' + pallets + ' Plt';
+        document.getElementById('statSplit').textContent = bl.shortNames
+          .map((nm, idx) => skuCounts[idx] > 0 ? (skuCounts[idx] + ' ' + nm.replace(/^#\d+\s*/, '').split(' ')[0]) : null)
+          .filter(Boolean).join(' · ') + (wainscotUnits > 0 ? (' · ' + wainscotUnits + ' Base') : '');
+        document.getElementById('statSpecials').textContent = cornerUnitsCount + ' Crn · ' + bullnoseUnitsCount + ' Bull · ' + bondBeamUnitsCount + ' BB';
+        document.getElementById('statWeight').textContent = totalLbs.toLocaleString() + ' lbs · ' + webCutCount + ' BB Web Cuts';
+        document.getElementById('statMortar').textContent = bags + ' Bags · ' + silos + ' Silo';
+        document.getElementById('statShadow').textContent = (sz.groutCyPerBb > 0 ? (groutCy + ' CY BB Grout · ') : '') + MORTARS[state.mortar].name;
+
+        const modeNote = state.stockHighlight
+          ? 'TMM Takeoff View ON: Darker = 90° Corner Stock · Gold = Bullnose Jambs · Blue = Bond Beam Courses'
+          : (state.scene === 'cstore'
+              ? 'Small Commercial Block Building · Split-Face #8 Charcoal Base + Architectural Upper CMU'
+              : (state.scene === 'highbay' ? 'Single-Wythe High-Bay CMU Shell · Split-Face Base + Overhead Bay' : 'Corner, Bullnose Jamb & 1-Score Sample Bay'));
+        document.getElementById('hudSceneNote').textContent = modeNote;
+      }
+
+      // Lays a true 8" half-bond CMU course with alternating 15-5/8" corner return weave, Bullnose jambs, and Bond Beam tracking!
+      function layCmuCourse(c, y0, y1, L, W, J, baseProud, isTop, zRev, xRev, mCol, southW, westW, spans, opens, anyOpen, evalFn, isBB) {
+        let u = 0;
+        const even = (c % 2 === 0);
+        const isLeftJamb = (x1) => anyOpen && opens.some((w) => Math.abs(x1 - w.x0) < 0.16 && y1 > w.y0 + 0.1 && y0 < w.y1 - 0.1);
+        const isRightJamb = (x0) => anyOpen && opens.some((w) => Math.abs(x0 - w.x1) < 0.16 && y1 > w.y0 + 0.1 && y0 < w.y1 - 0.1);
+
+        function classifyRole(isCorner, isJamb, cutLen) {
+          if (isCorner) {
+            cornerUnitsCount++;
+            if (isBB) { bondBeamUnitsCount++; webCutCount++; }
+            return 'corner';
+          }
+          if (isJamb) {
+            bullnoseUnitsCount++;
+            return 'bullnose'; // Bullnose jamb stays a bullnose on a BB course (rule_bullnose_jamb_stays_on_bond_beam_course_1222)!
+          }
+          if (isBB) {
+            bondBeamUnitsCount++;
+            if (cutLen < L - 1.0) webCutCount++; // PR 99 half-block web cut on bond beam course!
+            return 'bondbeam';
+          }
+          return '';
+        }
+
+        if (even) {
+          spans.forEach(([sp0, sp1], sIdx) => {
+            let x = (sIdx === 0 && sp0 <= 0.01) ? -baseProud : sp0;
+            let bi = 1;
+            while (x < sp1 - 0.2) {
+              let x1 = (sIdx === 0 && bi === 1 && sp0 <= 0.01) ? Math.min(sp1, L) : Math.min(sp1, x + L);
+              if (sp1 - x1 < 2.2) x1 = sp1;
+              const outerCorner = (sIdx === 0 && x <= 0.01);
+              const rightEnd = Math.abs(x1 - southW) < 0.1;
+              const lj = isLeftJamb(x1), rj = isRightJamb(x);
+              const picked = evalFn(c, bi + sIdx * 23, 0.5 * (x + x1));
+              const prd = picked.proudOverride !== undefined ? picked.proudOverride : baseProud;
+              const role = classifyRole(outerCorner, lj || rj, x1 - x);
+              addSouthBlock(x, x1, y0, y1, -W, prd, picked.rgb, {
+                topZ: isTop ? -W : zRev, botZ: zRev,
+                westZ: (outerCorner || rj) ? -3.2 : zRev,
+                eastZ: (rightEnd || lj) ? -3.2 : zRev
+              }, c * 131 + bi + sIdx * 17, picked.mat, role);
+              u++;
+              if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, prd, mCol);
+              x = x1 + J; bi++;
+            }
+          });
+          headJointW(-(W + J), -W, y0, y1, -baseProud, mCol);
+          let z = -(W + J), wi = 0;
+          while (z > -westW + 0.2) {
+            let z1 = Math.max(-westW, z - L);
+            if (z1 - (-westW) < 2.2) z1 = -westW;
+            const northEnd = z1 <= -westW + 0.1;
+            const picked = evalFn(c + 41, wi + 70, null);
+            const prd = picked.proudOverride !== undefined ? picked.proudOverride : baseProud;
+            const role = classifyRole(false, false, z - z1);
+            addWestBlock(-prd, W, y0, y1, z1, z, picked.rgb, {
+              topX: isTop ? W : xRev, botX: xRev, southX: xRev, northX: northEnd ? W : xRev
+            }, c * 149 + wi + 50, picked.mat, role);
+            u++;
+            if (!northEnd) headJointW(z1 - J, z1, y0, y1, -prd, mCol);
+            z = z1 - J; wi++;
+          }
+        } else {
+          let z = baseProud, wi = 0;
+          while (z > -westW + 0.2) {
+            let z1 = (wi === 0) ? -L : Math.max(-westW, z - L);
+            if (z1 - (-westW) < 2.2) z1 = -westW;
+            const northEnd = z1 <= -westW + 0.1;
+            const picked = evalFn(c + 41, wi + 70, null);
+            const prd = picked.proudOverride !== undefined ? picked.proudOverride : baseProud;
+            const role = classifyRole(wi === 0, false, z - z1);
+            addWestBlock(-prd, W, y0, y1, z1, z, picked.rgb, {
+              topX: isTop ? W : xRev, botX: xRev, southX: wi === 0 ? W : xRev, northX: northEnd ? W : xRev
+            }, c * 149 + wi + 50, picked.mat, role);
+            u++;
+            if (!northEnd) headJointW(z1 - J, z1, y0, y1, -prd, mCol);
+            z = z1 - J; wi++;
+          }
+          headJointS(W, W + J, y0, y1, baseProud, mCol);
+          spans.forEach(([sp0, sp1], sIdx) => {
+            let x = (sIdx === 0 && sp0 <= 0.01) ? (W + J) : sp0;
+            let bi = 1;
+            while (x < sp1 - 0.2) {
+              let x1 = Math.min(sp1, x + L);
+              if (sp1 - x1 < 2.2) x1 = sp1;
+              const rightEnd = Math.abs(x1 - southW) < 0.1;
+              const lj = isLeftJamb(x1), rj = isRightJamb(x);
+              const picked = evalFn(c, bi + sIdx * 23, 0.5 * (x + x1));
+              const prd = picked.proudOverride !== undefined ? picked.proudOverride : baseProud;
+              const role = classifyRole(false, lj || rj, x1 - x);
+              addSouthBlock(x, x1, y0, y1, -W, prd, picked.rgb, {
+                topZ: isTop ? -W : zRev, botZ: zRev,
+                westZ: rj ? -3.2 : zRev,
+                eastZ: (rightEnd || lj) ? -3.2 : zRev
+              }, c * 131 + bi + sIdx * 17, picked.mat, role);
+              u++;
+              if (x1 < sp1 - 0.05) headJointS(x1, x1 + J, y0, y1, prd, mCol);
+              x = x1 + J; bi++;
+            }
+          });
+        }
+        return { u };
+      }
+
+      function bedJointS(x0, x1, y0, y1, zF, rgb) {
+        const p = state.joint, ym = 0.5 * (y0 + y1);
+        if (p === 'raked' || p === 'deep_raked') {
+          const d = p === 'deep_raked' ? 0.55 : 0.38;
+          polys.push({ pts: [[x0, y0, zF - d], [x1, y0, zF - d], [x1, y1, zF - d], [x0, y1, zF - d]], n: [0, 0, 1], rgb, kind: 'rakedBedS', x0, x1, y0, y1, z: zF - d, d });
+        } else if (p === 'flush') {
+          polys.push({ pts: [[x0, y0, zF - 0.005], [x1, y0, zF - 0.005], [x1, y1, zF - 0.005], [x0, y1, zF - 0.005]], n: [0, 0, 1], rgb, kind: 'mortarFlush' });
+        } else if (p === 'vjoint') {
+          const zv = zF - 0.25;
+          polys.push({ pts: [[x0, y0, zF], [x1, y0, zF], [x1, ym, zv], [x0, ym, zv]], n: [0, 0.78, 0.62], rgb, kind: 'mortarLit' });
+          polys.push({ pts: [[x0, ym, zv], [x1, ym, zv], [x1, y1, zF], [x0, y1, zF]], n: [0, -0.78, 0.62], rgb, kind: 'mortarShade' });
+        } else if (p === 'weathered') {
+          polys.push({ pts: [[x0, y0, zF], [x1, y0, zF], [x1, y1, zF - 0.30], [x0, y1, zF - 0.30]], n: [0, 0.66, 0.75], rgb, kind: 'weatheredS' });
+        } else {
+          const yA = y0 + (y1 - y0) * 0.35, yB = y0 + (y1 - y0) * 0.68, zM = zF - 0.17;
+          polys.push({ pts: [[x0, y0, zF], [x1, y0, zF], [x1, yA, zM], [x0, yA, zM]], n: [0, 0.68, 0.73], rgb, kind: 'mortarLit' });
+          polys.push({ pts: [[x0, yA, zM], [x1, yA, zM], [x1, yB, zM - 0.02], [x0, yB, zM - 0.02]], n: [0, 0, 1], rgb, kind: 'mortarMid' });
+          polys.push({ pts: [[x0, yB, zM - 0.02], [x1, yB, zM - 0.02], [x1, y1, zF], [x0, y1, zF]], n: [0, -0.68, 0.73], rgb, kind: 'mortarShade' });
+        }
+      }
+
+      function headJointS(x0, x1, y0, y1, zF, rgb) {
+        const p = state.joint, xm = 0.5 * (x0 + x1);
+        if (p === 'raked' || p === 'deep_raked') {
+          const d = p === 'deep_raked' ? 0.55 : 0.38;
+          polys.push({ pts: [[x0, y0, zF - d], [x1, y0, zF - d], [x1, y1, zF - d], [x0, y1, zF - d]], n: [0, 0, 1], rgb, kind: 'rakedHeadS', x0, x1, y0, y1, z: zF - d, d });
+        } else if (p === 'flush') {
+          polys.push({ pts: [[x0, y0, zF - 0.005], [x1, y0, zF - 0.005], [x1, y1, zF - 0.005], [x0, y1, zF - 0.005]], n: [0, 0, 1], rgb, kind: 'mortarFlush' });
+        } else {
+          const zv = zF - 0.17;
+          polys.push({ pts: [[x0, y0, zF], [xm, y0, zv], [xm, y1, zv], [x0, y1, zF]], n: [0.70, 0, 0.71], rgb, kind: 'mortarMid' });
+          polys.push({ pts: [[xm, y0, zv], [x1, y0, zF], [x1, y1, zF], [xm, y1, zv]], n: [-0.70, 0, 0.71], rgb, kind: 'mortarMid' });
+        }
+      }
+
+      function bedJointW(z0, z1, y0, y1, xF, rgb) {
+        const p = state.joint, ym = 0.5 * (y0 + y1);
+        if (p === 'raked' || p === 'deep_raked') {
+          const d = p === 'deep_raked' ? 0.55 : 0.38;
+          polys.push({ pts: [[xF + d, y0, z0], [xF + d, y0, z1], [xF + d, y1, z1], [xF + d, y1, z0]], n: [-1, 0, 0], rgb, kind: 'rakedW' });
+        } else if (p === 'flush') {
+          polys.push({ pts: [[xF + 0.005, y0, z0], [xF + 0.005, y0, z1], [xF + 0.005, y1, z1], [xF + 0.005, y1, z0]], n: [-1, 0, 0], rgb, kind: 'mortarFlush' });
+        } else {
+          const xv = xF + 0.18;
+          polys.push({ pts: [[xF, y0, z0], [xF, y0, z1], [xv, ym, z1], [xv, ym, z0]], n: [-0.70, 0.71, 0], rgb, kind: 'mortarLit' });
+          polys.push({ pts: [[xv, ym, z0], [xv, ym, z1], [xF, y1, z1], [xF, y1, z0]], n: [-0.70, -0.71, 0], rgb, kind: 'mortarShade' });
+        }
+      }
+
+      function headJointW(z0, z1, y0, y1, xF, rgb) {
+        const d = state.joint === 'deep_raked' ? 0.55 : (state.joint === 'raked' ? 0.38 : (state.joint === 'flush' ? 0.005 : 0.16));
+        polys.push({ pts: [[xF + d, y0, z0], [xF + d, y0, z1], [xF + d, y1, z1], [xF + d, y1, z0]], n: [-1, 0, 0], rgb, kind: state.joint.includes('raked') ? 'rakedW' : 'mortarMid' });
+      }
+
+      function computeSun() {
+        const az = 1.15 - state.sunT * 2.30;
+        const peak = (state.sunAltDeg * Math.PI) / 180;
+        const el = 0.22 + Math.sin(state.sunT * Math.PI) * (peak - 0.18);
+        const ce = Math.cos(el);
+        const x = Math.sin(az) * ce, y = Math.sin(el), z = Math.cos(az) * ce * 0.82 + 0.35;
+        const l = Math.hypot(x, y, z);
+        return [x / l, y / l, z / l];
+      }
+
+      function formatTime(t) {
+        const mins = Math.round((7.5 + t * 11.0) * 60);
+        let h = Math.floor(mins / 60), m = mins % 60;
+        const ap = h >= 12 ? 'PM' : 'AM';
+        if (h > 12) h -= 12;
+        const dir = t < 0.35 ? 'SE' : (t < 0.65 ? 'S' : 'SW');
+        return { short: h + ':' + String(m).padStart(2, '0') + ' ' + ap, full: h + ':' + String(m).padStart(2, '0') + ' ' + ap + ' ' + dir };
+      }
+
+      function shadeRGB(rgb, amb, sunF, sunWarm) {
+        const r = Math.min(255, Math.round(rgb[0] * (amb + sunF * sunWarm[0])));
+        const g = Math.min(255, Math.round(rgb[1] * (amb + sunF * sunWarm[1])));
+        const b = Math.min(255, Math.round(rgb[2] * (amb + sunF * sunWarm[2])));
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      function bilerpPt(s, u, v) {
+        const ax = s[0][0] + (s[1][0] - s[0][0]) * u;
+        const ay = s[0][1] + (s[1][1] - s[0][1]) * u;
+        const bx = s[3][0] + (s[2][0] - s[3][0]) * u;
+        const by = s[3][1] + (s[2][1] - s[3][1]) * u;
+        return [ax + (bx - ax) * v, ay + (by - ay) * v];
+      }
+
+      // Architectural CMU Surface Shader: Split Face, Ground Face, Polished Face, and 1-Score Split Face
+      function paintBlockDetail(item) {
+        const s = item.spts;
+        const pw = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]);
+        const mat = item.mat;
+        if (!mat || mat === 'precast') return;
+        const sd = item.seed || 1;
+
+        if (mat === 'split' || mat === 'scored') {
+          if (pw >= 15) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+            ctx.lineWidth = 1.05;
+            ctx.beginPath();
+            for (let k = 0; k < 2; k++) {
+              const u0 = 0.10 + hash2(sd, k * 11) * 0.28;
+              const u1 = 0.60 + hash2(sd, k * 17) * 0.28;
+              const v0 = 0.18 + hash2(sd, k * 23) * 0.64;
+              const v1 = Math.max(0.12, Math.min(0.88, v0 + (hash2(sd, k * 29) - 0.5) * 0.32));
+              const a = bilerpPt(s, u0, v0), b = bilerpPt(s, u1, v1);
+              ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+            }
+            ctx.stroke();
+
+            const nDots = pw > 65 ? 18 : 8;
+            const rSz = pw > 85 ? 2.1 : 1.35;
+            ctx.fillStyle = 'rgba(235,232,222,0.45)';
+            for (let d = 0; d < nDots; d++) {
+              const u = 0.08 + hash2(sd + d * 7, 13) * 0.84;
+              const v = 0.12 + hash2(sd + d * 11, 19) * 0.76;
+              if (mat === 'scored' && u > 0.46 && u < 0.54) continue;
+              const pt = bilerpPt(s, u, v);
+              ctx.fillRect(pt[0], pt[1], rSz, rSz);
+            }
+          }
+          if (mat === 'scored' && pw >= 12) {
+            const a0 = bilerpPt(s, 0.485, 0.02), a1 = bilerpPt(s, 0.515, 0.02);
+            const b1 = bilerpPt(s, 0.515, 0.98), b0 = bilerpPt(s, 0.485, 0.98);
+            ctx.fillStyle = 'rgba(16,18,22,0.72)';
+            ctx.beginPath();
+            ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(b0[0], b0[1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+          return;
+        }
+
+        if ((mat === 'ground' || mat === 'polished') && pw >= 14) {
+          const nChips = pw > 65 ? 24 : 9;
+          const rSz = pw > 85 ? 2.2 : 1.4;
+          for (let d = 0; d < nChips; d++) {
+            const u = 0.07 + hash2(sd + d * 5, 31) * 0.86;
+            const v = 0.10 + hash2(sd + d * 9, 37) * 0.80;
+            const pt = bilerpPt(s, u, v);
+            ctx.fillStyle = (d % 3 === 0) ? 'rgba(30,34,38,0.44)' : ((d % 3 === 1) ? 'rgba(244,238,224,0.46)' : 'rgba(112,116,110,0.36)');
+            ctx.fillRect(pt[0], pt[1], rSz, rSz);
+          }
+          if (mat === 'polished' && pw >= 20) {
+            // Subtle glossy diagonal sheen on Polished Face architectural CMU!
+            const g0 = bilerpPt(s, 0.18, 0.08), g1 = bilerpPt(s, 0.36, 0.08);
+            const g2 = bilerpPt(s, 0.24, 0.92), g3 = bilerpPt(s, 0.08, 0.92);
+            ctx.fillStyle = 'rgba(255,255,255,0.11)';
+            ctx.beginPath();
+            ctx.moveTo(g0[0], g0[1]); ctx.lineTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.lineTo(g3[0], g3[1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+
+      function render() {
+        const rect = canvas.getBoundingClientRect();
+        const cw = Math.max(280, rect.width || 360);
+        const ch = Math.max(300, rect.height || 480);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+          canvas.width = Math.round(cw * dpr);
+          canvas.height = Math.round(ch * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isLight = document.documentElement.classList.contains('light');
+        const bg = ctx.createLinearGradient(0, 0, 0, ch);
+        if (isLight) { bg.addColorStop(0, '#dbe4f0'); bg.addColorStop(1, '#c5d1e0'); }
+        else { bg.addColorStop(0, '#0f1520'); bg.addColorStop(1, '#1b2536'); }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, cw, ch);
+
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const eye = [
+          state.target[0] + Math.sin(state.yaw) * cp * state.dist,
+          state.target[1] + sp * state.dist,
+          state.target[2] + Math.cos(state.yaw) * cp * state.dist
+        ];
+        let fx = state.target[0] - eye[0], fy = state.target[1] - eye[1], fz = state.target[2] - eye[2];
+        const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+        let rx = -fz, ry = 0, rz = fx;
+        const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;
+        const ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;
+        const aspectFloor = state.scene === 'panel' ? 1.08 : 0.96;
+        const fovScale = ((ch * 0.5) / Math.tan(0.54 * 0.5)) * Math.min(1.0, (cw / ch) / aspectFloor);
+
+        function project(p) {
+          const dx = p[0] - eye[0], dy = p[1] - eye[1], dz = p[2] - eye[2];
+          const cz = dx * fx + dy * fy + dz * fz;
+          if (cz < 1.2) return null;
+          const cx = dx * rx + dy * ry + dz * rz;
+          const cy = dx * ux + dy * uy + dz * uz;
+          return [cw * 0.5 + (cx / cz) * fovScale, ch * 0.5 - (cy / cz) * fovScale, cz];
+        }
+
+        const drawList = [];
+        function pushQuad(pts3d, distSq, fill, isBrick, underCut, seed, mat, role) {
+          const spts = [];
+          for (let k = 0; k < 4; k++) {
+            const pr = project(pts3d[k]);
+            if (!pr) return;
+            spts.push(pr);
+          }
+          drawList.push({ spts, distSq, fill, isBrick, underCut, seed, mat, role });
+        }
+
+        const L = computeSun();
+        const noon = Math.sin(state.sunT * Math.PI);
+        const sunWarm = [1.07, 0.92 + 0.08 * noon, 0.79 + 0.19 * noon];
+
+        for (let i = 0; i < polys.length; i++) {
+          const pl = polys[i];
+          const cx = 0.25 * (pl.pts[0][0] + pl.pts[1][0] + pl.pts[2][0] + pl.pts[3][0]);
+          const cy = 0.25 * (pl.pts[0][1] + pl.pts[1][1] + pl.pts[2][1] + pl.pts[3][1]);
+          const cz = 0.25 * (pl.pts[0][2] + pl.pts[1][2] + pl.pts[2][2] + pl.pts[3][2]);
+          if ((eye[0] - cx) * pl.n[0] + (eye[1] - cy) * pl.n[1] + (eye[2] - cz) * pl.n[2] <= 0) continue;
+
+          const distSq = (eye[0] - cx) ** 2 + (eye[1] - cy) ** 2 + (eye[2] - cz) ** 2;
+          const ndotl = Math.max(0, pl.n[0] * L[0] + pl.n[1] * L[1] + pl.n[2] * L[2]);
+
+          if (pl.kind === 'rakedBedS') {
+            const jH = pl.y1 - pl.y0;
+            const drop = L[2] > 0.05 ? Math.max(0, Math.min(jH, pl.d * (L[1] / L[2]))) : jH;
+            const ySplit = pl.y1 - drop;
+            if (drop > 0.01) {
+              pushQuad([[pl.x0, ySplit, pl.z], [pl.x1, ySplit, pl.z], [pl.x1, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]],
+                distSq, shadeRGB(pl.rgb, 0.16, 0.0, sunWarm), false, false, 0, null, '');
+            }
+            if (ySplit - pl.y0 > 0.01) {
+              pushQuad([[pl.x0, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, ySplit, pl.z], [pl.x0, ySplit, pl.z]],
+                distSq, shadeRGB(pl.rgb, 0.36, ndotl * 0.80, sunWarm), false, false, 0, null, '');
+            }
+            continue;
+          }
+
+          if (pl.kind === 'rakedHeadS') {
+            const jW = pl.x1 - pl.x0;
+            const side = L[2] > 0.05 ? Math.max(0, Math.min(jW, pl.d * (Math.abs(L[0]) / L[2]))) : jW;
+            const shadeFill = shadeRGB(pl.rgb, 0.17, 0.0, sunWarm);
+            const litFill = shadeRGB(pl.rgb, 0.36, ndotl * 0.78, sunWarm);
+            if (L[0] >= 0) {
+              const xSplit = pl.x1 - side;
+              if (side > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, shadeFill, false, false, 0, null, '');
+              if (xSplit - pl.x0 > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, litFill, false, false, 0, null, '');
+            } else {
+              const xSplit = pl.x0 + side;
+              if (side > 0.01) pushQuad([[pl.x0, pl.y0, pl.z], [xSplit, pl.y0, pl.z], [xSplit, pl.y1, pl.z], [pl.x0, pl.y1, pl.z]], distSq, shadeFill, false, false, 0, null, '');
+              if (pl.x1 - xSplit > 0.01) pushQuad([[xSplit, pl.y0, pl.z], [pl.x1, pl.y0, pl.z], [pl.x1, pl.y1, pl.z], [xSplit, pl.y1, pl.z]], distSq, litFill, false, false, 0, null, '');
+            }
+            continue;
+          }
+
+          let amb = 0.35 + 0.11 * (0.5 + 0.5 * pl.n[1]);
+          let sunF = ndotl * 0.84;
+
+          if (pl.kind === 'rakedW') {
+            sunF *= 0.20; amb *= 0.24;
+          } else if (pl.kind === 'mortarShade') {
+            sunF *= 0.24; amb *= 0.56;
+          } else if (pl.kind === 'mortarLit') {
+            sunF = Math.max(sunF, 0.56); amb *= 1.06;
+          } else if (pl.kind === 'brickBot') {
+            amb *= 0.62;
+          } else if (pl.kind === 'brickS' && pl.z <= 0.85 && L[2] > 0.06 && L[1] > 0.01) {
+            for (let sc of shadowCasters) {
+              if (pl.x1 < sc.x0 || pl.x0 > sc.x1) continue;
+              const drop = sc.proud * (L[1] / L[2]);
+              if (pl.y1 <= sc.yBottom + 0.05 && pl.y1 > sc.yBottom - drop) {
+                const cov = Math.min(1, (drop - (sc.yBottom - pl.y1)) / Math.max(0.5, pl.y1 - pl.y0));
+                sunF *= (1 - 0.80 * Math.max(0, cov));
+              }
+            }
+          }
+
+          pushQuad(pl.pts, distSq, shadeRGB(pl.rgb, amb, sunF, sunWarm), pl.kind === 'brickS' || pl.kind === 'brickW', pl.kind === 'weatheredS', pl.seed, (pl.kind === 'brickS' || pl.kind === 'brickW') ? pl.mat : null, pl.role);
+        }
+
+        drawList.sort((a, b) => b.distSq - a.distSq);
+
+        ctx.lineJoin = 'round';
+        for (let i = 0; i < drawList.length; i++) {
+          const item = drawList[i];
+          const s = item.spts;
+          ctx.beginPath();
+          ctx.moveTo(s[0][0], s[0][1]);
+          ctx.lineTo(s[1][0], s[1][1]);
+          ctx.lineTo(s[2][0], s[2][1]);
+          ctx.lineTo(s[3][0], s[3][1]);
+          ctx.closePath();
+          ctx.fillStyle = item.fill;
+          ctx.fill();
+
+          if (item.isBrick) {
+            ctx.strokeStyle = (state.stockHighlight && item.role) ? 'rgba(251,191,36,0.55)' : 'rgba(0,0,0,0.18)';
+            ctx.lineWidth = (state.stockHighlight && item.role) ? 1.0 : 0.55;
+            ctx.stroke();
+            if (item.mat) paintBlockDetail(item);
+          } else if (item.underCut) {
+            ctx.beginPath();
+            ctx.moveTo(s[3][0], s[3][1]);
+            ctx.lineTo(s[2][0], s[2][1]);
+            ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Pointer / Touch Orbit & Zoom
+      let drag = null, pinchDist = 0;
+      const pointers = new Map();
+
+      function stopTour() {
+        if (!state.touring) return;
+        state.touring = false;
+        const tb = document.getElementById('runTourBtn');
+        tb.textContent = '▶ Demo Tour';
+        tb.classList.remove('on');
+        window.__TMM_STUDIO.setTourBanner('', '');
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        stopTour();
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
+        } else if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (pinchDist > 8) {
+            state.dist = Math.max(24, Math.min(620, state.dist * (pinchDist / d)));
+            pinchDist = d;
+            render();
+          }
+          return;
+        }
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        state.yaw = Math.max(-1.32, Math.min(0.45, drag.yaw - dx * 0.0065));
+        state.pitch = Math.max(-0.22, Math.min(0.56, drag.pitch + dy * 0.0052));
+        render();
+      });
+
+      function endPtr(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinchDist = 0;
+        if (pointers.size === 0) drag = null;
+      }
+      canvas.addEventListener('pointerup', endPtr);
+      canvas.addEventListener('pointercancel', endPtr);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stopTour();
+        state.dist = Math.max(24, Math.min(620, state.dist * (1 + e.deltaY * 0.0011)));
+        render();
+      }, { passive: false });
+
+      function setExclusive(selector, activeEl) {
+        document.querySelectorAll(selector).forEach((el) => el.classList.toggle('on', el === activeEl));
+      }
+
+      function syncBlendUI() {
+        const bl = BLENDS[state.blend];
+        const p0 = Math.round(state.w0 * 100);
+        const p1 = Math.round(state.w1 * 100);
+        const p2 = Math.max(0, 100 - p0 - p1);
+        document.getElementById('nm0').textContent = bl.shortNames[0];
+        document.getElementById('nm1').textContent = bl.shortNames[1];
+        document.getElementById('nm2').textContent = bl.shortNames[2];
+        document.getElementById('sw0').style.background = 'rgb(' + bl.colors[0].join(',') + ')';
+        document.getElementById('sw1').style.background = 'rgb(' + bl.colors[1].join(',') + ')';
+        document.getElementById('sw2').style.background = 'rgb(' + bl.colors[2].join(',') + ')';
+        document.getElementById('pct0').textContent = p0 + '%';
+        document.getElementById('pct12').textContent = p1 + '% / ' + p2 + '%';
+        document.getElementById('wSlider0').value = p0;
+      }
+
+      const sunTimeEl = document.getElementById('sunTime');
+      const sunSeasonEl = document.getElementById('sunSeason');
+      function syncSunUI() {
+        sunTimeEl.value = Math.round(state.sunT * 100);
+        sunSeasonEl.value = state.sunAltDeg;
+        const t = formatTime(state.sunT);
+        document.getElementById('timeReadout').textContent = t.short;
+        document.getElementById('hudSun').textContent = t.full;
+        const sName = state.sunAltDeg < 28 ? 'Winter Low Sun' : (state.sunAltDeg > 58 ? 'Summer High Sun' : 'Spring / Fall');
+        document.getElementById('seasonReadout').textContent = sName + ' (' + state.sunAltDeg + '°)';
+      }
+
+      function syncAllUI() {
+        document.getElementById('blendSelect').value = state.blend;
+        syncBlendUI();
+        document.querySelectorAll('.scenebtn').forEach((b) => b.classList.toggle('on', b.dataset.scene === state.scene));
+        document.getElementById('macroCamBtn').classList.toggle('on', state.macro);
+        document.querySelectorAll('#texButtons button').forEach((b) => b.classList.toggle('on', b.dataset.tex === state.tex));
+        document.querySelectorAll('#sizeButtons button').forEach((b) => b.classList.toggle('on', b.dataset.size === state.size));
+        document.querySelectorAll('#jointButtons button').forEach((b) => b.classList.toggle('on', b.dataset.joint === state.joint));
+        document.querySelectorAll('#mortarButtons button').forEach((b) => b.classList.toggle('on', b.dataset.mcol === state.mortar));
+        document.getElementById('stockHighlightBtn').classList.toggle('on', state.stockHighlight);
+        document.getElementById('accentPanelBtn').classList.toggle('on', state.accentPanel);
+        syncSunUI();
+      }
+
+      document.querySelectorAll('.scenebtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.scene = btn.dataset.scene;
+          state.macro = false;
+          syncAllUI();
+          applyDefaultCamera();
+          rebuildScene();
+          render();
+        });
+      });
+
+      document.getElementById('macroCamBtn').addEventListener('click', () => {
+        stopTour();
+        state.macro = !state.macro;
+        document.getElementById('macroCamBtn').classList.toggle('on', state.macro);
+        applyDefaultCamera();
+        render();
+      });
+
+      document.getElementById('maxViewBtn').addEventListener('click', () => {
+        document.body.classList.toggle('max-view');
+        document.getElementById('maxViewBtn').classList.toggle('on', document.body.classList.contains('max-view'));
+        setTimeout(render, 40);
+      });
+
+      document.querySelectorAll('#texButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.tex = btn.dataset.tex;
+          setExclusive('#texButtons button', btn);
+          rebuildScene(); render();
+        });
+      });
+
+      document.querySelectorAll('#sizeButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.size = btn.dataset.size;
+          setExclusive('#sizeButtons button', btn);
+          rebuildScene(); render();
+        });
+      });
+
+      document.getElementById('stockHighlightBtn').addEventListener('click', () => {
+        stopTour();
+        state.stockHighlight = !state.stockHighlight;
+        document.getElementById('stockHighlightBtn').classList.toggle('on', state.stockHighlight);
+        rebuildScene(); render();
+      });
+
+      document.getElementById('accentPanelBtn').addEventListener('click', () => {
+        stopTour();
+        state.accentPanel = !state.accentPanel;
+        document.getElementById('accentPanelBtn').classList.toggle('on', state.accentPanel);
+        rebuildScene(); render();
+      });
+
+      document.querySelectorAll('#jointButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.joint = btn.dataset.joint;
+          setExclusive('#jointButtons button', btn);
+          rebuildScene(); render();
+        });
+      });
+
+      document.querySelectorAll('#mortarButtons button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          state.mortar = btn.dataset.mcol;
+          setExclusive('#mortarButtons button', btn);
+          rebuildScene(); render();
+        });
+      });
+
+      document.getElementById('blendSelect').addEventListener('change', (e) => {
+        stopTour();
+        state.blend = e.target.value;
+        const bl = BLENDS[state.blend];
+        state.tex = bl.defaultTex;
+        document.getElementById('archState').selectedIndex = bl.plantIdx;
+        syncBlendWeightsFromPreset(state.blend);
+        syncAllUI();
+        rebuildScene();
+        render();
+      });
+
+      document.getElementById('wSlider0').addEventListener('input', (e) => {
+        stopTour();
+        const p0 = Number(e.target.value) / 100;
+        const rem = Math.max(0, 1.0 - p0);
+        state.w0 = p0;
+        state.w1 = Number((rem * 0.58).toFixed(2));
+        state.w2 = Math.max(0, Number((1.0 - state.w0 - state.w1).toFixed(2)));
+        syncBlendUI();
+        rebuildScene();
+        render();
+      });
+
+      sunTimeEl.addEventListener('input', () => {
+        stopTour();
+        state.sunT = Number(sunTimeEl.value) / 100;
+        syncSunUI(); render();
+      });
+      sunSeasonEl.addEventListener('input', () => {
+        stopTour();
+        state.sunAltDeg = Number(sunSeasonEl.value);
+        syncSunUI(); render();
+      });
+
+      const playBtn = document.getElementById('playSunBtn');
+      function tick() {
+        if (!state.playing) return;
+        state.sunT += 0.0035;
+        if (state.sunT > 1.0) state.sunT = 0.0;
+        syncSunUI(); render();
+        requestAnimationFrame(tick);
+      }
+      playBtn.addEventListener('click', () => {
+        stopTour();
+        state.playing = !state.playing;
+        playBtn.classList.toggle('on', state.playing);
+        playBtn.textContent = state.playing ? '⏸ Sun' : '☀ Sun';
+        if (state.playing) requestAnimationFrame(tick);
+      });
+
+      // 1-Click Guided Presentation Tour (~21 seconds at 60 FPS)
+      const runTourBtn = document.getElementById('runTourBtn');
+      runTourBtn.addEventListener('click', () => {
+        if (state.touring) { stopTour(); return; }
+        state.playing = false;
+        document.getElementById('leadModal').classList.remove('open');
+        state.touring = true;
+        runTourBtn.textContent = '⏹ Stop Tour';
+        runTourBtn.classList.add('on');
+        const t0 = performance.now();
+        const sm = (x) => x * x * (3 - 2 * x);
+        const lp = (a, b, x) => a + (b - a) * x;
+
+        function tourStep(now) {
+          if (!state.touring) return;
+          const s = (now - t0) / 1000;
+          if (s < 4.5) {
+            const k = sm(s / 4.5);
+            window.__TMM_STUDIO.setTourBanner('1 OF 5 · SMALL COMMERCIAL ARCHITECTURAL BLOCK BUILDING', 'Willamette NW #6 Grey Granite · #725 Smoke · #8 Charcoal Split-Face Base');
+            window.__TMM_STUDIO.update({ scene: 'cstore', macro: false, stockHighlight: false, accentPanel: true, blend: 'wg_granite', tex: 'ground', size: 'cmu816', joint: 'concave', mortar: 'natural', w0: 0.65, w1: 0.20, w2: 0.15, yaw: lp(-0.50, -0.26, k), pitch: 0.13, dist: 378, target: [84, 72, -26], sunT: lp(0.18, 0.66, k) });
+          } else if (s < 9.5) {
+            const k = sm((s - 4.5) / 5.0);
+            const sub = s - 4.5;
+            window.__TMM_STUDIO.setTourBanner('2 OF 5 · REGIONAL COLORADO PALETTES + TMM CORNER & BB TAKEOFF', 'Colorado #813 Limestone Buff + 1-click Corner, Bullnose & Bond-Beam Stock Check');
+            window.__TMM_STUDIO.update({ blend: 'co_limestone', tex: sub > 2.2 ? 'scored' : 'ground', stockHighlight: sub > 2.5, mortar: 'buff', yaw: lp(-0.28, -0.45, k), sunT: 0.34 });
+          } else if (s < 14.3) {
+            const k = sm(Math.min(1, (s - 9.5) / 1.8));
+            const sub = s - 9.5;
+            const tx = sub < 1.8 ? 'split' : (sub < 3.3 ? 'polished' : 'scored');
+            const jt = sub < 2.2 ? 'raked' : 'concave';
+            window.__TMM_STUDIO.setTourBanner('3 OF 5 · MACRO BLOCK FINISHES & SPEC MIX® COLORED MORTAR', 'Split Face, Polished & 1-Score relief + SPEC MIX® Charcoal & Buff joints');
+            window.__TMM_STUDIO.update({ stockHighlight: false, blend: 'co_mojave', tex: tx, macro: true, joint: jt, mortar: sub < 2.2 ? 'charcoal' : 'buff', dist: lp(145, 58, k), yaw: -0.38, pitch: 0.10, target: [lp(40, 16, k), lp(60, 48, k), -5], sunT: lp(0.24, 0.46, sub / 4.8) });
+          } else if (s < 18.8) {
+            const k = sm((s - 14.3) / 4.5);
+            window.__TMM_STUDIO.setTourBanner('4 OF 5 · SINGLE-WYTHE HIGH-BAY CMU SHELL + SILO MATH', '12×8×16 Structural Block + Polished Veneer Surround + SPEC MIX® Silo Estimate');
+            window.__TMM_STUDIO.update({ scene: 'highbay', macro: false, stockHighlight: false, blend: 'bb_white', tex: 'polished', size: 'cmu1216', joint: 'raked', mortar: 'charcoal', w0: 0.65, w1: 0.20, w2: 0.15, yaw: lp(-0.48, -0.26, k), pitch: 0.13, dist: 398, target: [76, 92, -22], sunT: lp(0.28, 0.56, k) });
+          } else {
+            stopTour();
+            window.__TMM_STUDIO.update({ scene: 'cstore', macro: false, stockHighlight: false, blend: 'wg_granite', tex: 'ground', size: 'cmu816', joint: 'concave', mortar: 'natural', w0: 0.65, w1: 0.20, w2: 0.15, yaw: -0.43, pitch: 0.13, dist: 378, target: [84, 72, -26], sunT: 0.32 });
+            document.getElementById('openLeadBtn').click();
+            return;
+          }
+          requestAnimationFrame(tourStep);
+        }
+        requestAnimationFrame(tourStep);
+      });
+
+      // Modal
+      const modal = document.getElementById('leadModal');
+      const leadConfirm = document.getElementById('leadConfirm');
+      function buildOrderLinePreview() {
+        const bl = BLENDS[state.blend];
+        const sz = SIZES[state.size] || SIZES.cmu816;
+        const face = TEX_FULL_LABELS[state.tex] || state.tex;
+        return sz.label + ' · ' + face + ' · ' + bl.shortNames[0] + ' (' + skuCounts[0] + ' EA) + ' +
+          cornerUnitsCount + ' Corners + ' + bullnoseUnitsCount + ' Bullnose + ' + bondBeamUnitsCount + ' Bond Beams (' + webCutCount + ' Web Cuts)';
+      }
+
+      function openModal(mode) {
+        const bl = BLENDS[state.blend];
+        const p0 = Math.round(state.w0 * 100), p1 = Math.round(state.w1 * 100), p2 = Math.max(0, 100 - p0 - p1);
+        const sz = (SIZES[state.size] || SIZES.cmu816).label;
+        const jt = JOINT_LABELS[state.joint];
+        const mt = MORTARS[state.mortar].name;
+        const face = TEX_FULL_LABELS[state.tex] || state.tex;
+        document.getElementById('archState').selectedIndex = bl.plantIdx;
+        document.getElementById('modalBadge').textContent = mode === 'sample' ? 'ARCHITECTURAL CMU SAMPLE BOX REQUEST' : 'BEST BLOCK · WILLAMETTE REVIT + PLANT LEAD';
+        document.getElementById('modalTitle').textContent = mode === 'sample' ? 'Ship Regional Architectural CMU Sample Box' : 'Send 3-D Block Building, Revit Pack & Plant Schedule';
+        document.getElementById('modalSpecSummary').textContent = bl.label + ' (' + p0 + '/' + p1 + '/' + p2 + '%) · ' + face + ' · ' + sz + ' · ' + jt + ' (' + mt + ')';
+        leadConfirm.style.display = 'none';
+        modal.classList.add('open');
+      }
+      document.getElementById('openLeadBtn').addEventListener('click', () => { stopTour(); openModal('revit'); });
+      document.getElementById('openSampleBtn').addEventListener('click', () => { stopTour(); openModal('sample'); });
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      document.getElementById('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const em = document.getElementById('archEmail').value;
+        const pr = document.getElementById('archProj').value;
+        const st = document.getElementById('archState').value;
+        leadConfirm.style.display = 'block';
+        leadConfirm.innerHTML =
+          '<strong>✓ Instant Lead Routed — ' + st + ':</strong><br/>' +
+          '• <strong>Architect / Estimator:</strong> ' + em + ' — <em>' + pr + '</em><br/>' +
+          '• <strong>TMM Plant Order Line:</strong> ' + buildOrderLinePreview() + '<br/>' +
+          '• <strong>SPEC MIX® Package:</strong> ' + document.getElementById('statMortar').textContent + ' (' + MORTARS[state.mortar].name + ')';
+      });
+
+      if (window.ResizeObserver) new ResizeObserver(render).observe(canvas);
+      window.addEventListener('resize', render);
+      window.addEventListener('themechange', render);
+
+      syncBlendWeightsFromPreset(state.blend);
+      syncAllUI();
+      applyDefaultCamera();
+      rebuildScene();
+      render();
+    })();
+  </script>
+</body>
+</html>
